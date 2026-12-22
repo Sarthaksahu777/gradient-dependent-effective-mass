@@ -1,0 +1,104 @@
+{
+  "constraint_matrix_matches_report": true,
+  "constraint_matrix": [
+    [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "0",
+      "a**2*s*(a**3*kappa**2*s - 3*a*kappa**2 + m*mu*s)/3",
+      "0",
+      "m*mu*s"
+    ],
+    [
+      "0",
+      "0",
+      "0",
+      "a**2*s*(a**3*kappa**2*s - 3*a*kappa**2 + m*mu*s)/3",
+      "0",
+      "m*mu*s"
+    ],
+    [
+      "0",
+      "-a**2*s*(a**3*kappa**2*s - 3*a*kappa**2 + m*mu*s)/3",
+      "-a**2*s*(a**3*kappa**2*s - 3*a*kappa**2 + m*mu*s)/3",
+      "0",
+      "-m*mu*s",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "0",
+      "m*mu*s",
+      "0",
+      "m*mu*s"
+    ],
+    [
+      "0",
+      "-m*mu*s",
+      "-m*mu*s",
+      "0",
+      "-m*mu*s",
+      "0"
+    ]
+  ],
+  "second_class_complement_determinant": "m**2*mu**2*s**4*(a**2*s - 3)**2*(a**3*kappa**2 + m*mu)**2/9",
+  "full_determinant_identity": true,
+  "generic_rank": 4,
+  "rank_l1_d_eq_e": 2,
+  "rank_l0_s_eq_0": 0,
+  "background_d_minus_e": "s*(a**2*s - 3)*(a**3*kappa**2 + m*mu)/3",
+  "background_d_minus_e_matches": true,
+  "gauge_matrix": [
+    [
+      "0",
+      "-kappa"
+    ],
+    [
+      "kappa",
+      "0"
+    ]
+  ],
+  "gauge_determinant": "kappa**2",
+  "constraint_hamiltonian_brackets": [
+    "a**5*kappa**2*s*zeta + a**2*m*mu*s*zeta - kappa*p_pi - m*p_theta",
+    "s*(a**5*chi*kappa**2*s - 3*a**3*chi*kappa**2 - 3*a**3*kappa*pi + a**2*chi*m*mu*s + 3*m*mu*v + p_zeta)/3",
+    "s*(a**5*chi*kappa**2*s - 3*a**3*chi*kappa**2 - 3*a**3*kappa*pi + a**2*chi*m*mu*s + 3*m*mu*v + p_zeta)/3",
+    "-s*(a**5*alpha*kappa**2*s + a**5*kappa**2*s*zeta - 3*a**3*alpha*kappa**2 - 3*a**3*kappa**2*zeta + a**2*alpha*m*mu*s + a**2*m*mu*s*zeta - 3*m*mu*zeta)/3",
+    "mu*s*(chi*m + m*v + theta)",
+    "-alpha*m*mu*s"
+  ],
+  "primary_secondary_flow_identities_verified": true,
+  "shift_current_free_flow_identities_verified": true,
+  "shift_current_multiplier_matrix": [
+    [
+      "-s*(2*M2*a**3*s - 6*M2*a + 3*m*mu)/3",
+      "-m*mu*s"
+    ],
+    [
+      "-m*mu*s",
+      "-m*mu*s"
+    ]
+  ],
+  "shift_current_multiplier_determinant": "2*M2*a*m*mu*s**2*(a**2*s - 3)/3",
+  "shift_current_multiplier_solution": [
+    "-alpha - zeta",
+    "zeta"
+  ],
+  "shift_current_multiplier_residual": [
+    "0",
+    "0"
+  ],
+  "first_class_generators": [
+    "kappa*p_Q + p_alpha",
+    "2*M2*a**3*s*zeta - kappa*p_pi - m*p_theta + p_chi"
+  ]
+}
