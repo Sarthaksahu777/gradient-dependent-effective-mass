@@ -1,0 +1,21 @@
+{
+  "parameters": {
+    "M_Pl": 1.0,
+    "B": 0.01,
+    "rho_star": 0.5,
+    "rho_Lambda": 0.02,
+    "m_env*N_env": 0.2,
+    "m_probe*N_probe": 0.05
+  },
+  "initial_a": 1.0,
+  "initial_adot": 0.2999816343396863,
+  "time_interval": [
+    0.0,
+    1.0
+  ],
+  "solver": "DOP853",
+  "rtol": 1e-11,
+  "atol": 1e-13,
+  "maximum_absolute_constraint_residual": 1.345201727787071e-12,
+  "scope": "self-consistent homogeneous minisuperspace background only; not ADM perturbations"
+}

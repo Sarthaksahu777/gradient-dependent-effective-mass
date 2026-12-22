@@ -1,0 +1,44 @@
+{
+  "benchmark_expansion": {
+    "metric_signature": "(-,+,+,+)",
+    "background": "g=eta; psi_bar=kappa*t; V=V0; U_probe=u_env=(1,0,0,0)",
+    "D0": "V0 + kappa**2/2 + rho_star",
+    "rho_E_background": "V0 + kappa**2/2",
+    "q_background": "log((V0 + kappa**2/2 + rho_star)/rho_star)",
+    "delta_rho_first": "kappa*pi_t",
+    "delta_rho_second": "pi_t**2/2 - pi_x**2/2 - pi_y**2/2 - pi_z**2/2",
+    "delta_q_first": "kappa*pi_t/(V0 + kappa**2/2 + rho_star)",
+    "delta_q_second": "-kappa**2*pi_t**2/(2*(V0 + kappa**2/2 + rho_star)**2) + (pi_t**2/2 - pi_x**2/2 - pi_y**2/2 - pi_z**2/2)/(V0 + kappa**2/2 + rho_star)",
+    "u0_background": "1",
+    "u_i_first_order": [
+      "-pi_x/kappa",
+      "-pi_y/kappa",
+      "-pi_z/kappa"
+    ],
+    "h_background": "Matrix([\n[0, 0, 0, 0],\n[0, 1, 0, 0],\n[0, 0, 1, 0],\n[0, 0, 0, 1]])",
+    "h_0i_first_order": [
+      "-pi_x/kappa",
+      "-pi_y/kappa",
+      "-pi_z/kappa"
+    ],
+    "G_s_second_order": "kappa**2*(pi_tx**2 + pi_ty**2 + pi_tz**2)/(V0 + kappa**2/2 + rho_star)**2",
+    "G_t_second_order": "kappa**2*pi_tt**2/(V0 + kappa**2/2 + rho_star)**2",
+    "F_second_order": "4*kappa**2*(A*pi_tx**2 + A*pi_ty**2 + A*pi_tz**2 + B*pi_tt**2)/(2*V0 + kappa**2 + 2*rho_star)**2",
+    "L2_from_original_actions": "-(8*A*kappa**2*m0*n0*pi_tx**2 + 8*A*kappa**2*m0*n0*pi_ty**2 + 8*A*kappa**2*m0*n0*pi_tz**2 + 8*B*kappa**2*m0*n0*pi_tt**2 - 4*V0**2*pi_t**2 + 4*V0**2*pi_x**2 + 4*V0**2*pi_y**2 + 4*V0**2*pi_z**2 - 4*V0*kappa**2*pi_t**2 + 4*V0*kappa**2*pi_x**2 + 4*V0*kappa**2*pi_y**2 + 4*V0*kappa**2*pi_z**2 - 8*V0*pi_t**2*rho_star + 8*V0*pi_x**2*rho_star + 8*V0*pi_y**2*rho_star + 8*V0*pi_z**2*rho_star - kappa**4*pi_t**2 + kappa**4*pi_x**2 + kappa**4*pi_y**2 + kappa**4*pi_z**2 - 4*kappa**2*pi_t**2*rho_star + 4*kappa**2*pi_x**2*rho_star + 4*kappa**2*pi_y**2*rho_star + 4*kappa**2*pi_z**2*rho_star - 4*pi_t**2*rho_star**2 + 4*pi_x**2*rho_star**2 + 4*pi_y**2*rho_star**2 + 4*pi_z**2*rho_star**2)/(2*(2*V0 + kappa**2 + 2*rho_star)**2)",
+    "probe_displacement_cross_order": "delta_x*(F-1) is cubic because F-1 starts at quadratic order"
+  },
+  "flrw_background": {
+    "rho_env": "N_env*m_env/a**3",
+    "D": "N_env*m_env/a**3 + rho_star",
+    "q_dot_proper": "-3 H rho_env/D",
+    "F_background": "9*B*N_env**2*adot**2*m_env**2/(N**2*a**8*(N_env*m_env/a**3 + rho_star)**2) + 1",
+    "minisuperspace_L": "-3*M_Pl**2*a*adot**2/N - N*N_env*m_env - N*N_probe*m_probe*(9*B*N_env**2*adot**2*m_env**2/(N**2*a**8*(N_env*m_env/a**3 + rho_star)**2) + 1) - N*a**3*rho_Lambda",
+    "kinetic_coefficient_C": "3*(3*B*N_env**2*N_probe*m_env**2*m_probe + M_Pl**2*N_env**2*a**3*m_env**2 + 2*M_Pl**2*N_env*a**6*m_env*rho_star + M_Pl**2*a**9*rho_star**2)/(a**2*(N_env*m_env + a**3*rho_star)**2)",
+    "potential_Vtot": "N_env*m_env + N_probe*m_probe + a**3*rho_Lambda",
+    "lapse_constraint_before_reduction": "-(-9*B*N_env**2*N_probe*adot**2*m_env**2*m_probe - 3*M_Pl**2*N_env**2*a**3*adot**2*m_env**2 - 6*M_Pl**2*N_env*a**6*adot**2*m_env*rho_star - 3*M_Pl**2*a**9*adot**2*rho_star**2 + N**2*N_env**3*a**2*m_env**3 + N**2*N_env**2*N_probe*a**2*m_env**2*m_probe + N**2*N_env**2*a**5*m_env**2*rho_Lambda + 2*N**2*N_env**2*a**5*m_env**2*rho_star + 2*N**2*N_env*N_probe*a**5*m_env*m_probe*rho_star + 2*N**2*N_env*a**8*m_env*rho_Lambda*rho_star + N**2*N_env*a**8*m_env*rho_star**2 + N**2*N_probe*a**8*m_probe*rho_star**2 + N**2*a**11*rho_Lambda*rho_star**2)/(N**2*a**2*(N_env*m_env + a**3*rho_star)**2)",
+    "lapse_constraint_reduced": "-(-9*B*N_env**2*N_probe*adot**2*m_env**2*m_probe - 3*M_Pl**2*N_env**2*a**3*adot**2*m_env**2 - 6*M_Pl**2*N_env*a**6*adot**2*m_env*rho_star - 3*M_Pl**2*a**9*adot**2*rho_star**2 + N**2*N_env**3*a**2*m_env**3 + N**2*N_env**2*N_probe*a**2*m_env**2*m_probe + N**2*N_env**2*a**5*m_env**2*rho_Lambda + 2*N**2*N_env**2*a**5*m_env**2*rho_star + 2*N**2*N_env*N_probe*a**5*m_env*m_probe*rho_star + 2*N**2*N_env*a**8*m_env*rho_Lambda*rho_star + N**2*N_env*a**8*m_env*rho_star**2 + N**2*N_probe*a**8*m_probe*rho_star**2 + N**2*a**11*rho_Lambda*rho_star**2)/(N**2*a**2*(N_env*m_env + a**3*rho_star)**2)",
+    "scale_factor_equation_N1": "-3*(-6*B*N_env**3*N_probe*a*addot*m_env**3*m_probe + 6*B*N_env**3*N_probe*adot**2*m_env**3*m_probe - 6*B*N_env**2*N_probe*a**4*addot*m_env**2*m_probe*rho_star + 24*B*N_env**2*N_probe*a**3*adot**2*m_env**2*m_probe*rho_star - 2*M_Pl**2*N_env**3*a**4*addot*m_env**3 - M_Pl**2*N_env**3*a**3*adot**2*m_env**3 - 6*M_Pl**2*N_env**2*a**7*addot*m_env**2*rho_star - 3*M_Pl**2*N_env**2*a**6*adot**2*m_env**2*rho_star - 6*M_Pl**2*N_env*a**10*addot*m_env*rho_star**2 - 3*M_Pl**2*N_env*a**9*adot**2*m_env*rho_star**2 - 2*M_Pl**2*a**13*addot*rho_star**3 - M_Pl**2*a**12*adot**2*rho_star**3 + N_env**3*a**5*m_env**3*rho_Lambda + 3*N_env**2*a**8*m_env**2*rho_Lambda*rho_star + 3*N_env*a**11*m_env*rho_Lambda*rho_star**2 + a**14*rho_Lambda*rho_star**3)/(a**3*(N_env*m_env + a**3*rho_star)**3)",
+    "H_squared_from_constraint": "(N_env*m_env + a**3*rho_star)**2*(N_env*m_env + N_probe*m_probe + a**3*rho_Lambda)/(3*(3*B*N_env**2*N_probe*m_env**2*m_probe + M_Pl**2*N_env**2*a**3*m_env**2 + 2*M_Pl**2*N_env*a**6*m_env*rho_star + M_Pl**2*a**9*rho_star**2))",
+    "B_zero_GR_check": "(N_env*m_env + N_probe*m_probe + a**3*rho_Lambda)/(3*M_Pl**2*a**3)"
+  }
+}
