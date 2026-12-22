@@ -1,0 +1,38 @@
+{
+  "conventions": {
+    "metric_signature": "(-,+,+,+)",
+    "c": 1
+  },
+  "point_particle": {
+    "L": "-F*c**2*m*sqrt(1 - v**2/c**2)",
+    "canonical_momentum": "F*m*v/sqrt(1 - v**2/c**2)",
+    "Euler_Lagrange_acceleration": "(-c + v)*(c + v)*(F_t*v + F_x*c**2)/(F*c**2)",
+    "coordinate_acceleration_formula": "(-c + v)*(c + v)*(F_t*v + F_x*c**2)/(F*c**2)",
+    "Lagrange_Hamilton_acceleration_difference": "0",
+    "Hamiltonian": "sqrt(F**2*c**4*m**2 + c**2*p**2)",
+    "Legendre_identity_residual": "0",
+    "Hamiltonian_x_gradient": "F*F_x*c**4*m**2/sqrt(F**2*c**4*m**2 + c**2*p**2)",
+    "Hamiltonian_time_derivative": "F*F_t*c**4*m**2/sqrt(F**2*c**4*m**2 + c**2*p**2)"
+  },
+  "static_proxy": {
+    "functional": "I_proxy = integral dx F(psi_x, psi_xx)",
+    "F": "lambda*psi_x**2*psi_xx**2/(psi_x**2/2 + rho_star)**2 + 1",
+    "Euler_Lagrange": "8*lambda*(psi_x**6*psi_xxxx - 4*psi_x**5*psi_xx*psi_xxx + 3*psi_x**4*psi_xx**3 + 4*psi_x**4*psi_xxxx*rho_star - 16*psi_x**2*psi_xx**3*rho_star + 4*psi_x**2*psi_xxxx*rho_star**2 + 16*psi_x*psi_xx*psi_xxx*rho_star**2 + 4*psi_xx**3*rho_star**2)/(psi_x**2 + 2*rho_star)**4",
+    "psi_fourth_derivative_coefficient": "8*lambda*psi_x**2/(psi_x**2 + 2*rho_star)**2",
+    "highest_derivative_order": 4,
+    "independent_variational_check": "passed"
+  },
+  "time_dependent_continuum_toy": {
+    "quadratic_action_density": "-eta_s*Derivative(pi(t, x), t, x)**2 - eta_t*Derivative(pi(t, x), (t, 2))**2 + Derivative(pi(t, x), t)**2/2 - Derivative(pi(t, x), x)**2/2",
+    "Euler_Lagrange": "-2*eta_s*Derivative(pi(t, x), (t, 2), (x, 2)) - 2*eta_t*Derivative(pi(t, x), (t, 4)) - Derivative(pi(t, x), (t, 2)) + Derivative(pi(t, x), (x, 2))",
+    "temporal_hessian_d2L_d_pi_tt2": "-2*eta_t",
+    "highest_pure_time_order": 4,
+    "highest_pure_space_order": 2,
+    "highest_mixed_derivative": "d^4 pi/(dt^2 dx^2)",
+    "characteristic_polynomial_in_omega_squared": "2*eta_s*k**2*omega_squared + 2*eta_t*omega_squared**2 + k**2 - omega_squared",
+    "omega_squared_roots": [
+      "(-2*eta_s*k**2 - sqrt(4*eta_s**2*k**4 - 4*eta_s*k**2 - 8*eta_t*k**2 + 1) + 1)/(4*eta_t)",
+      "(-2*eta_s*k**2 + sqrt(4*eta_s**2*k**4 - 4*eta_s*k**2 - 8*eta_t*k**2 + 1) + 1)/(4*eta_t)"
+    ]
+  }
+}
