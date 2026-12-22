@@ -1,0 +1,8 @@
+case,max_abs_p_drift,energy_drift,F_range,relative_energy_drift,energy_change,integrated Hamiltonian work,max_abs_H_minus_vphi_p_drift,initial p,final p,reflected,transmitted
+uniform,0.0,0.0,,,,,,,,,
+linear spatial gradient,0.0,,0.0,,,,,,,,
+static sinusoidal,,,,4.236566623541327e-11,,,,,,,
+temporal homogeneous,0.0,,,,0.003863116826827273,0.0038631169240930935,,,,,
+traveling wave,,,,,,,3.13108965365205e-11,,,,
+Gaussian low-energy,,,,,,,,0.25,-0.08663918120762784,True,
+Gaussian higher-energy,,,,,,,,0.6,0.5999997222439607,,True

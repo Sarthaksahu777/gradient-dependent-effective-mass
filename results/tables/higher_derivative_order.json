@@ -1,0 +1,8 @@
+{
+  "rho": "psi_x**2/2",
+  "q_x": "psi_x*psi_xx/(psi_x**2/2 + rho_star)",
+  "F": "lambda*psi_x**2*psi_xx**2/(psi_x**2/2 + rho_star)**2 + 1",
+  "Euler_Lagrange": "8*lambda*(psi_x**6*psi_xxxx - 4*psi_x**5*psi_xx*psi_xxx + 3*psi_x**4*psi_xx**3 + 4*psi_x**4*psi_xxxx*rho_star - 16*psi_x**2*psi_xx**3*rho_star + 4*psi_x**2*psi_xxxx*rho_star**2 + 16*psi_x*psi_xx*psi_xxx*rho_star**2 + 4*psi_xx**3*rho_star**2)/(psi_x**2 + 2*rho_star)**4",
+  "psi_fourth_derivative_coefficient": "8*lambda*psi_x**2/(psi_x**2 + 2*rho_star)**2",
+  "highest_derivative_order": "4"
+}

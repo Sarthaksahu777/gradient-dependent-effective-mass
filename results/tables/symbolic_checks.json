@@ -1,0 +1,17 @@
+{
+  "F": "A**2*alpha*ell**2*k**2*sin(k*x - t*w)**2 + A**2*beta*c**2*tau**2*w**2*sin(k*x - t*w)**2 + 1",
+  "Fx": "A**2*k*(alpha*ell**2*k**2 + beta*c**2*tau**2*w**2)*sin(2*k*x - 2*t*w)",
+  "Ft": "A**2*w*(-alpha*ell**2*k**2 - beta*c**2*tau**2*w**2)*sin(2*k*x - 2*t*w)",
+  "travel_expected": "2*A**2*k*(alpha*ell**2*k**2 + beta*c**2*tau**2*w**2)*sin(k*x - t*w)*cos(k*x - t*w)",
+  "travel_Fx_identity": "0",
+  "hamilton_dx": "c*p/sqrt(c**2*m**2*(A**2*alpha*ell**2*k**2*sin(k*x - t*w)**2 + A**2*beta*c**2*tau**2*w**2*sin(k*x - t*w)**2 + 1)**2 + p**2)",
+  "hamilton_dp": "-2*A**2*c**3*k*m**2*(alpha*ell**2*k**2 + beta*c**2*tau**2*w**2)*(A**2*alpha*ell**2*k**2*sin(k*x - t*w)**2 + A**2*beta*c**2*tau**2*w**2*sin(k*x - t*w)**2 + 1)*sin(k*x - t*w)*cos(k*x - t*w)/sqrt(c**2*m**2*(A**2*alpha*ell**2*k**2*sin(k*x - t*w)**2 + A**2*beta*c**2*tau**2*w**2*sin(k*x - t*w)**2 + 1)**2 + p**2)",
+  "hamilton_dx_identity": "0",
+  "hamilton_dp_identity": "0",
+  "qxx": "-A*k**2*cos(k*x - t*w)",
+  "L_velocity_derivative": "F*c*m*v/sqrt(c**2 - v**2)",
+  "L_x_derivative": "-F_x*c*m*sqrt(c**2 - v**2)",
+  "EL_acceleration": "-F_t*v/F + F_t*v**3/(F*c**2) - F_x*c**2/F + F_x*v**2/F",
+  "EL_residual_after_substitution": "0",
+  "newtonian_acceleration_series": "(-F_t*v - F_x*c**2)/F"
+}

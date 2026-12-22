@@ -1,0 +1,2 @@
+comparison,duration,rk4_step,max_state_difference
+DOP853 vs fixed-step RK4,8,0.01,2.200975388657267e-12

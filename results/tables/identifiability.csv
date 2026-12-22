@@ -1,0 +1,5 @@
+experiment,identified combination,separately identifiable,identified combinations,condition
+static only,alpha*ell_s^2,False,,
+homogeneous temporal only,beta*tau_t^2,False,,
+single traveling wave,alpha*(ell_s*k)^2 + beta*(tau_t*omega)^2,False,,
+independent spatial and temporal profiles,,True,alpha*ell_s^2 and beta*tau_t^2,"known ell_s,tau_t and distinct profile sensitivities"

@@ -1,0 +1,16 @@
+README.md
+pyproject.toml
+src/gdem/__init__.py
+src/gdem/analysis.py
+src/gdem/conservation.py
+src/gdem/coupling.py
+src/gdem/covariance.py
+src/gdem/fields.py
+src/gdem/hamiltonian.py
+src/gdem/lagrangian.py
+src/gdem_investigation.egg-info/PKG-INFO
+src/gdem_investigation.egg-info/SOURCES.txt
+src/gdem_investigation.egg-info/dependency_links.txt
+src/gdem_investigation.egg-info/requires.txt
+src/gdem_investigation.egg-info/top_level.txt
+tests/test_model.py
