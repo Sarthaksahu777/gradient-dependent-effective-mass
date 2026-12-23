@@ -1,0 +1,7 @@
+task,priority,correction,status,evidence
+1,P1,Source provenance,closed,0b714f8 includes five new inputs. All seven release paths verified against Git blobs in an independent checkout.
+2,P1,Fresh reproduction,closed,Both retained runners exited 0 under Agg. Three fresh hashes matched. Historical root runner incomplete and excluded.
+3,P1,Historical v0.5 tests,closed,Collection-failed at line 117. Zero tests executed. Original preserved without a forward copy.
+4,P2,Drobczyk citation,closed,Published title verified against DOI 10.1088/1361-6382/ae1ac1 and arXiv 2506.12464. See FINAL_PAPER_READINESS.md.
+5,P2,Root errors,closed,Independent one-to-one comparison over 4860 modes gives unit-floor 8.1104e-11 and strict relative 9.0677e-11.
+6,P2,Claim scope,closed,FINAL_PAPER_READINESS.md limits the count to the specified generic Einstein-static completion and separates comparison branches.
