@@ -1,0 +1,23 @@
+quantity,definition,natural_unit_dimension,SI_or_coordinate_interpretation,condition_or_note
+g_munu,spacetime metric,dimensionless in length coordinates,metric components depend on coordinate convention,signature (-+++)
+u^mu,environmental four-velocity,dimensionless in x0=ct coordinates,components depend on coordinates,u^mu u_mu=-1
+h^munu,g^munu+u^mu u^nu,dimensionless in length coordinates,orthogonal projector,h^munu u_nu=0
+T_munu,environment stress tensor,M^4,energy density per volume,requires a specified environment action
+rho_E,T_munu u^mu u^nu,M^4,energy density,observer-defined scalar
+rho_star,positive reference density,M^4,energy density,D=rho_star+rho_E>0 for q
+q,ln(1+rho_E/rho_star),M^0,dimensionless,domain 1+rho_E/rho_star>0
+nabla_mu q,first derivative of q,M,1/length,coordinate components transform covariantly
+G_s,h^munu nabla_mu q nabla_nu q,M^2,1/length^2,nonnegative for normalized timelike u and (-+++)
+G_t,(u^mu nabla_mu q)^2,M^2,1/time^2 in local coordinates,nonnegative
+A,alpha ell_s^2,M^-2,alpha dimensionless and ell_s a length,alpha ell_s^2 G_s is dimensionless
+B,beta(c tau_t)^2,M^-2,beta dimensionless and c tau_t a length,B G_t is dimensionless
+F,1+A G_s+B G_t,M^0,dimensionless,F>0 for the positive branch and conformal line equality
+m0,rest mass,M,kg in SI,mass parameter in worldline action
+ds,proper length,M^-1,metres,if proper time d tau is used then ds=c d tau
+S_p,-m0 integral F ds,M^0,action divided by hbar,restore c and hbar for SI action
+kappa,background dot psi,M^2,depends on canonical scalar normalization,with [psi]=M
+D0,rho_star+V0+kappa^2/2,M^4,energy density,positive in stated ES benchmark
+eta_s,rho_d A kappa^2/D0^2,M^-2,spatial higher-derivative coefficient,eta_s s is dimensionless
+eta_t,rho_d B kappa^2/D0^2,M^-2,temporal higher-derivative coefficient,eta_t omega^2 is dimensionless
+Ahat,kappa A,M^0,dimensionless scan parameter,not a measured coupling
+Bhat,kappa B,M^0,dimensionless scan parameter,not a measured coupling

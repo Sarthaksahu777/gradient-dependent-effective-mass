@@ -1,0 +1,41 @@
+# Local Python, test and build products
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.coverage
+htmlcov/
+build/
+dist/
+.env
+.env.*
+*.pem
+*.key
+*.aux
+*.log
+*.out
+*.blg
+*.bbl
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+.DS_Store
+Thumbs.db
+# Local export and build validation
+/GDEM-review.zip
+/GDEM-review.zip.sha256
+/reproduction-output/
+
+# Excluded local-only archives, internal notes, and machine-specific logs
+/manuscript_submission/
+/manuscript_submission.zip
+/manuscript_submission.zip.sha256
+/manuscript_v1/
+/manuscript_v1.zip
+/contribution_assessment/
+/v0.5.1/final_audit/01_repository_integrity.md
+/v0.5.1/final_audit/23_REPRODUCIBILITY_MANIFEST.md

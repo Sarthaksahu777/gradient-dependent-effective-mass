@@ -1,0 +1,5 @@
+# csv.writer emits CRLF. Match the verified raw scan bytes on every OS.
+v0.5.1/closure/05_mode_spectrum.csv text eol=crlf
+v0.5.1/closure/09_baseline_comparison.csv text eol=crlf
+*.pdf binary
+*.png binary

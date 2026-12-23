@@ -1,0 +1,159 @@
+{
+  "canonical": {
+    "constraint_matrix_matches": true,
+    "bracket_matrix": [
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "a**2*s*(a**3*kappa**2*s - 3*a*kappa**2 + m*mu*s)/3",
+        "0",
+        "m*mu*s"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "a**2*s*(a**3*kappa**2*s - 3*a*kappa**2 + m*mu*s)/3",
+        "0",
+        "m*mu*s"
+      ],
+      [
+        "0",
+        "-a**2*s*(a**3*kappa**2*s - 3*a*kappa**2 + m*mu*s)/3",
+        "-a**2*s*(a**3*kappa**2*s - 3*a*kappa**2 + m*mu*s)/3",
+        "0",
+        "-m*mu*s",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "m*mu*s",
+        "0",
+        "m*mu*s"
+      ],
+      [
+        "0",
+        "-m*mu*s",
+        "-m*mu*s",
+        "0",
+        "-m*mu*s",
+        "0"
+      ]
+    ],
+    "generic_bracket_rank": 4,
+    "l1_rank_d_equals_e": 2,
+    "l0_rank_s_zero": 0,
+    "second_class_complement_det_identity": true,
+    "constraint_jacobian_rank_l2": 6,
+    "constraints_plus_clock_gauge_jacobian_rank_l2": 8,
+    "gauge_matrix": [
+      [
+        "0",
+        "-kappa"
+      ],
+      [
+        "kappa",
+        "0"
+      ]
+    ],
+    "gauge_determinant": "kappa**2",
+    "d_minus_e_background": "s*(a**2*s - 3)*(a**3*kappa**2 + m*mu)/3",
+    "d_minus_e_identity": true,
+    "phase_dimension_after_elementary_pairs": 14,
+    "first_class_count": 2,
+    "second_class_count": 4,
+    "physical_scalar_dof_l2": 3,
+    "assumptions": "kappa>0, mu*m>0, l>=2, B!=0"
+  },
+  "symbolic_modes": {
+    "matrix_determinant_equals_stated_polynomial": true,
+    "momentum_elimination_determinant_equals_matrix_polynomial": true,
+    "elimination_determinant_over_matrix_determinant": "1/(2*r)",
+    "characteristic_polynomial": "16*Kp*U*V*r*sigma**2 - 16*Kp*U*c*m**2*r + 4*Kp*U*sigma**4 - 4*Kp*W**2*r*sigma**2 + 4*U*b**2*m**2*r + 4*V*r*sigma**4 + 4*W*b*m*r*sigma**2 - 4*c*m**2*r*sigma**2 + sigma**6"
+  },
+  "spectrum": {
+    "spectrum_rows": 4860,
+    "parameter_sets": 810,
+    "baseline_rows": 540,
+    "max_abs_matrix_polynomial_root_difference": 8.11041234172194e-11,
+    "max_previous_unit_floor_normalized_difference": 8.11041234172194e-11,
+    "max_true_relative_root_difference": 9.067713040151547e-11
+  },
+  "precision": {
+    "point": "x=y=1, Ahat=0, Bhat=1e-4, l=2",
+    "exact_polynomial_coefficients": [
+      "1",
+      "0",
+      "44999",
+      "0",
+      "247500",
+      "0",
+      "-180000"
+    ],
+    "double_matrix_eigenvalues": [
+      [
+        -4.839878497975292e-16,
+        212.1167110729804
+      ],
+      [
+        -4.839878497975292e-16,
+        -212.1167110729804
+      ],
+      [
+        -4.163336342344337e-16,
+        2.4801717062004998
+      ],
+      [
+        -4.163336342344337e-16,
+        -2.4801717062004998
+      ],
+      [
+        -0.8064540349095467,
+        0.0
+      ],
+      [
+        0.8064540349095465,
+        0.0
+      ]
+    ],
+    "80_digit_polynomial_roots": [
+      [
+        -0.8064540349095451,
+        0.0
+      ],
+      [
+        0.8064540349095451,
+        0.0
+      ],
+      [
+        0.0,
+        -2.480171706200499
+      ],
+      [
+        0.0,
+        2.480171706200499
+      ],
+      [
+        0.0,
+        -212.11671107298025
+      ],
+      [
+        0.0,
+        212.11671107298025
+      ]
+    ],
+    "max_double_to_80digit_nearest_absolute_error": 1.421093713232757e-13,
+    "conditioning_note": "nearly repeated/large roots require relative and precision checks; the double result is only a grid exploration"
+  }
+}

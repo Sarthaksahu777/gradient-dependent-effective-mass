@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: >-
+  PROVISIONAL CITATION — DO NOT TREAT AS COMPLETE.
+  Author name: [AUTHOR NAME TO BE CONFIRMED].
+  Affiliation on record: Independent Research Project (Unaffiliated).
+  Project type: Independent Research.
+  Not confirmed, and intentionally omitted: personal name, institution,
+  supervisor, ORCID, DOI, funding, publication venue, peer-review status,
+  release version, and license. No license is granted by this file.
+  Request the confirmed citation before attributing the work.
+title: "Derivative-Dependent Environmental Mass Couplings: Gravitational Constraints and Stability"
+abstract: >-
+  A probe mass is coupled to spatial and flow-parallel gradients of
+  q = ln(1 + rho_E/rho_*). One completion is analyzed: Einstein gravity,
+  a canonical scalar clock, and positive-density irrotational probe dust
+  on a closed Einstein-static background. At quadratic order, generic
+  scalar harmonics l >= 2 have three canonical pairs when the temporal
+  coupling B is nonzero, compared with two in the uncoupled system.
+  B < 0 forces an additional growing rate above 1/a. The uncoupled
+  background already has a growing rate below 1/a. The calculation is
+  unpublished independent research and is not an experimental result.
+type: software
+authors:
+  - family-names: "[AUTHOR NAME TO BE CONFIRMED]"
+    affiliation: "Independent Research Project (Unaffiliated)"
+keywords:
+  - theoretical physics
+  - gradient-dependent effective mass
+  - Hamiltonian constraints
+  - scalar perturbations
+  - Einstein-static universe
+  - irrotational dust
+# Completion markers. Leave these unset until a person approves them.
+# license: NOT SELECTED — this file grants no license
+# version: UNRELEASED
+# doi: NONE
+# orcid: NONE
+# repository-code: NONE
+# license name: NOT SELECTED
+# date-released: NOT RELEASED
+# publication status: UNPUBLISHED INDEPENDENT RESEARCH

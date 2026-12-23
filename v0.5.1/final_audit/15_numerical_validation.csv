@@ -1,0 +1,16 @@
+check_id,method,point_or_scope,result,precision_or_units,interpretation
+N01,root pytest,root tests,18 passed in 44.02 s,Python 3.14.5,particle implementation tests pass
+N02,v0.4 pytest,v0.4/tests,8 passed in 4.75 s,Python 3.14.5,toy checks pass; one plugin deprecation warning
+N03,v0.5 pytest,v0.5/tests,collection SyntaxError at line 117,literal backslash-n,0 tests ran; historical file unchanged
+N04,v0.5.1 pytest,v0.5.1/tests,3 passed in 10.59 s,working-tree source untracked,local test result only
+N05,SymPy canonical Poisson brackets,generic l>=2 bracket rank,4,exact symbolic,independent reconstruction agrees
+N06,SymPy constraint Jacobian,generic l=2 constraint gradient rank,6,minor kappa*mu*s^2/3,all six constraints independent
+N07,SymPy augmented Jacobian,constraints plus clock gauge rank,8,generic l=2 sample,clock conditions independent on extended phase space
+N08,SymPy gauge bracket,det G,kappa^2,exact symbolic,nonzero for kappa>0
+N09,SymPy determinant,second-class complement determinant,e^2(d-e)^2,exact symbolic,matches reported expression
+N10,SymPy mode determinant,matrix vs analytic polynomial,zero difference,exact symbolic,polynomial verified
+N11,mode scan,4860 roots over 810 nonzero-B sets,max unit-floor discrepancy 8.11041234e-11,dimensionless exploratory grid,reproduces reported normalization
+N12,mode scan,true relative root normalization,max 9.06771304e-11,dimensionless exploratory grid,reported number used unit floor max of one and abs(root)
+N13,high precision check,x=y=1 Ahat=0 Bhat=1e-4 l=2,max double-to-80-digit absolute difference 1.4211e-13,sigma/sqrt(kappa),one rational point only
+N14,baseline scan,B=0 comparison rows,540,dimensionless exploratory grid,marks V=0 lapse surface instead of eliminating
+N15,fresh generator,headless root/v0.4/v0.5/v0.5.1 output run,Partial; root wrote 12 data CSVs then stalled before figures and next runner,temporary blank output directory; interrupted after no file progress,not an end-to-end success; see 14_reproducibility_report.md

@@ -1,0 +1,213 @@
+\input{layout}
+\title{\papername}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study a probe mass coupled to spatial and flow-parallel gradients of $q=\ln(1+\rho_E/\rho_*)$, where $\rho_E$ is environmental rest energy density and $\rho_*$ is a positive reference density. We take Einstein gravity with a canonical scalar clock of slope $\kappa>0$ and positive-density irrotational probe dust on a closed Einstein-static background of radius $a$. At quadratic order, generic scalar harmonics $l\ge2$ carry three canonical pairs for nonzero temporal coupling $B$, compared with two in the uncoupled system. The latter already has a growing rate below $1/a$. A polynomial sign test proves that $B<0$ forces an additional growing rate above $1/a$. For $B>0$ a negative momentum direction survives, with parameter-dependent spectra. At $B=0$, positive spatial coupling $A$ adds a growing pair above a singular kinetic threshold. The calculation establishes neither nonlinear stability nor a physical cutoff.
+\end{abstract}
+\noindent\textbf{Keywords}\quad scalar perturbations, matter coupling, Hamiltonian constraints, Einstein-static universe, higher derivatives
+
+\section{Introduction}
+A prescribed mass profile can change a particle trajectory without adding a dynamical variable. Letting the environment determine that profile raises a different question. In particular, the gradient of the rest energy of a canonical scalar differentiates an expression already containing its velocity. Does the gravitational lapse constraint remove the resulting mode? If it survives, how can its effects be separated from the growth of perturbations in a static universe containing dust?
+
+We address these questions in a closed geometry with constant background density. Its discrete harmonics provide a physical length scale $a$, the curvature radius. The coupling vanishes on the background but contributes to the second variation. This permits a comparison at identical background parameters. We retain the current and lapse equations through the constraint analysis and then evaluate a characteristic polynomial at two fixed arguments. The resulting bounds apply even between the points of the numerical scan.
+
+\section{Related theoretical frameworks}
+The distinction between a gravitational metric and the metric seen by matter is established in physical geometry and derivative-dependent conformal and disformal constructions \cite{Bekenstein1993,Noller2012,ZumalacarreguiGarciaBellido2014}. A scalar mass profile also has a direct mechanical description \cite{AnsellHeinzlIlderton2018}. A homogeneous rescaling of material standards \cite{DeVicente2026} illustrates why an interpretation in terms of measurable masses requires a specified reference.
+
+\paragraph{Direct operator correspondence.}
+For a unit timelike environmental flow $u$ and the dimensionless density variable $q$ defined below, the projector $h^{\mu\nu}=g^{\mu\nu}+u^\mu u^\nu$ gives
+\begin{equation}
+ \boxed{F-1=A\nabla_\mu q\nabla^\mu q+(A+B)(u^\mu\nabla_\mu q)^2}.
+ \label{basis}
+\end{equation}
+Ballesteros \cite[eqs.~(9), (13)--(15), (26)--(27)]{Ball} uses $u_b^2=-1$ in the same $(-+++)$ convention. His fluid carries comoving entropy density $b_{\rm f}$ and velocity $u_b$. Its next-to-leading action includes $+\sqrt{-g}(h_1 f_1+h_2 f_2)/\Lambda^2$, where $h_i$ depend on $b_{\rm f}$, $f_1=(u_b\cdot\nabla b_{\rm f})^2$ and $f_2=(\nabla b_{\rm f})^2$. For the formal identification $q=q(b_{\rm f})$, $u=u_b$, the derivative part of our probe action per invariant volume becomes
+\begin{equation}
+ -mn(F-1)=-mn\left(\frac{\dd q}{\dd b_{\rm f}}\right)^2
+ \left[(A+B)f_1+A f_2\right].
+ \label{fluidmap}
+\end{equation}
+The minus sign comes from the probe mass term with proper probe number density $n$. In the local environmental rest frame $f_2$ contains a negative time derivative square, so the net temporal coefficient in $F-1$ is $B$ for derivatives of $q$. The two contractions are established operators. The fluid expansion orders derivatives below its cutoff $\Lambda$. Here $n$ belongs to a separate current and $q$ depends on the scalar environment's projected stress. The mapping identifies the contractions without equating the two actions or importing an EFT cutoff.
+
+\paragraph{Related constructions.} Scalar interactions with fluid currents and the stability of static scalar-fluid backgrounds have also been studied \cite{KoivistoSaridakisTamanini2015,ES}. Couplings to stress tensors \cite{JimenezCembranosSanchezVelazquez2018} and a scalar potential responsive to projected rest density \cite{Drobczyk2025} offer distinct ways of using matter as input. The gradient response studied here can vary between points with equal local density.
+
+Degeneracy and preservation of constraints govern the physical content of higher-derivative scalar theories \cite{LangloisNoui2016}. Time and space derivatives of the lapse occur in their effective description \cite{EFT}. Coupling matter can change the constraint structure \cite{DeffayetGarciaSaenz2020,NarukoSaitoTanahashiYamauchi2023,Ikeda}. These results motivate a direct calculation for the dust action below. We make no priority claim for the operator basis or the particular combination.
+
+\section{Gradient-dependent effective mass}
+Use $c=\hbar=1$ and signature $(-+++)$. For a smooth prescribed environment and timelike worldline $X^\mu$ take
+\begin{equation}
+ S_p=-m_0\int F\,\dd s,\qquad
+ \dd s^2=-g_{\mu\nu}\dd X^\mu\dd X^\nu,\qquad U^\mu=\dd X^\mu/\dd s .
+ \label{particle}
+\end{equation}
+Write $m=m_0>0$. A future unit environmental velocity $u^\mu$ defines
+\begin{align}
+ \rho_E&=T^{(\mathrm{env})}_{\mu\nu}u^\mu u^\nu,\quad
+ q=\ln(1+\rho_E/\rho_*),\quad h^{\mu\nu}=g^{\mu\nu}+u^\mu u^\nu,\nonumber\\
+ G_s&=h^{\mu\nu}\nabla_\mu q\nabla_\nu q,\quad
+ G_t=(u^\mu\nabla_\mu q)^2,\qquad F=1+AG_s+BG_t .
+ \label{F}
+\end{align}
+We require $\rho_*>0$, $D=\rho_*+\rho_E>0$ and $F>0$ near the trajectory. The probe is excluded from $T^{(\mathrm{env})}$. The constants $A,B$ have mass dimension $-2$, energy densities dimension four, and $F,q$ dimension zero. A choice of energy frame is part of the prescription. A mixture need not share a common velocity, and a null stream has no timelike rest frame.
+
+For a general smooth $q=f(\rho_E)$ the response is
+\begin{equation}
+ F-1=f'^2\left[A(\nabla\rho_E)^2+(A+B)(u\cdot\nabla\rho_E)^2\right].
+ \label{mapping}
+\end{equation}
+The logarithm fixes $f'^2=D^{-2}$. At low density only $A/\rho_*^2,B/\rho_*^2$ enter at leading order. At high density the response measures fractional gradients. With fixed coefficients this shape could be compared across calibrated densities. Allowing density-dependent coefficients absorbs an invertible change of map with nonzero slope. At a single uniform background only the slope squared enters the quadratic action, so the spectrum cannot select the logarithm.
+
+\section{Particle mechanics and the conformal representation}
+Varying \eqref{particle} at fixed endpoints gives $\nabla_U(FU_\mu)=-\nabla_\mu F$. Projecting transverse to $U^\mu$ gives
+\begin{equation}
+ U^\nu\nabla_\nu U^\mu=-(g^{\mu\nu}+U^\mu U^\nu)\nabla_\nu\ln F .
+ \label{force}
+\end{equation}
+In inertial coordinates on flat spacetime, $\mathbf p=mF\gamma\mathbf v$ with $\gamma=(1-\mathbf v^2)^{-1/2}$. The Legendre transform and Hamilton equations give
+\begin{equation}
+ H_p=\sqrt{\mathbf p^2+m^2F^2},\qquad
+ \dot{\mathbf p}=-m\gamma^{-1}\boldsymbol\nabla F,\qquad
+ \frac{\dd H_p}{\dd t}=m\gamma^{-1}\partial_t F .
+ \label{energy}
+\end{equation}
+Static profiles conserve energy. A spatially uniform time dependence conserves momentum but can exchange energy with a prescribed source. Both effects have an exact variable-mass description. Since $\dd\widetilde s=F\dd s$ for $\widetilde g_{\mu\nu}=F^2g_{\mu\nu}$, the positive-$F$ particle action is also precisely $-m\int\dd\widetilde s$. Neither trajectories nor this identity specify the gravitational action.
+
+\section{Canonical scalar environment}
+Let $M$ denote the reduced Planck mass. We choose
+\begin{equation}
+ S_{g\psi}=\int\dd^4x\sqrt{-g}\left(\frac{M^2}2R+\frac Z2-V_0\right),
+ \qquad Z=-\nabla_\mu\psi\nabla^\mu\psi>0 .
+ \label{gravity}
+\end{equation}
+The potential $V_0$ is constant.
+\input{environment}
+Use $u^\mu=-\nabla^\mu\psi/\sqrt Z$ on the future branch. Contracting the canonical scalar stress with $u^\mu u^\nu$ gives $\rho_E=Z/2+V_0$. Thus $\nabla_\mu q=\nabla_\mu Z/(2D)$ contains second derivatives of $\psi$. The construction ceases to define this frame at $Z=0$.
+
+\section{Irrotational probe dust}
+A discrete collection gives a sum of actions \eqref{particle} and distributional sources when the environment varies. We instead assume a smooth single stream after coarse graining over particle separations, away from caustics. For vector density $\Jc^\mu=\sqrt{-g}\,nU^\mu$, proper number density $n$ and potential $\ell$, use
+\begin{equation}
+ S_d=\int\dd^4x\,[-m\Nc F+\Jc^\mu\partial_\mu\ell],\qquad
+ \Nc=\sqrt{-g_{\mu\nu}\Jc^\mu\Jc^\nu}.
+ \label{dust}
+\end{equation}
+The total action is $S_{g\psi}+S_d$. Varying $\ell$ and $\Jc^\mu$ yields $\partial_\mu\Jc^\mu=0$ and $\partial_\mu\ell=-mFU_\mu$. This choice restricts the canonical flow to potential motion. The two velocities agree on the background but can fluctuate independently.
+
+Define $E_p=(\delta S_d/\delta\psi)/\sqrt{-g}$ and $T_d^{\mu\nu}=2(\delta S_d/\delta g_{\mu\nu})/\sqrt{-g}$ at fixed current, including the interaction. On the scalar equation $\Box\psi+E_p=0$ and the current and potential equations, diffeomorphism invariance gives
+\input{exchange}
+The two sectors can exchange energy and momentum. Their sum obeys the conservation law required by the contracted Bianchi identity. The supplement derives the signs.
+
+\section{Einstein-static solution}
+Take $\dd s_{\rm metric}^2=-\dd t^2+a^2\dd\Omega_3^2$, $\psi=\kappa t$ with $\kappa>0$, $n=n_0$ and $\rho_d=mn_0>0$. Since $\nabla q=0$, the correction to $F$ and its first variation vanish. The total energy and pressure obey $3M^2/a^2=\rho_d+\kappa^2/2+V_0$ and $-M^2/a^2=\kappa^2/2-V_0$. Hence
+\begin{equation}
+ 2M^2/a^2=\kappa^2+\rho_d,\qquad V_0=\kappa^2+\rho_d/2 .
+ \label{background}
+\end{equation}
+The radius has inverse mass dimension, $\psi$ has dimension one and $\kappa$ dimension two. The same background serves all branches.
+
+\section{Quadratic scalar perturbations}
+\input{quadratic}
+
+\section{Hamiltonian constraints for nonzero temporal coupling}
+\input{dirac}
+
+\section{Scalar phase space}
+On this Einstein-static canonical-scalar and irrotational-dust background with $\rho_d,\kappa>0$, $B\ne0$ and generic $l\ge2$, the six independent constraints give
+\begin{equation}
+ N_{\rm FC}=2,\quad N_{\rm SC}=4,\quad
+ \dim\Gamma_{\rm red}=14-2(2)-4=6,\qquad \boxed{N_{\rm scalar}=3}.
+ \label{count}
+\end{equation}
+The count is per real harmonic at quadratic order. At $l=1$, $d=e$ and the displayed matrix has rank two. A residual conformal Killing transformation invalidates the generic spatial gauge count. At $l=0$ the gradient shift and current amplitudes are absent. Neither sector is counted by \eqref{count}.
+
+\section{Reduced Hamiltonian}
+In the clock gauge $C_t$ fixes $p_\pi$, and $\Phi$ fixes $p_Q$. The pullback of the canonical one-form retains $p_\alpha\dd\alpha+p_\zeta\dd\zeta+p_\theta\dd\theta$. In particular, the momentum conjugate to the lapse perturbation survives. Eliminating the shift and current gives the following coefficients (see the supplement for details).
+
+\input{coefficients}
+For $B>0$, $H_{\rm extra}=r p_\alpha^2$ is unbounded below along the free momentum direction. When $B<0$ this coefficient is positive, but the term $m\alpha p_\theta$ still makes the full quadratic form indefinite. An energy sign alone does not specify a growth rate.
+
+\section{Analytical stability bounds}
+\label{proof}
+Let perturbations vary as $e^{\sigma t}$ and set $z=\sigma^2$. Taking the determinant of the Hamilton equations from \eqref{ham} gives the monic cubic
+\begin{equation}
+ \boxed{P(z)=(z-\ta)(z^2+4rVz-rH_0)-rJz} .
+ \label{poly}
+\end{equation}
+The factor $z-\ta$ makes $z=\ta$ a useful comparison point alongside $z=0$. A negative real $z$ gives an oscillatory pair, a positive one gives growth and decay, and a complex conjugate pair gives four exponents with oscillation and growth or decay.
+
+\paragraph{Root bound.}
+Under the hypotheses of \eqref{count} at least one positive rate is strictly below $1/a$. For $B<0$ there is exactly one further positive rate and it exceeds $1/a$.
+
+\paragraph{Proof.}
+By \eqref{invariants},
+\begin{equation}
+ P(0)=r\ta H_0,\qquad P(\ta)=-rJ\ta .
+ \label{sign}
+\end{equation}
+For $B<0$, $r>0$. The signs at $-\infty,0,\ta,+\infty$ are respectively $-,+,-,+$. Continuity and degree three put exactly one simple root in each intervening interval,
+\begin{equation}
+ \boxed{z_1<0<z_2<\ta<z_3}.
+ \label{negative}
+\end{equation}
+The conclusion is independent of $V$, hence of the spatial coefficient. Section~\ref{spatial} shows that only the lower growth interval is occupied in the uncoupled system. The extra pair above $1/a$ is the distinguishing result for negative $B$.
+
+\paragraph{Positive temporal coupling.} For $B>0$, $r<0$ and \eqref{sign} gives $P(0)<0<P(\ta)$. This proves the common bound. After removing a root in $(0,\ta)$ the remaining product is positive by the constant term. The two remaining roots are both negative, both positive or complex conjugates. Thus even the negative momentum direction permits oscillatory modes. At repeated roots the eigenvectors must also be examined for polynomial growth. \hfill$\square$
+
+\section{Independent spatial-only reduction}\label{spatial}
+Set $B=0$ directly in \eqref{L2}. In scalar-clock gauge the lapse now has no velocity. After shift and current elimination its primary $p_\alpha=0$ yields
+\begin{equation}
+ 2V\alpha+W\zeta+mp_\theta=0,\quad
+ V=-\tfrac12 a^3\kappa^2(1-2\eta_s k_l^2),\quad
+ \eta_s=\rho_d A\kappa^2/D_0^2 .
+ \label{lapse}
+\end{equation}
+The bracket $-2V$ makes this pair second class for $V\ne0$. The two remaining pairs have Hamiltonian
+\begin{equation}
+ H_{\rm sp}=Kp_\zeta^2+bp_\zeta\theta+c\theta^2+U\zeta^2-
+ \frac{(W\zeta+mp_\theta)^2}{4V}.
+ \label{sp}
+\end{equation}
+The four-dimensional characteristic determinant multiplied by $4V$ is
+\begin{equation}
+ Q(z)=(z-\ta)(4Vz-H_0)-Jz,\quad Q(0)=\ta H_0>0,\quad Q(\ta)=-J\ta<0 .
+ \label{qpoly}
+\end{equation}
+Here $Q(z)$ denotes a polynomial, distinct from the auxiliary velocity. One root lies in $(0,\ta)$. For $V<0$, $Q(-\infty)<0$ supplies a negative root. This includes the uncoupled system $A=B=0$, so the lower growth interval cannot by itself diagnose a coupling-induced instability. For $V>0$, $Q(+\infty)>0$ instead gives a second root above $\ta$.
+
+For $A>0$ the coefficient of $p_\theta^2$ reverses sign across $k_s=(2\eta_s)^{-1/2}$ as $k_l$ increases. At $V=0$ the lapse equation constrains other variables and cannot eliminate $\alpha$. The degree loss in \eqref{qpoly} precludes reading the crossing as a smooth finite-frequency transition. No count at that isolated surface follows here. For $A\le0$ this crossing is absent.
+
+\section{Numerical corroboration}
+Use $x=\rho_d/\kappa^2$, $y=\rho_*/\kappa^2$, $\hat A=\kappa A$, $\hat B=\kappa B$. The scan fixes $a\sqrt\kappa=m/\sqrt\kappa=1$ and uses the Cartesian grid
+\begin{align*}
+ x&\in\{0.25,1,4\},\quad y\in\{0.1,1,10\},\quad \hat A\in\{-0.1,0,0.1\},\\
+ \hat B&\in\{0,\pm10^{-4},\pm0.01,\pm0.1\},\qquad l\in\{2,3,10,100,1000\}.
+\end{align*}
+Table~\ref{tab} groups the archived exponents by their components. All 945 sets contain a real rate below unity in these units. All 405 negative-$B$ sets have a second rate above unity. The 405 positive-$B$ sets realize all three possibilities. Of 135 spatial comparisons, 23 have $V>0$ and two real pairs. Figure~\ref{fig} isolates the fast branch against its uncoupled control.
+\begin{table}[htbp]\centering
+\input{tables/counts}
+\caption{Counts per set on the dimensionless Einstein-static grid above. Each row reports a complete mode pattern. A quartet contains four nonreal exponents with nonzero real parts. Source files are identified in the supplement.}\label{tab}
+\end{table}
+\begin{figure}[htbp]\centering
+\includegraphics[width=.97\linewidth]{figures/growth.pdf}
+\caption{Positive real exponents for scalar-clock dust on the closed static background with $x=y=1$, $a\sqrt\kappa=m/\sqrt\kappa=1$. Rings show growth already present at $A=B=0$. Crosses show the coupled lower rate. The dashed reference is $1/(a\sqrt\kappa)$. Triangles mark the additional rate for negative $B$ in (a) and for $B=0$, $A>0$ above the singular crossing in (b). The dotted guide in (b) solves $l(l+2)=45$ and is not a sampled harmonic. No interpolation across the singularity is implied.}\label{fig}
+\end{figure}
+
+\section{Discussion and limitations}
+The common lower interval records growth even without coupling. Its presence does not identify the same eigenvector across parameter changes. A second real pair is guaranteed for negative $B$ and on the regular spatial branch above the positive-$A$ crossing. For positive $B$, the negative kinetic direction coexists with several possible spectra. A real rate at one harmonic does not determine a tachyonic mass.
+
+\newpage
+At fixed nonzero $A,B$, balancing the leading powers in \eqref{poly} as $k_l^2$ increases gives a fast root $z\sim(A/B)k_l^2$, since $H_0,J$ grow linearly in $k_l^2$. Equal signs yield formal gradient growth. This extrapolation has no established physical short-distance range. A complex quartet instead mixes exponential change and oscillation.
+
+The spatial branch avoids the additional temporal pair. Placing its positive-$A$ crossing above a physical cutoff would require independent scales for coarse graining, finite probe size and the validity of the derivative expansion. No such hierarchy or calibrated parameters are available. Point-supported variations require a prescription for self-fields and products of distributions. The single-stream action does not describe multistreaming, and a scalar clock cannot represent arbitrary environments. The calculation gives no experimental confirmation or nonlinear stability theorem.
+
+\section{Conclusion}
+For the canonical scalar and positive-density irrotational dust studied here, a dynamical lapse combination survives the clock and current constraints at $B\ne0$ for generic $l\ge2$, $\kappa>0$. On the specified static branch, the inverse radius separates guaranteed background-scale growth from the second real rate forced by negative $B$. Positive $B$ gives a negative momentum coefficient with several spectral outcomes. For spatial coupling alone, the additional growing pair occurs on the far side of the positive-coupling kinetic singularity. These conclusions depend on the matter completion and background rather than a unique logarithmic response.
+
+\section*{Data and code availability}
+The accompanying package supplies the spectra, generator, checks and plot code.
+\clearpage
+\small
+\let\originalbib\thebibliography
+\renewcommand{\thebibliography}[1]{\originalbib{#1}\setlength{\itemsep}{3pt}}
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}

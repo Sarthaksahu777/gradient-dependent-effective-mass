@@ -1,0 +1,95 @@
+{
+  "homogeneous": {
+    "D_N": "V0 + rho_star + kappa**2/(2*N**2)",
+    "homogeneous_action": "-B*Ndot**2*calM*kappa**4/(N**7*(V0 + rho_star + kappa**2/(2*N**2))**2) + 3*M_Pl_sq*N*a - 3*M_Pl_sq*a*adot**2/N - N*calM + a**3*(-N*V0 + kappa**2/(2*N))",
+    "velocity_hessian": "Matrix([\n[-6*M_Pl_sq*a/N,                                                                0],\n[             0, -2*B*calM*kappa**4/(N**7*(V0 + rho_star + kappa**2/(2*N**2))**2)]])",
+    "velocity_hessian_determinant": "48*B*M_Pl_sq*a*calM*kappa**4/(N**4*(2*N**2*V0 + 2*N**2*rho_star + kappa**2)**2)",
+    "determinant_expected": "12*B*M_Pl_sq*a*calM*kappa**4/(N**8*(V0 + rho_star + kappa**2/(2*N**2))**2)",
+    "determinant_identity_verified": true,
+    "static_potential_hessian": "Matrix([\n[-3*a*(kappa**2 + rho_d), -3*a**2*kappa**2],\n[       -3*a**2*kappa**2,    a**3*kappa**2]])",
+    "static_potential_hessian_identity_verified": true,
+    "static_lapse_equation_residual": "0",
+    "static_scale_equation_residual": "0",
+    "static_frequency_polynomial": "-3*a*(-2*C_N*a**2*kappa**2*omega2**2 - 2*C_N*a**2*omega2**2*rho_d - 2*C_N*kappa**2*omega2 - 2*C_N*omega2*rho_d + a**5*kappa**4*omega2 + a**5*kappa**2*omega2*rho_d + 4*a**3*kappa**4 + a**3*kappa**2*rho_d)",
+    "static_conditions": {
+      "V0": "kappa**2 + rho_d/2",
+      "M_Pl_sq_over_a0_sq": "kappa**2/2 + rho_d/2"
+    }
+  },
+  "constraint_algebra": {
+    "constraint_matrix": "Matrix([\n[0,  0,  0, 0,  0, 0],\n[0,  0,  0, d,  0, e],\n[0,  0,  0, d,  0, e],\n[0, -d, -d, 0, -e, 0],\n[0,  0,  0, e,  0, e],\n[0, -e, -e, 0, -e, 0]])",
+    "generic_rank": 4,
+    "generic_nullity": 2,
+    "first_class_null_vectors": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "second_class_complement_determinant": "e**2*(d - e)**2",
+    "l1_rank_when_d_equals_e": 2,
+    "derived_matrix_matches_expected": true,
+    "primary_preservation_plus_secondary_identity_verified": true,
+    "ct_preservation_plus_shift_constraint": "0",
+    "ct_preservation_identity_verified": true,
+    "l2_constraint_preservation_sample": {
+      "point": {
+        "a": "1",
+        "M2": "1",
+        "kappa": "1",
+        "s": "8",
+        "mu": "1",
+        "m": "1",
+        "gt": "1",
+        "gs": "1",
+        "V0": "3/2",
+        "pi": "1/5",
+        "Q": "2/5",
+        "alpha": "1/10",
+        "zeta": "3/10",
+        "p_zeta": "7/10",
+        "theta": "3/20",
+        "chi": "7/200",
+        "v": "-37/200",
+        "p_theta": "1/4",
+        "p_Q": "3/5",
+        "p_alpha": "-3/5",
+        "p_chi": "0",
+        "p_v": "0",
+        "p_pi": "91/20"
+      },
+      "shift_current_multipliers": [
+        "-2/5",
+        "3/10"
+      ],
+      "constraint_time_derivative_residuals": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "all_constraints_preserved": true
+    }
+  },
+  "reduced_mode_form": {
+    "C0": "2*M_Pl_sq*a**3*(-s/3 + a**(-2))",
+    "quadratic_form_matrix": "Matrix([\n[-s/(36*M_Pl_sq*a**3*(-s/3 + a**(-2))) - 1/(12*M_Pl_sq*a**3),                mu*s/(12*M_Pl_sq*a**3*(-s/3 + a**(-2)))],\n[                    mu*s/(12*M_Pl_sq*a**3*(-s/3 + a**(-2))), mu*s/(2*m) - mu**2*s/(4*M_Pl_sq*a**3*(-s/3 + a**(-2)))]])",
+    "p_zeta_coefficient": "1/(4*M_Pl_sq*a**3*(a**2*s - 3))",
+    "determinant_on_background": "a*kappa**2*mu*s/(4*m*(a**2*s - 3)*(a**3*kappa**2 + m*mu)**2)",
+    "determinant_identity_verified": true
+  }
+}
