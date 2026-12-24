@@ -33,9 +33,11 @@ def spectrum(l):
     assert sum((z.real>0)&(z.imag==0))==(3 if l>=9 else 1)
     return min(v.real for v in r if v.real>0 and not v.imag),max(r.real),err
 
-def run():
+def run(folder=None):
     print('discriminant',prove())
-    folder=Path(__file__).resolve().parents[1]/'verification/run'
+    if folder is None:
+        folder = Path(__file__).resolve().parents[1]/'verification/run'
+    (folder/'figures').mkdir(parents=True, exist_ok=True)
     data=[(l,*spectrum(l)) for l in range(2,101)]
     with (folder/'harmonics.csv').open('w',newline='') as f:
         c=csv.writer(f)

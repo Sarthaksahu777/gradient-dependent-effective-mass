@@ -42,22 +42,63 @@ The Jacobian of \eqref{flow}, in order
  0 & 0 & 0 & -b & -2c & 0
  \end{pmatrix}.
 \]
-For each nonzero \(\sigma\), its eigenspace is isomorphic to the kernel of the displayed two-variable
-system preceding this section, since the four other components can
-be recovered uniquely by \eqref{flow}. The first row is nonzero since
-\(D_c=-\kappa^2/(2M^2)\ne0\), so each kernel is one dimensional.
-As \(z=\sigma^2\) is locally invertible at each root, a root of multiplicity
-\(k\) gives a block of size \(k\) at each of its two exponents. The
-corresponding solutions include powers through \(t_{\rm time}^{k-1}\)
-multiplying the exponential.
-
 For either square root \(\sigma\) of any admissible \(z\), choose \(\alpha\) freely. Then
 \[
-\zeta=-D_c\alpha/(z-\tau),\quad \theta=m\alpha/\sigma,\quad
+\zeta=-D_c\alpha/(z-\ta),\quad \theta=m\alpha/\sigma,\;
 p_\alpha=\sigma\alpha/(2r),\quad p_\zeta=(\sigma\zeta-b\theta)/(2K),\quad
 p_\theta=(-bp_\zeta-2c\theta)/\sigma .
 \]
 All denominators are nonzero. Setting \(\alpha=0\) forces the zero vector. The last compatibility condition is \(P=0\). Thus geometric multiplicity is exactly one everywhere on the boundary. Since \(2\sigma\ne0\), algebraic multiplicity is two or three at each repeated exponent, with one block of that size. This proof includes negative repeated squared roots.
+
+\paragraph{Ordering the collisions at fixed $h,j>0$.}
+Holding the background, harmonic and $B$ fixed lets $A$ vary $d$
+affinely over the real line. We assume finite $h,j>0$ throughout,
+so neither pole is a polynomial root. Locally in this paragraph write
+\[
+ d=D(x)=-x-h/x-j/(x-1),\qquad
+ D'(x)=-1+h/x^2+j/(x-1)^2 .
+\]
+Since $p=x(x-1)(d-D(x))$, the multiplicity of each intersection
+is preserved. Here $D''=-2h/x^3-2j/(x-1)^3$.
+On $x<0$ the derivative increases from $-1$ to infinity, giving a
+positive minimum $d_L$. On $x>1$ it decreases from infinity to $-1$,
+giving a negative maximum $d_R$. Thus $d>d_L$ gives two negative
+roots and $d<d_R$ gives two roots above one. At equality the
+corresponding two roots coincide.
+
+On $(0,1)$ the graph runs from minus to plus infinity. Its derivative
+has a unique minimum at $x_c=h^{1/3}/(h^{1/3}+j^{1/3})$, of value
+$(h^{1/3}+j^{1/3})^3-1$. Indeed $D'''=6h/x^4+6j/(x-1)^4>0$
+and $D''(x_c)=0$.
+Only a negative minimum gives two turning points. Denote their
+heights in increasing order by $d_-,d_+$. Then
+$d_R<d_-<d_+<d_L$: the closed three-root interval $[d_-,d_+]$
+cannot intersect either closed exterior region, since the cubic
+would have at least five roots counted with multiplicities.
+There are three distinct interior roots precisely for $d_-<d<d_+$.
+At either endpoint the interior roots comprise a double and a simple
+root. A positive minimum leaves a strictly increasing interior graph.
+A zero minimum gives a single stationary inflection at $x_c$, hence
+a triple root only at $d=1-3x_c$, also strictly between the exterior
+heights by the same multiplicity argument. In every remaining open gap just one real root exists,
+so the other two generate a quartet. This orders the regions
+without sampling the discriminant.
+
+\paragraph{Sensitivity.}
+At a collision $t$ of multiplicity $k$ write $p(x)=(x-t)^k R(x)$,
+$R(t)\ne0$. A change $\epsilon$ in $d$ adds exactly
+$\epsilon x(x-1)$. Hence the nearby roots obey
+\[
+ (x-t)^k=-\epsilon\,t(t-1)/R(t)+O(|\epsilon|^{1+1/k}).
+\]
+Indeed the perturbed equation first bounds $|x-t|^k$ by a constant
+times $|\epsilon|$, then substitution gives the remainder.
+The transverse coefficient is nonzero since $t\ne0,1$.
+This transverse splitting is consistent with single-block
+perturbation theory \cite{Welters}. It explains why a fixed
+floating tolerance cannot certify multiplicity. The estimate
+concerns this path at finite $B$, separately from the singular
+limit $B\to0$.
 \begin{figure}[htbp]
  \centering
  \includegraphics[width=.93\linewidth]{figures/positive-b-phase.pdf}

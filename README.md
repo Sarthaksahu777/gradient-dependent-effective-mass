@@ -1,351 +1,66 @@
-# Derivative-Dependent Environmental Mass Couplings
+# Gradient-Dependent Effective Mass (GDEM)
 
-**Gravitational Constraints and Stability**
+[Article](manuscript/main.pdf) · [Mathematical supplement](manuscript/supplementary-material.pdf) · [One-page summary](docs/research-summary.pdf) · [Reproduction guide](verification/README.md) · [Audit and boundary tests](docs/static-audit.md)
 
-**Sarthak Sahu**
-Independent Student Researcher, India
+**Sarthak Sahu, Independent Student Researcher, India.** Unpublished theoretical work available for critical review. No peer review or experimental validation has taken place.
 
-[Scientific assessment](COMPLETION.md) | [Clean reproduction](verification/README.md) | [Master classification](docs/master-classification.md) | [Changes](CHANGELOG.md)
+## Research question
 
-This paper retains the original static theorem and adds a dust-potential derivation. At the illustrative couplings the quadrupole growth time increases by 0.46 percent while short wavelengths have unbounded growth. [Figure 2](manuscript/figures/harmonics.pdf) shows the transition. The pure growing zonal recursion is formally solvable at every order and verified through degree six. Neither convergence nor a physical cutoff has been established.
+A particle can move through a prescribed mass profile without introducing another field. What happens when the profile depends on gradients of the energy density of a dynamical scalar? Paper 1 asks whether gravitational constraints remove the additional scalar motion, and how to distinguish its growth from that of an Einstein-static universe containing dust.
 
-Use [the review instructions](verification/README.md) for the complete pipeline. The independent folder is an archived investigation with its own historical comparison and environment. The review reruns its calculations without writing into that archive.
+## Model
 
-GDEM (gradient-dependent effective mass) is an independent theoretical investigation of a probe whose effective mass depends on the spatial and flow-parallel gradients of a logarithm of environmental rest-energy density. The manuscript analyzes one gravitational completion: Einstein gravity, a canonical scalar clock, and positive-density irrotational probe dust on a closed Einstein-static background.
+An environmental observer with unit four-velocity $u$ measures rest energy density $\rho_E$. Let $q=\ln(1+\rho_E/\rho_*)$. The probe action is $-m_0\int F\,ds$, with
 
-| | |
+$$
+F=1+A(g^{\mu\nu}+u^\mu u^\nu)\nabla_\mu q\nabla_\nu q
++B(u^\mu\nabla_\mu q)^2 .
+$$
+
+The terms measure spatial and flow-parallel variation. Assume signature $(-+++)$, $\rho_*>0$, $\rho_*+\rho_E>0$ and $F>0$. For a prescribed environment the particle follows a geodesic of $F^2g$. The gravitational completion is a separate choice. Here it uses Einstein gravity, a canonical scalar with timelike gradient, and a distinct positive-density irrotational dust current.
+
+## Paper 1 results
+
+On the closed Einstein-static solution of radius $a$, count scalar canonical pairs **per real harmonic** $l\ge2$ at quadratic order.
+
+| Coupling | Pairs | Spectrum |
+|---|---:|---|
+| $B<0$ | 3 | One growing rate below $1/a$, another above it and one oscillatory pair |
+| $B>0$ | 3 | A growing rate below $1/a$ is guaranteed. The other exponents depend on the cubic discriminant. Repeated exponents have a single Jordan block each. |
+| $B=0$, regular lapse elimination | 2 | The uncoupled system already grows. A second growing pair appears for positive lapse coefficient $V$. |
+| $B=0$, tuned $V=0$ | 1 | A separate constraint chain leaves one growing pair. |
+
+The [supplement](manuscript/supplementary.tex) treats the homogeneous and dipole sectors separately and gives conditions for extending the count to stationary smooth mass laws. The [audit](docs/static-audit.md) distinguishes energy signs from growth, orders the positive-$B$ collisions and documents a numerical failure near tuning.
+
+For $A/B>0$ the formal continuum has arbitrarily fast short-wavelength growth. The calculation supplies no physical cutoff. A prepared harmonic, a finite-time transfer matrix or a formal nonlinear series cannot establish nonlinear stability or observational viability. See [limitations](docs/limitations.md) and [open questions](docs/open-questions.md).
+
+## Reproduce the results
+
+Use Python 3.11 or later in an activated virtual environment at the repository root. Keep assertions enabled.
+
+~~~sh
+python -m pip install -r requirements.txt
+python -m pytest -q tests v0.4/tests v0.5/tests v0.5.1/tests
+python scripts/audit_grid.py
+python -B verification/high_precision.py
+python -B scripts/reproduce_results.py --output reproduced-results
+~~~
+
+The two audits compare 945 sets and 5,400 labels using binary64 and 70-digit arithmetic. The last command regenerates the spectra, counts table, five figures and additional calculations. Use a fresh output directory. For isolated nonlinear checks, environment records and PDF builds see [verification](verification/README.md). The scan is illustrative and supplies no probabilities.
+
+## Repository guide
+
+| Location | Contents |
 |---|---|
-| **Research question** | What follows if a probe mass depends on spatial and temporal gradients of an environmental energy-density scalar, and does the lapse constraint remove the resulting scalar mode? |
-| **Completion** | Canonical scalar with timelike gradient, irrotational dust current, closed Einstein-static geometry of radius \(a\). |
-| **Degree-of-freedom result** | For nonzero temporal coupling \(B\), positive densities, and generic scalar harmonics \(l\ge 2\): **three** scalar canonical pairs. The uncoupled scalar-plus-dust system on the same background has **two**. |
-| **Stability result** | \(B<0\) forces an additional real growth rate above \(1/a\). The uncoupled Einstein-static background already has a real growth rate below \(1/a\). |
-| **Status** | Prepared for academic review. Unpublished. Not peer reviewed. Not experimentally tested. No license selected. |
+| [manuscript](manuscript/) | Current [article source](manuscript/main.tex), supplement, references and publication figures |
+| [docs](docs/) | [Theory](docs/theoretical-framework.md), [literature comparison](docs/literature.md), [results](docs/results.md) and audit |
+| [scripts](scripts/) and [tests](tests/) | Reproduction commands, symbolic and numerical regression checks |
+| [verification](verification/) and [independent](independent/) | Release evidence, alternative calculations and recorded failed trials |
+| [src/gdem](src/gdem/), [experiments](experiments/), [results](results/), [report](report/) | Earlier prescribed-background particle studies |
+| [v0.4](v0.4/), [v0.5](v0.5/), [v0.5.1](v0.5.1/) | Historical audits. The [closure archive](v0.5.1/closure/) remains an input to current checks. |
 
-The degree-of-freedom count and the stability bounds are properties of this completion and background. Derivative-dependent matter metrics, variable-mass particle actions, and scalar-fluid gradient operators already appear in the literature cited below. This repository records one explicit construction and the calculation performed for it.
+## Citation and assistance
 
-**Read first:** [one-page summary (PDF)](docs/research-summary.pdf) · [summary (Markdown)](docs/research-summary.md) · [manuscript source](manuscript/main.tex) · [article PDF](manuscript/main.pdf) · [supplement](manuscript/supplementary-material.pdf)
+Cite Sarthak Sahu, *Derivative-Dependent Environmental Mass Couplings: Gravitational Constraints and Stability*, unpublished manuscript, with the Git revision used. See [CITATION.cff](CITATION.cff). No license has been selected.
 
-## Contents
-
-1. [Research question and motivation](#research-question-and-motivation)
-2. [Abstract](#abstract)
-3. [Mathematical formulation](#mathematical-formulation)
-4. [Specified gravitational completion](#specified-gravitational-completion)
-5. [Methodology](#methodology)
-6. [Main theoretical findings](#main-theoretical-findings)
-7. [Computation and reproducibility](#computation-and-reproducibility)
-8. [Repository structure](#repository-structure)
-9. [Limitations and open questions](#limitations-and-open-questions)
-10. [References](#references)
-11. [Citation](#citation)
-12. [Research status](#research-status)
-
-## Research question and motivation
-
-A mass that is prescribed along a worldline can change a trajectory without adding a field. If the environment determines that mass through the gradient of its rest energy, the coupling can differentiate a quantity that already contains a velocity. For a canonical scalar, the rest energy depends on \(\nabla\psi\), so \(\nabla q\) contains second derivatives of \(\psi\).
-
-The manuscript asks two questions. Does the gravitational lapse constraint remove the mode associated with the temporal coupling? If a growing mode remains, how is it separated from the perturbation growth already present in a static universe filled with dust?
-
-The background used for that comparison is closed and has constant density, so the coupling vanishes in the background solution and enters only the second variation. Discrete spherical harmonics supply the curvature radius \(a\) as a length.
-
-## Abstract
-
-We study irrotational dust whose mass depends on spatial and
-flow-parallel gradients of the log of a shifted environmental energy
-density. In Einstein gravity with a canonical timelike scalar clock
-on a closed Einstein-static solution, a stationary smooth mass law
-has three scalar canonical pairs per harmonic \(l\ge2\) precisely
-when its slope in the squared temporal gradient is nonzero.
-Otherwise two pairs remain, or one at a tuned lapse coefficient.
-For linear gradient couplings \(A,B\), negative temporal coupling
-\(B\) forces a second growing rate above the inverse radius.
-At spatial tuning four exponents diverge as \(|B|^{-1/4}\), and
-a driven nonlinear lapse response becomes nonuniform.
-For \(A/B>0\) the formal continuum admits arbitrarily fast
-short-wavelength growth. In one example the quadrupole e-folding
-time increases by \(0.46\%\) while higher harmonics grow rapidly.
-The comparison applies to an isolated linear mode and supplies
-no observational prediction.
-
-## Mathematical formulation
-
-Natural units \(c=\hbar=1\) and signature \((-+++)\). The environmental velocity \(u^\mu\) is a future-directed unit timelike vector. The probe velocity \(U^\mu\) is a separate field. They coincide on the Einstein-static background and can fluctuate independently.
-
-\[
-h^{\mu\nu}=g^{\mu\nu}+u^\mu u^\nu
-\]
-
-\[
-\rho_E=T^{(\mathrm{env})}_{\mu\nu}u^\mu u^\nu,
-\qquad
-q=\ln\!\left(1+\frac{\rho_E}{\rho_*}\right)
-\]
-
-\[
-G_s=h^{\mu\nu}\nabla_\mu q\nabla_\nu q,
-\qquad
-G_t=(u^\mu\nabla_\mu q)^2
-\]
-
-\[
-F=1+AG_s+BG_t,
-\qquad
-m_{\mathrm{eff}}=m_0 F,
-\qquad
-S_p=-m_0\int F\,\mathrm{d}s
-\]
-
-The domain used for this construction is
-
-\[
-\rho_*>0,\qquad \rho_*+\rho_E>0,\qquad F>0.
-\]
-
-\(A\) and \(B\) have mass dimension \(-2\). Energy densities have dimension four. \(F\) and \(q\) are dimensionless. The same derivative structure can be written
-
-\[
-F-1=A\,\nabla_\mu q\nabla^\mu q+(A+B)\,(u^\mu\nabla_\mu q)^2.
-\]
-
-For a general smooth map \(q=f(\rho_E)\) the quadratic response depends on \(f'^2\). On a uniform background only that slope enters, so the quadratic spectrum does not select the logarithm. The logarithm is the map chosen for the action.
-
-Varying the point-particle action at fixed endpoints and projecting orthogonal to \(U^\mu\) gives
-
-\[
-U^\nu\nabla_\nu U^\mu
-=-(g^{\mu\nu}+U^\mu U^\nu)\nabla_\nu\ln F.
-\]
-
-For \(F>0\), the conformal metric \(\tilde g_{\mu\nu}=F^2 g_{\mu\nu}\) satisfies \(\mathrm{d}\tilde s=F\,\mathrm{d}s\). The point-particle action is then exactly \(-m_0\int\mathrm{d}\tilde s\). That identity equates the probe worldline theories. It leaves the gravitational action to be specified separately.
-
-```mermaid
-flowchart LR
-  env["Environmental stress T_env"] --> rho["Rest density rho_E"]
-  rho --> q["q = ln(1 + rho_E / rho_*)"]
-  q --> inv["Invariants G_s and G_t"]
-  inv --> F["F = 1 + A G_s + B G_t"]
-  F --> Sp["Probe action -m_0 integral F ds"]
-  Sp --> conf["Point-particle metric F^2 g"]
-  Sp --> grav["Constraint and stability analysis"]
-```
-
-Further definitions, dimensions, and the flat-space Hamiltonian are in [the theoretical framework](docs/theoretical-framework.md).
-
-## Specified gravitational completion
-
-The analyzed field theory couples Einstein gravity and a canonical scalar to one irrotational dust current. It is the completion chosen for the constraint calculation, and it is not a prescription for an arbitrary environmental stress tensor.
-
-\[
-S_{g\psi}=\int\mathrm{d}^4x\sqrt{-g}\left(\frac{M^2}{2}R+\frac{Z}{2}-V_0\right),
-\qquad
-Z=-\nabla_\mu\psi\nabla^\mu\psi>0.
-\]
-
-\(M\) is the reduced Planck mass and \(V_0\) is constant. The future environmental frame is \(u^\mu=-\nabla^\mu\psi/\sqrt{Z}\). The canonical scalar stress then gives \(\rho_E=Z/2+V_0\), so \(\nabla q\) contains second derivatives of \(\psi\). The frame is undefined at \(Z=0\).
-
-The probe sector used in the continuum calculation is a smooth irrotational dust stream, obtained formally by coarse graining a collection of worldlines away from caustics:
-
-\[
-S_d=\int\mathrm{d}^4x\left[-m_0\mathcal{N} F+\mathcal{J}^\mu\partial_\mu\ell\right],
-\qquad
-\mathcal{N}=\sqrt{-g_{\mu\nu}\mathcal{J}^\mu\mathcal{J}^\nu}.
-\]
-
-The total action is \(S_{g\psi}+S_d\). Current conservation and \(\partial_\mu\ell=-m_0 F U_\mu\) follow from varying \(\ell\) and \(\mathcal{J}^\mu\). On shell, the scalar and dust sectors can exchange energy and momentum. Their sum satisfies the conservation identity implied by the contracted Bianchi identity. The signs are derived in the supplement.
-
-The closed Einstein-static background is
-
-\[
-\mathrm{d}s^2=-\mathrm{d}t^2+a^2\mathrm{d}\Omega_3^2,
-\qquad
-\psi=\kappa t,\quad \kappa>0,
-\qquad
-\rho_d=m_0 n_0>0.
-\]
-
-Because \(\nabla q=0\) on this solution, \(F\) and its first variation receive no correction. The background relations are
-
-\[
-\frac{2M^2}{a^2}=\kappa^2+\rho_d,
-\qquad
-V_0=\kappa^2+\frac{\rho_d}{2}.
-\]
-
-The same background is used for every branch of \(A\) and \(B\).
-
-## Methodology
-
-The analytical steps, all carried out in the manuscript and supplement, are:
-
-1. Covariant variation of the point-particle action at fixed environment, followed by the Legendre transform in inertial Minkowski coordinates.
-2. Exact rewriting of that particle action on the conformal metric \(F^2 g_{\mu\nu}\) wherever \(F>0\).
-3. Replacement of a discrete worldline sum by the irrotational dust action above, and coupling to the canonical scalar through \(q(\rho_E)\).
-4. Hamiltonian constraint analysis of the quadratic scalar sector at \(B\neq 0\), including the bracket matrix, first-class combinations, and clock gauge.
-5. A separate elimination for \(B=0\), performed by setting \(B=0\) in the quadratic Lagrangian before solving the lapse constraint.
-6. Reduction to a characteristic polynomial \(P(z)\) in \(z=\sigma^2\), and sign tests on \(P(0)\) and \(P(a^{-2})\).
-7. A dimensionless scan of 945 parameter sets, archived and rechecked by the scripts below.
-
-Appendix G reduces the transverse sectors on homogeneous comoving backgrounds. The generic scalar count starts at \(l\ge 2\). Harmonics \(l=0\) and \(l=1\) are excluded from that count because the constraint rank changes. Details are in [methodology](docs/methodology.md).
-
-## Main theoretical findings
-
-### Phase space on the analyzed branch
-
-After two elementary second-class pairs are removed, seven canonical pairs remain, with coordinates \((\pi,Q,\alpha,\zeta,\theta,\chi,v)\). On the Einstein-static background with \(\rho_d>0\), \(\kappa>0\), \(B\neq 0\), and generic \(l\ge 2\), the bracket matrix has rank four. Two constraints are first class and four are second class. The reduced phase-space dimension is
-
-\[
-\dim\Gamma_{\mathrm{red}}=14-2\cdot 2-4=6,
-\qquad
-N_{\mathrm{scalar}}=3.
-\]
-
-The uncoupled canonical-scalar plus irrotational-dust theory on the same background has two scalar pairs. The \(B=0\) branch also has its own constraint structure. Where the lapse coefficient \(V\neq 0\), that branch has two scalar pairs. The three-pair count is not a statement about every GDEM model.
-
-### Reduced Hamiltonian and characteristic polynomial
-
-In the scalar clock gauge the reduced quadratic Hamiltonian retains the lapse perturbation and its momentum. One coefficient is
-
-\[
-r=-\frac{D_0^2}{4\mu m_0 B\kappa^4}.
-\]
-
-For \(B>0\), and for the positive factors fixed by the background, \(r<0\). The term \(r p_\alpha^2\) is then unbounded below along that momentum. For \(B<0\), \(r>0\), while the cross term \(m_0\alpha p_\theta\) still makes the quadratic form indefinite. The sign of the Hamiltonian and the signs of the growth rates are different pieces of information. A negative-energy direction does not by itself assign a value of \(\sigma\).
-
-Modes \(e^{\sigma t}\) with \(z=\sigma^2\) and \(\tau_a=a^{-2}\) obey the monic cubic
-
-\[
-P(z)=(z-\tau_a)\bigl(z^2+4rVz-r H_0\bigr)-r J z.
-\]
-
-The manuscript’s sign test gives:
-
-| Branch | What the polynomial establishes |
-|---|---|
-| \(B<0\) | Exactly three simple roots, \(z_1<0<z_2<\tau_a<z_3\). One oscillatory pair, one real growth/decay pair with rate below \(1/a\), and one real growth/decay pair with rate above \(1/a\). The upper pair is absent from the uncoupled control. |
-| \(B>0\) | At least one root in the interval \((0,\tau_a)\). The other two roots are both negative, both positive, or a complex-conjugate pair. All three patterns occur in the scan. |
-| \(B=0\) | Reduced separately. One root lies in \((0,\tau_a)\). A second root lies above \(\tau_a\) when \(V>0\). At \(V=0\) the lapse equation changes and the polynomial degree drops. One canonical pair survives for \(l\ge2\). |
-
-A negative real \(z\) is an oscillatory pair. A positive real \(z\) is a real growth/decay pair. A complex conjugate pair of \(z\) produces four exponents that both oscillate and grow or decay. Repeated roots need a separate check of the eigenvectors.
-
-### Baseline
-
-The lower interval \((0,\tau_a)\) is already occupied when \(A=B=0\). Growth below \(1/a\) is a property of this Einstein-static scalar-clock dust background. It does not identify a coupling-induced instability. The coupling-dependent statements are the second real rate for \(B<0\), the parameter-dependent remainder of the spectrum for \(B>0\), and the second real rate on the regular \(B=0\), \(V>0\) side of the positive-\(A\) threshold.
-
-### Numerical scan
-
-The archived grid uses \(x=\rho_d/\kappa^2\), \(y=\rho_*/\kappa^2\), \(\hat A=\kappa A\), \(\hat B=\kappa B\), with \(a\sqrt{\kappa}=m_0/\sqrt{\kappa}=1\), and
-
-\[
-\begin{aligned}
-x&\in\{0.25,1,4\},&
-y&\in\{0.1,1,10\},&
-\hat A&\in\{-0.1,0,0.1\},\\
-\hat B&\in\{0,\pm 10^{-4},\pm 0.01,\pm 0.1\},&
-l&\in\{2,3,10,100,1000\}.
-\end{aligned}
-\]
-
-That is 945 sets. In these units every set has a real rate below 1. All 405 sets with \(B<0\) have a second real rate above 1. The 405 sets with \(B>0\) split into 256 with one real pair and two imaginary pairs, 64 with three real pairs, and 85 with one real pair plus a complex quartet. Of the 135 sets with \(B=0\), 112 have one real pair and one imaginary pair, and 23 have two real pairs. These are the counts in [`manuscript/tables/counts.tex`](manuscript/tables/counts.tex). The figure is [`manuscript/figures/growth.pdf`](manuscript/figures/growth.pdf).
-
-At large \(k_l^2\) with fixed nonzero \(A\) and \(B\), balancing the leading terms of \(P(z)\) produces a formal fast root \(z\sim (A/B)k_l^2\). The manuscript does not assign that extrapolation a physical short-distance regime.
-
-In the numerical comparison reported in [`manuscript/supplementary.tex`](manuscript/supplementary.tex) (Section 6) and [`v0.5.1/final_audit/audit_machine_results.json`](v0.5.1/final_audit/audit_machine_results.json), matching the six matrix eigenvalues of the 810 nonzero-\(B\) sets (4,860 spectrum rows) against the roots of the analytic polynomial gives a maximum unit-floor difference of \(8.1104\times10^{-11}\) (denominator \(\max(1,|\lambda_i|)\)) and a maximum strict relative difference of \(9.0677\times10^{-11}\) (denominator \(|\lambda_i|\)). The 135 \(B=0\) sets account for 540 comparison rows (`09_baseline_comparison.csv`). A separate 80-digit comparison at the single rational point \((x,y,\hat A,\hat B,l)=(1,1,0,10^{-4},2)\) agrees to \(1.4211\times10^{-13}\) in absolute magnitude; that single-point check does not prove global numerical conditioning across the grid.
-
-The derivations and the scope of each statement are collected in [results](docs/results.md).
-
-## Computation and reproducibility
-
-See the [integrated verification record](verification/README.md) for the full suite, independent polynomial comparison and source diffs.
-
-The [master classification](docs/master-classification.md) includes the tuned branch, repeated roots and exceptional harmonics. The [supplement](manuscript/supplementary-material.pdf) gives the local expanding example and interaction analysis. The [verification note](docs/verification-note.md) derives the fixed-momentum limit. See [remaining questions](docs/open-questions.md).
-
-
-Two different calculations live in this working tree. They should not be treated as one numerical experiment.
-
-| Layer | What it computes | How to run it |
-|---|---|---|
-| Manuscript spectra | Quadratic scalar eigenvalues of the Einstein-static completion, 945 archived sets | `python scripts/reproduce_results.py` |
-| Constraint tests | Symbolic rank and identity checks for the v0.5.1 scalar constraints | `python -m pytest -q v0.5.1/tests/test_constraint_checks.py` |
-| Prescribed-background particle package | Flat-space profiles for \(F=1+\alpha\ell_s^2|\nabla q|^2+\beta(c\tau_t)^2\dot q^2\) | `python -m pytest -q tests` |
-
-The root package in `src/gdem` uses parameters \((\alpha,\beta,\ell_s,\tau_t)\). That expression is a prescribed-background ansatz in the code’s own coordinates. It is not the curved decomposition \(G_s,G_t\) of the manuscript, and its outputs are not predictions of the Einstein-static scan.
-
-Run `python -B scripts/reproduce_results.py --output reproduced-results` from the repository root with the scientific Python dependencies installed. This expands the mode action symbolically, reruns the matrix eigensolver on all 945 sets, compares exponents to the archive, and regenerates the parameter table, counts, growth plot and positive-\(B\) phase diagram. It also computes the cubic zonal solution, five evolving transfer matrices, the clock event and the expansion figure. Use `--archive-only` to verify archived hashes, signatures and plots without running the eigensolver.
-
-The full run additionally needs scripts/exact_zonal.py, extend.py, static_check.py, crosscheck.py, harmonics.py and review_checks.py. See [verified dependencies](environment/verified.txt) and [reproduction instructions](verification/README.md).
-
-The historical runner `python experiments/run_all.py` overwrites its historical results directory. For the referee revision test record and scope, see [the gap assessment](docs/referee-gap-assessment.md).
-
-## Repository structure
-
-The layout follows the files that were already here. Historical snapshots were not moved.
-
-```text
-README.md                 this page
-CITATION.cff              citation and repository metadata
-manuscript/               current LaTeX source, figure, table, and built PDFs
-  main.tex
-  supplementary.tex
-  main.pdf                article PDF
-  supplementary-material.pdf  mathematical supplement PDF
-docs/                     reading notes and one-page summary for review
-environment/              version pin used for the paper calculations
-scripts/                  spectrum checker and reproduction entry point
-src/gdem/                 prescribed-background particle package
-tests/test_model.py       tests for that package
-experiments/run_all.py    particle-profile runner; rewrites results/
-results/                  archived output of the particle runner
-report/                   notes on the particle package
-v0.5.1/closure/           spectra, mode scan, and constraint audit used by the paper
-v0.5.1/tests/             three symbolic constraint tests
-v0.5.1/final_audit/       machine-readable and analytical verification reports
-v0.5.1/report/            derivation reports
-v0.4/  v0.5/              earlier audits included in the regression suite
-```
-
-
-## Limitations and open questions
-
-- The three-pair count is for the canonical-scalar, irrotational-dust, Einstein-static branch at generic \(l\ge 2\) with \(B\neq 0\), \(\kappa>0\), and \(\rho_d>0\).
-- Defining \(u^\mu\) from \(\psi\) requires \(Z>0\).
-- The continuum probe is one irrotational stream. Multistream flow, caustics, and point-particle self-fields need separate prescriptions.
-- The Einstein-static background has its own growing mode below \(1/a\).
-- Agreement between the scan, the polynomial, and the archived table is a consistency check of this calculation. It is not a measurement.
-- No nonlinear stability theorem, physical ultraviolet cutoff, or calibrated parameter hierarchy is claimed.
-- \(l=0\), \(l=1\), vector modes, and tensor modes are not included in \(N_{\mathrm{scalar}}=3\).
-- The \(B\to 0\) limit of the nonzero-\(B\) reduced Hamiltonian is singular because \(r\propto 1/B\). The spatial-only branch is the direct \(B=0\) reduction.
-
-A longer account is in [limitations](docs/limitations.md).
-
-The scientific limits and remaining research questions are collected in [open problems](docs/open-questions.md).
-
-## References
-
-The manuscript bibliography is [`manuscript/references.bib`](manuscript/references.bib). The works that locate the construction relative to existing theory are:
-
-1. J. D. Bekenstein, “Relation between physical and gravitational geometry,” Phys. Rev. D **48**, 3641 (1993), [doi:10.1103/PhysRevD.48.3641](https://doi.org/10.1103/PhysRevD.48.3641).
-2. J. Noller, “Derivative chameleons,” JCAP **07**, 013 (2012), [doi:10.1088/1475-7516/2012/07/013](https://doi.org/10.1088/1475-7516/2012/07/013).
-3. M. Zumalacárregui and J. García-Bellido, “Transforming gravity: From derivative couplings to matter to second-order scalar-tensor theories beyond the Horndeski Lagrangian,” Phys. Rev. D **89**, 064046 (2014), [doi:10.1103/PhysRevD.89.064046](https://doi.org/10.1103/PhysRevD.89.064046).
-4. G. Ballesteros, “The effective theory of fluids at NLO and implications for dark energy,” JCAP **03**, 001 (2015), [doi:10.1088/1475-7516/2015/03/001](https://doi.org/10.1088/1475-7516/2015/03/001). The manuscript compares the two scalar-gradient contractions with that fluid basis and does not identify the actions.
-5. T. S. Koivisto, E. N. Saridakis, and N. Tamanini, “Scalar-fluid theories: cosmological perturbations and large-scale structure,” JCAP **09**, 047 (2015), [doi:10.1088/1475-7516/2015/09/047](https://doi.org/10.1088/1475-7516/2015/09/047).
-6. C. G. Böhmer, N. Tamanini, and M. Wright, “Einstein static universe in scalar-fluid theories,” Phys. Rev. D **92**, 124067 (2015), [doi:10.1103/PhysRevD.92.124067](https://doi.org/10.1103/PhysRevD.92.124067).
-7. D. Langlois and K. Noui, “Hamiltonian analysis of higher derivative scalar-tensor theories,” JCAP **07**, 016 (2016), [doi:10.1088/1475-7516/2016/07/016](https://doi.org/10.1088/1475-7516/2016/07/016).
-8. L. Ansell, T. Heinzl, and A. Ilderton, “Superintegrable relativistic systems in scalar background fields,” J. Phys. A **51**, 495203 (2018), [doi:10.1088/1751-8121/aae9fb](https://doi.org/10.1088/1751-8121/aae9fb).
-9. C. Deffayet and S. Garcia-Saenz, “Degeneracy, matter coupling, and disformal transformations in scalar-tensor theories,” Phys. Rev. D **102**, 064037 (2020), [doi:10.1103/PhysRevD.102.064037](https://doi.org/10.1103/PhysRevD.102.064037).
-10. A. Naruko, R. Saito, N. Tanahashi, and D. Yamauchi, “Ostrogradsky mode in scalar-tensor theories with higher-order derivative couplings to matter,” PTEP **2023**, 053E02 (2023), [doi:10.1093/ptep/ptad049](https://doi.org/10.1093/ptep/ptad049).
-11. T. Ikeda, K. Takahashi, and T. Kobayashi, “Consistency of higher-derivative couplings to matter fields in scalar-tensor gravity,” Phys. Rev. D **108**, 044006 (2023), [doi:10.1103/PhysRevD.108.044006](https://doi.org/10.1103/PhysRevD.108.044006).
-
-The bibliography also cites Jiménez, Cembranos, and Sánchez Velázquez (2018), Drobczyk (2025), De Vicente (2026), and the higher-order scalar-tensor effective description of Langlois, Mancarella, Noui, and Vernizzi (2017).
-
-## Citation
-
-Sarthak Sahu. *Derivative-Dependent Environmental Mass Couplings: Gravitational Constraints and Stability.* Independent Student Researcher, India. Research manuscript. Cite the specific Git commit used. See [citation metadata](CITATION.cff).
-
-## License
-
-No license has been selected or added.
-
-## Research status
-
-AI tools assisted substantially with the derivations, searches for counterexamples, code, numerical checks, interpretation and manuscript drafting. Comparisons between methods are internal checks. No independent human peer review has taken place. Sarthak Sahu is the sole author.
-The paper is for technical scrutiny. No experimental validation or journal acceptance is claimed.
+Sarthak Sahu is the sole author. AI tools assisted substantially with derivations, counterexample searches, code, numerical checks, interpretation, literature review and drafting. Comparisons between methods are internal checks. See the [manuscript disclosure](manuscript/disclosure.tex).

@@ -172,6 +172,19 @@ In this order the evolution matrix is
 \end{equation}
 Expansion gives $4V\det(\sigma I-\mathcal A_{\rm sp})=Q(z)=(z-\ta)(4Vz-H_0)-Jz$. Since $Q(0)=\ta H_0>0$ and $Q(\ta)=-J\ta<0$, the second zero is negative for $V<0$ and exceeds $\ta$ for $V>0$ by the sign at infinity. The uncoupled case has $V<0$ and already contains the lower growing pair. A second growing pair therefore distinguishes $V>0$ from this control. Writing $V=-a^3\kappa^2(1-2\eta_s k_l^2)/2$ with $\eta_s=\rho_d A\kappa^2/D_0^2$ locates the positive-$A$ singularity at $k_l=(2\eta_s)^{-1/2}$. \par
 \input{singular}
+\paragraph{Energy inertia for $l\ge2$.}
+Count positive and negative squares after reduction. Completing
+the $p_\zeta,\theta$ block gives two positive squares by $K,H_0>0$.
+For $B\ne0$ shift $p_\theta$ by $(W\zeta+V\alpha)/m$ in the
+quadratic form. The resulting cross term gives one sign of each
+kind, $U<0$ gives another negative square and $r$ fixes the last.
+Thus the inertia is $(4,2)$ for $B<0$ and $(3,3)$ for $B>0$.
+For $B=0$, the independent square in $W\zeta+mp_\theta$ gives
+$(3,1)$ for $V<0$ and $(2,2)$ for $V>0$. At tuning the surviving
+form has inertia $(1,1)$. These are congruences for energy signs,
+without assuming canonical changes of variables. No reduced form
+here has a null eigenvalue, even at a spectral collision.
+
 \input{transition}
 
 \section{Numerical verification}
@@ -204,6 +217,16 @@ scalar classification and near numerical cancellation. A second solver
 forms the normalized polynomial of the article in \(z\), takes both
 square roots and matches all 945 sets with maximum unit-floor discrepancy
 \(3.24\times10^{-10}\).
+The additional \texttt{audit\_grid.py} check uses
+$\dot\zeta$ and $P_d=p_\theta+b\zeta/(2K)$ in scan units.
+Then $\dot P_d=-H_0\theta/2$ and
+$\ddot\zeta=\zeta+\alpha/(1+\rho_d/\kappa^2)$.
+It matches both solvers bijectively to the archive and checks
+each mode label. Near $V=0$ the spatial matrix formed by division
+by $V$ can lose the finite pair in binary64. The spatial polynomial
+check constructs the coefficients as rationals and obtains the
+root of smaller magnitude by the product identity. Exactly at tuning the
+constraint calculation above applies.
 \appendix
 \input{exceptional}
 \input{cosmology}

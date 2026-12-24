@@ -1,3 +1,10 @@
+# Static spectrum audit
+
+- Added an independent matrix formulation and comparisons of all 5,400 individual labels. Fixed loss of rational offsets in array classification and added a spatial solver for nearly singular cases.
+- Derived collision ordering at fixed positive temporal coupling and inertia after constraint reduction. Rebuilt the article and supplement.
+- Included harmonic figures in the normal reproduction run, added a separate build output option and placed the new checks in the isolated workflow.
+- Replaced the landing page and added [audit results](docs/static-audit.md) and [literature comparisons](docs/literature.md). Original release notes follow.
+
 # Paper 1 release changes
 
 The release is based on Git commit 1be5926c7f9ec00ba7a2344afd06d435fb86fc80 and the subsequent review snapshot. It adds the confirmed author and affiliation, AI disclosure, focused future work, the limiting curvature residue, an explicit complexification argument, DOI corrections and an isolated reproduction runner. The [manifest](verification/manifest.tsv) identifies the release payload. The remaining notes record the scientific changes since the previous candidate.
