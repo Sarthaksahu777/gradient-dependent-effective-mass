@@ -1,51 +1,51 @@
-"""Check the paper spectra and rebuild Table 1 and Figure 1 away from source."""
+"""Reproduce the referee revision, or independently verify stored evidence."""
 import argparse
-import hashlib
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
-import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CLOSURE = ROOT / "v0.5.1" / "closure"
-DATA = ("05_mode_spectrum.csv", "09_baseline_comparison.csv")
 
 
 def run(*args):
-    subprocess.run([sys.executable, "-B", *args], check=True,
+    subprocess.run([sys.executable, "-B", *map(str, args)], check=True,
                    env={**os.environ, "MPLBACKEND": "Agg", "PYTHONOPTIMIZE": ""})
 
 
 def main():
+    if not __debug__:
+        raise RuntimeError("Run without optimization to enable checks")
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--archive-only", action="store_true",
+                        help="Check stored hashes and spectra without rerunning eigensolvers")
     parser.add_argument("--regenerate", action="store_true",
-                        help="Run the released eigensolver and require exact CSV matches")
-    parser.add_argument("--output", type=Path, help="New directory for keeping outputs")
+                        help="Run independent regeneration (the default)")
+    parser.add_argument("--output", type=Path, default=Path("reproduced-results"))
     args = parser.parse_args()
-    with tempfile.TemporaryDirectory(prefix="gdem-") as tmp:
-        work = Path(tmp)
-        data = CLOSURE
-        if args.regenerate:
-            data = work
-            run(shutil.copy2(CLOSURE / "mode_scan.py", work))
-            for name in DATA:
-                if (data / name).read_bytes() != (CLOSURE / name).read_bytes():
-                    raise SystemExit(f"{name} differs from the archive. Check platform, "
-                                     "numerical libraries and line endings.")
-            print("Both regenerated CSVs match the supplied bytes.")
-        run(ROOT / "scripts" / "verify_scan.py", data, work)
-        for name in ("tables/counts.tex", "figures/growth.pdf"):
-            payload = (work / name).read_bytes()
-            original = (ROOT / "manuscript" / name).read_bytes()
-            if name.endswith(".tex") and payload.splitlines() != original.splitlines():
-                raise SystemExit("Table 1 differs from the supplied table.")
-            print(name, hashlib.sha256(payload).hexdigest(),
-                  "byte match" if payload == original else "bytes differ, inspect rendering or line endings")
-        if args.output:
-            shutil.copytree(work, args.output)
-    print("Verified 945 parameter sets and Table 1.")
+    if args.archive_only and args.regenerate:
+        parser.error("--archive-only and --regenerate are mutually exclusive")
+    output = args.output.resolve()
+    if output.is_relative_to(CLOSURE):
+        parser.error("Output must be outside the archived evidence directory")
+    if args.archive_only:
+        run(ROOT / "scripts" / "verify_scan.py", CLOSURE, output)
+    else:
+        run(ROOT / "scripts" / "referee_checks.py", output)
+        from tuned import run as tuned_series
+        from expanding import run as expanding_modes
+        tuned_series(output / "zonal.json")
+        expanding_modes(output)
+        from referee_checks import compare
+        compare(CLOSURE, output, output)
+        run(ROOT / "scripts" / "verify_scan.py", output, output, "--regenerated")
+        (output / "figures" / "positive-b-phase.pdf").write_bytes(
+            (output / "positive-b-phase.pdf").read_bytes())
+    generated_table = output / "tables" / "counts.tex"
+    assert generated_table.read_text().splitlines() == (
+        ROOT / "manuscript" / "tables" / "counts.tex").read_text().splitlines()
+    print(f"Spectrum checks, counts table and growth figure complete in {output}")
 
 
 if __name__ == "__main__":

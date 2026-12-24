@@ -1,0 +1,6 @@
+matched 100 exact components including structural zeros
+coupled 0 l 2 worst relative error 5.106184294640387e-15
+coupled 1 l 2 worst relative error 1.799228852679639e-15
+coupled 1 l 3 worst relative error 1.1116757436993493e-15
+coupled 1 l 10 worst relative error 2.0068877614997407e-14
+coupled 1 l 100 worst relative error 1.7738165498605992e-13

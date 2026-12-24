@@ -1,3 +1,5 @@
+> Historical baseline record. See [the integrated assessment](referee-gap-assessment.md) for current test and manuscript status.
+
 # Repository audit
 
 Inspection date: 24 December 2026. Branch `v0.5.1`, commit `abab16d`, message “Record final GDEM corrections, reproducibility and paper decision.” Local branches verified:

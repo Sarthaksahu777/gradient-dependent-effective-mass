@@ -1,0 +1,242 @@
+\section{Constraint rank and fixed charges beyond linear order}
+\label{app:persistence}
+\subsection{Eliminating the spatial current}
+Let \(j=\Jc^0>0\) be a coordinate density and write the spatial
+metric as \(h_{ij}\) in this appendix. For
+\(v^i=(\Jc^i/j+N^i)/N\) the dust Lagrangian density is
+\[
+ j(\dot\ell-N^i\partial_i\ell)+Nj[v^i\partial_i\ell-mF\sqrt{1-v^2}].
+\]
+Stationarity gives \(v_i=-\partial_i\ell/E\), with
+\(E=\sqrt{m^2F^2+h^{ij}\partial_i\ell\partial_j\ell}\), for \(F>0\).
+Thus the reduced matter term is \(j(\dot\ell-N^i\partial_i\ell-NE)\).
+For \(B=0,\ \psi=\kappa t,\ \ell=mt+\theta\), the exact Hamiltonian
+apart from the spatial momentum constraint is
+\begin{equation}
+ {\cal H}=N{\cal H}_{\rm GR}+\sqrt h(NV_0-\kappa^2/(2N))
+ +j(NE-m),\qquad F=1+A q_N^2 |DN|_h^2 .
+ \label{radialH}
+\end{equation}
+The lapse primary has secondary \(\delta H/\delta N=0\).
+Its bracket is minus the lapse functional Hessian. At homogeneous
+comoving data of radius \(a'\), the eigenvalue per physical volume
+of the Hessian for a harmonic L is
+\[
+ -\kappa^2/N^3+2\rho_d' A N q_N^2 L/a'^2 .
+\]
+The GR momentum part is linear in N at fixed canonical metric data.
+
+\subsection{An exact lifting direction at fixed charges}
+Choose \(a'=ab,\ \rho_d'=\rho_d b^{-3}\), and preserve the total
+scalar shift charge by setting \(N=b^3\). Indeed the spatial response
+vanishes on homogeneous data and the proper clock slope is
+\(\kappa b^{-3}\). The closed Friedmann equation becomes
+\[
+ 3M^2 H_{\rm proper}^2=\tfrac12\kappa^2 b^{-6}+\rho_d b^{-3}
+ +V_0-3M^2\tau b^{-2}.
+\]
+Its right side and first derivative vanish at unity, while the second
+derivative is \(12\kappa^2+3\rho_d>0\).
+Nearby expanding and contracting initial data therefore exist on the
+same charge level and obey the ordinary homogeneous equations.
+At the originally tuned L the ratio of the positive gradient term to
+the magnitude of the local term is exactly
+\[
+ b^{-11}\left[\frac{D_0}{D_0+\kappa^2(b^{-6}-1)/2}\right]^2.
+\]
+Its derivative at unity is \(-11+6\kappa^2/D_0<0\).
+Consequently the kernel fails to persist on an open neighborhood of
+constrained data even at fixed charges. Maintaining this instantaneous
+zero along that family would require changing A by the reciprocal
+ratio. This rules out a structural one-pair reduction in that neighborhood.
+It leaves open special invariant submanifolds and solution-dependent
+loss of regularity.
+
+\subsection{Second-order compatibility on the compact sphere}
+Use the scalar shift charge \(Q_\psi\) with positive homogeneous
+density \(\sqrt h\,\kappa/N\), and particle number \({\cal N}=\int j\).
+Restoring the clock momentum before time fixing, the integrated
+Hamiltonian constraint in uniform clock gauge reads
+\(H+\kappa Q_\psi+m{\cal N}=0\), with \(H\) the integral of
+\eqref{radialH} on the momentum constraint surface. This follows
+also by Legendre transformation in the spatially constant clock speed:
+after a time rescaling the clock contribution to the integrated
+constraint is the speed times its conjugate charge, with spatial
+divergences integrating to zero. The two background drifts are
+subtracted in the rotating variables. The first variation of H
+vanishes at the static point, including variation in j because of
+the subtraction \(mj\). Thus the quadratic energy must vanish for
+a tangent to the joint charge level. A homogeneous correction first
+appearing at order two cannot cancel a nonzero quadratic energy.
+
+For a pure tuned multiplet with orthonormal components
+\(\zeta_I=a_I e^{\lambda t}+b_I e^{-\lambda t}\),
+\(\lambda^2=\tau H_0/(H_0+J)\), put \(k_c=KH_0/(H_0+J)\).
+The charge condition is \(4U\,a\cdot b=0\), since
+\(P_I=\dot\zeta_I/(2k_c)\). The six spatial Killing generators also
+require \(\sum_I P_I(T_X\zeta)_I=0\) for every antisymmetric
+representation matrix \(T_X\) of a rotation X. This is the second
+variation of the integrated momentum generator
+\(\int(\pi^{ij}{\cal L}_X h_{ij}+j{\cal L}_X\theta)\);
+its linear term vanishes on the closed symmetric background.
+Equivalently \(a\cdot T_X b=0\). Pure growing data pass both tests.
+A standing combination with parallel nonzero \(a\) and \(b\) fails the energy
+test. Other first-order sectors can contribute to both conditions.
+These are necessary conditions, without a sufficiency claim.
+
+\subsection{Cubic solution in the even zonal sector}
+We now solve an explicit example. Use the numerical units
+\(a=M=\kappa=m=\rho_d=\rho_*=1,\ V_0=3/2,\ A=9/16\),
+so \(l=2\) is tuned. Normalize integrals by the unit sphere volume
+in this example. Write \(x=\cos r\) in polar angle r and use
+\(Y_l=U_l(x)=\sin[(l+1)r]/\sin r\), orthonormal for
+\(2\sqrt{1-x^2}\,dx/\pi\). The product identity
+\(U_i U_j=\sum_{d=0}^{\min(i,j)} U_{i+j-2d}\) gives
+\(U_2^2=1+U_2+U_4\) and \(U_2^3=1+3U_2+2U_4+U_6\).
+Polar rotations leave these data invariant. Averaging the variation
+over this compact group annihilates every nonsinglet test function.
+Only one of the nine tuned directions is invariant. Thus the other
+eight projections vanish identically. Reflection removes the residual
+dipole, and a regular spherically symmetric spatial metric admits a
+conformal radial coordinate near the round sphere. Regular radial
+transverse traceless data would require a singular inverse cubic
+power of \(\sin r\), hence vanish.
+
+Use \(h_{ij}=e^{2\zeta}\gamma_{ij}\) and
+\(\pi^i{}_j/\sqrt\gamma=P\delta^i_j/6+
+{\rm diag}(w,-w/2,-w/2)\). Here \(P\) is conjugate to \(\zeta\),
+and \(j/\sqrt\gamma=1+d\). Put \(N=1+\alpha\) and let primes
+denote x derivatives. The radial momentum constraint fixes
+\(w=(1-x^2)v\) by
+\[
+ 2[(1-x^2)v'-5xv]=-P'/3+P\zeta'+(1+d)\theta'.
+\]
+It follows from the divergence of the mixed momentum density along
+r. The first-order operator maps even polynomials bijectively to odd
+polynomials of degree one higher. This solves the longitudinal
+constraint, with no undetermined regular radial shear. Substitution
+in \eqref{radialH}, integrating the curvature Laplacian once, gives
+the exact mean Hamiltonian
+\begin{align*}
+ H=\Big\langle &Ne^{-3\zeta}(3w^2-P^2/12)
+ -e^\zeta[3N+(1-x^2)(2N'\zeta'+N\zeta'^2)]\\
+ &+e^{3\zeta}(3N/2-1/(2N))
+ +(1+d)\{N[(1+Aq_N^2R_x N'^2)^2+R_x\theta'^2]^{1/2}-1\}
+ \Big\rangle ,
+ \\ &R_x=e^{-2\zeta}(1-x^2).
+\end{align*}
+
+Here is the expansion prescription through cubic equations, including
+quartic Hamiltonian terms. With \(X=(\zeta,P,\theta,d,\alpha)\)
+write \(H_n=[t^n]H(tX)\) and
+\[
+R_n=(-H_{n,P},H_{n,\zeta},-H_{n,d},H_{n,\theta},H_{n,\alpha}).
+\]
+Derivatives include the linear inverse above acting on the quadratic
+momentum source. Let \(M_c={\rm diag}(1,1,1,1,0)\),
+\(L_c=R_2'\), \(u=\epsilon e^{\lambda t}\), \(\lambda=\sqrt{8/13}\).
+Then \(X=\sum_{n=1}^3 u^n X_n+O(u^4)\) obeys
+\begin{align*}
+ (L_c+\lambda M_c)X_1&=0,\qquad X_1=(1,0,-10/(13\lambda),13,-10/13)U_2,\\
+ (L_c+2\lambda M_c)X_2&=-R_3(X_1),\\
+ (L_c+3\lambda M_c)X_3&=-R_4(X_1)-R_3'(X_1)X_2 .
+\end{align*}
+These are modal equations. The constant \(d\) is fixed to zero and the
+constant potential is reconstructed from \(\dot\theta_0=H_{,d_0}\).
+The constant lapse equation is retained. For \(n=2,3\) the operators
+on the indicated modes are invertible: substituting \(z=n^2 8/13\)
+into the spatial polynomial for \(l=4,6\), the tuned linear factor for
+\(l=2\), and the fixed-number homogeneous factor \(z-5/2\) gives no
+zero. The near coincidence \(32/13\) versus \(5/2\) enhances the
+mean response. No free complementary linear solutions are added.
+
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+\(n\)&\(l\)&\(\zeta\)&\(P\)&\(\theta\)&\(d\)&\(\alpha\)\\\midrule
+2&0&46.705&-453.78&97.505&0&146.53\\
+2&2&2.7681&-9.2836&0.16187&42.097&-2.9709\\
+2&4&2.9427&-70.561&-5.1738&169.22&-4.8924\\
+3&0&-15.351&71.175&0.66153&0&-5.6350\\
+3&2&-4.9066&-155.73&70.600&156.18&97.696\\
+3&4&0.15352&-2794.2&-51.775&767.80&-139.87\\
+3&6&7.7253&-5603.5&-78.272&2215.4&-140.97\\\bottomrule
+\end{tabular}
+\end{center}
+The expansion parameter must be small enough for all induced fields.
+In this gauge the averaged proper clock speed follows by expanding
+\(\langle N^{-1}\rangle=1+(100/169-\alpha_{2,0})u^2+O(u^3)\).
+The volume radius is
+\(\langle e^{3\zeta}\rangle^{1/3}=1+(\zeta_{2,0}+3/2)u^2+O(u^3)\).
+The fixed scalar charge follows through cubic order from conservation
+of \(H\) and the positive exponential weights. Numerically the absolute
+energy coefficients through order three are below \(4\,10^{-11}\).
+The code uses Gauss--Chebyshev quadrature of the second kind,
+Cauchy coefficient extraction and separate radii for gradients and
+amplitudes. Changing 36 to 48 nodes and both radii changes entries by
+less than \(10^{-6}\). This exhibits perturbative compatibility through
+third order in this symmetry class. It gives neither convergence of
+the series nor integrability for arbitrary tuned superpositions.
+
+\subsection{Splitting of the entire tuned kernel along the growing tangent}
+One can test the lapse Hessian in all nine directions, including
+those absent from the radial solution. Use the fixed unit-sphere
+measure and set \(Y=U_2,\ c=-10/13\). On the tangent,
+\((\zeta,d,\alpha)=u(1,13,c)Y\). The spatial dust potential
+gradient enters \(E\) quadratically, so it cannot contribute to the
+first variation of the lapse Hessian. For \(g(N)=Nq_N^2\) one has
+\(2Ag(1)=1/8,\ g'(1)/g(1)=-13/3\).
+For any real tuned test field f, differentiating the lapse Hessian
+at fixed canonical fields on each slice gives
+\begin{align*}
+ \left.\partial_u H_{NN}[f,f]\right|_0
+ &=-3(1-c)\langle Y f^2\rangle\\
+ &\quad+\tfrac18\left\langle
+ (11-13c/3)Y |Df|^2-(26c/3)f DY\cdot Df\right\rangle\\
+ &=\tfrac{135}{26}\langle Y f^2\rangle .
+\end{align*}
+Each gradient integral is four times the triple integral by the
+common eigenvalue eight. Polarization determines the full matrix.
+The angular momentum sectors on the polar two-sphere have
+\(j_{\rm ang}=0,1,2\), dimensions \(1,3,5\), and radial factors
+\(Y,x\sqrt{1-x^2},1-x^2\), respectively. Orthogonality makes
+multiplication by Y projected onto the kernel diagonal in this basis.
+Integrating Y against the normalized squared radial factors gives
+\(1,1/2,-1/2\). Thus all nine eigenvalues split linearly, with
+four positive and five negative slopes. The complementary block
+is separated from zero at the static point, so its Schur correction
+starts at second order. This conclusion applies along any smooth
+continuation with this tangent, independently of the induced mean
+at second order. Compatibility of the series therefore coexists
+with lifting of the instantaneous constraint kernel.
+
+\subsection{Higher compatibility and general quadrupoles}
+For any growing quadrupole replace \(Y\) by \(x^TAx\), now using
+a traceless symmetric matrix \(A\) on the unit sphere in four dimensions.
+Polarization and the sixth moment of the uniform sphere give the
+projected product on a test matrix \(B\) as
+\((AB+BA)_0/4\), with subscript zero denoting trace removal.
+Indeed the second and third harmonic moments are
+\({\rm tr}(AB)/12\) and \({\rm tr}(ABC)/24\) for symmetric
+traceless matrices. The splitting determinant is polynomial and
+nonzero at the zonal example, hence nonzero on an open dense set.
+For \(A={\rm diag}(1,1,-1,-1)\) off-block tests have zero slope.
+For growing and decaying matrices the rotation conditions reduce
+to \([A,B]=0\) by cyclicity of trace, in addition to
+\({\rm tr}(AB)=0\). Orthogonal diagonal examples pass these tests.
+Higher orders still require the nonspherical equations.
+
+In the zonal sector set \(X_{<4}=\sum_{n=1}^3 u^nX_n\).
+The fourth source is the negative coefficient of \(u^4\) in
+the static Hamilton equations evaluated on \(X_{<4}\), including
+the lapse variation. Invert \(L_c+4\lambda M_c\) on
+\(l=0,2,4,6,8\) with the same mean prescription.
+The supplied exact calculation uses rational coefficients for
+\(P/\lambda,\theta/\lambda\), polynomial inversion of the radial
+constraint and \(\langle x^{2j}\rangle={\rm Catalan}_j/4^j\).
+All five blocks invert and the fourth energy coefficient vanishes.
+The mean coefficients of \(\zeta,\alpha\) are about 4120.26 and
+23003.6. At \(l=6\) the momentum coefficient is about
+\(3.87\,10^7\). A floating contour check at this order failed
+refinement. Large coefficients restrict the useful amplitude range.
+This formal solution gives no convergence bound.

@@ -1,4 +1,4 @@
-"""Check the archived eigenvalues without solving an eigenproblem."""
+"""Validate a supplied spectrum and produce its summary and growth figure."""
 import csv, hashlib, itertools, math
 from collections import defaultdict, Counter
 from pathlib import Path
@@ -12,6 +12,8 @@ if not __debug__:
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("evidence", type=Path)
 parser.add_argument("output", type=Path)
+parser.add_argument("--regenerated", action="store_true",
+                    help="Apply structural checks to fresh spectra without archive hashes")
 args = parser.parse_args()
 base = args.output
 for sub in ("figures", "tables"):
@@ -21,7 +23,8 @@ for name, digest in [
     ("05_mode_spectrum.csv","8507034df1e84d5b637136cae4521353d1a161e95172e44abd58d2d198b9c0fc"),
     ("09_baseline_comparison.csv","ddb407f56c1a6a7275ddf7761038a572e49044b9cc5a9a1c369ece85141be2ac")]:
     raw = (args.evidence/name).read_bytes()
-    assert hashlib.sha256(raw).hexdigest() == digest, name
+    if not args.regenerated:
+        assert hashlib.sha256(raw).hexdigest() == digest, name
     for row in csv.DictReader(raw.decode().splitlines()):
         key = tuple(float(row[k]) for k in ("x_rhod_over_kappa2","y_rhostar_over_kappa2","Ahat_kappaA","Bhat_kappaB","ell"))
         i = int(row["mode"])

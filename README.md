@@ -2,6 +2,15 @@
 
 **Gravitational Constraints and Stability**
 
+**Sarthak Sahu**
+Independent Student Researcher, India
+
+[Scientific assessment](COMPLETION.md) | [Clean reproduction](verification/README.md) | [Master classification](docs/master-classification.md) | [Changes](CHANGELOG.md)
+
+This paper retains the original static theorem and adds a dust-potential derivation. At the illustrative couplings the quadrupole growth time increases by 0.46 percent while short wavelengths have unbounded growth. [Figure 2](manuscript/figures/harmonics.pdf) shows the transition. The pure growing zonal recursion is formally solvable at every order and verified through degree six. Neither convergence nor a physical cutoff has been established.
+
+Use [the review instructions](verification/README.md) for the complete pipeline. The independent folder is an archived investigation with its own historical comparison and environment. The review reruns its calculations without writing into that archive.
+
 GDEM (gradient-dependent effective mass) is an independent theoretical investigation of a probe whose effective mass depends on the spatial and flow-parallel gradients of a logarithm of environmental rest-energy density. The manuscript analyzes one gravitational completion: Einstein gravity, a canonical scalar clock, and positive-density irrotational probe dust on a closed Einstein-static background.
 
 | | |
@@ -10,7 +19,7 @@ GDEM (gradient-dependent effective mass) is an independent theoretical investiga
 | **Completion** | Canonical scalar with timelike gradient, irrotational dust current, closed Einstein-static geometry of radius \(a\). |
 | **Degree-of-freedom result** | For nonzero temporal coupling \(B\), positive densities, and generic scalar harmonics \(l\ge 2\): **three** scalar canonical pairs. The uncoupled scalar-plus-dust system on the same background has **two**. |
 | **Stability result** | \(B<0\) forces an additional real growth rate above \(1/a\). The uncoupled Einstein-static background already has a real growth rate below \(1/a\). |
-| **Status** | Prepared for academic review. Unpublished. Not peer reviewed. Not experimentally tested. Author name unconfirmed. No license selected. |
+| **Status** | Prepared for academic review. Unpublished. Not peer reviewed. Not experimentally tested. No license selected. |
 
 The degree-of-freedom count and the stability bounds are properties of this completion and background. Derivative-dependent matter metrics, variable-mass particle actions, and scalar-fluid gradient operators already appear in the literature cited below. This repository records one explicit construction and the calculation performed for it.
 
@@ -41,9 +50,22 @@ The background used for that comparison is closed and has constant density, so t
 
 ## Abstract
 
-The following is the abstract of [`manuscript/main.tex`](manuscript/main.tex).
-
-> We study a probe mass coupled to spatial and flow-parallel gradients of \(q=\ln(1+\rho_E/\rho_*)\), where \(\rho_E\) is environmental rest energy density and \(\rho_*\) is a positive reference density. We take Einstein gravity with a canonical scalar clock of slope \(\kappa>0\) and positive-density irrotational probe dust on a closed Einstein-static background of radius \(a\). At quadratic order, generic scalar harmonics \(l\ge 2\) carry three canonical pairs for nonzero temporal coupling \(B\), compared with two in the uncoupled system. The latter already has a growing rate below \(1/a\). A polynomial sign test proves that \(B<0\) forces an additional growing rate above \(1/a\). For \(B>0\) a negative momentum direction survives, with parameter-dependent spectra. At \(B=0\), positive spatial coupling \(A\) adds a growing pair above a singular kinetic threshold. The calculation establishes neither nonlinear stability nor a physical cutoff.
+We study irrotational dust whose mass depends on spatial and
+flow-parallel gradients of the log of a shifted environmental energy
+density. In Einstein gravity with a canonical timelike scalar clock
+on a closed Einstein-static solution, a stationary smooth mass law
+has three scalar canonical pairs per harmonic \(l\ge2\) precisely
+when its slope in the squared temporal gradient is nonzero.
+Otherwise two pairs remain, or one at a tuned lapse coefficient.
+For linear gradient couplings \(A,B\), negative temporal coupling
+\(B\) forces a second growing rate above the inverse radius.
+At spatial tuning four exponents diverge as \(|B|^{-1/4}\), and
+a driven nonlinear lapse response becomes nonuniform.
+For \(A/B>0\) the formal continuum admits arbitrarily fast
+short-wavelength growth. In one example the quadrupole e-folding
+time increases by \(0.46\%\) while higher harmonics grow rapidly.
+The comparison applies to an isolated linear mode and supplies
+no observational prediction.
 
 ## Mathematical formulation
 
@@ -163,7 +185,7 @@ The analytical steps, all carried out in the manuscript and supplement, are:
 6. Reduction to a characteristic polynomial \(P(z)\) in \(z=\sigma^2\), and sign tests on \(P(0)\) and \(P(a^{-2})\).
 7. A dimensionless scan of 945 parameter sets, archived and rechecked by the scripts below.
 
-Vector and tensor harmonics are outside the calculation. The generic scalar count starts at \(l\ge 2\). Harmonics \(l=0\) and \(l=1\) are excluded from that count because the constraint rank changes. Details are in [methodology](docs/methodology.md).
+Appendix G reduces the transverse sectors on homogeneous comoving backgrounds. The generic scalar count starts at \(l\ge 2\). Harmonics \(l=0\) and \(l=1\) are excluded from that count because the constraint rank changes. Details are in [methodology](docs/methodology.md).
 
 ## Main theoretical findings
 
@@ -201,7 +223,7 @@ The manuscript’s sign test gives:
 |---|---|
 | \(B<0\) | Exactly three simple roots, \(z_1<0<z_2<\tau_a<z_3\). One oscillatory pair, one real growth/decay pair with rate below \(1/a\), and one real growth/decay pair with rate above \(1/a\). The upper pair is absent from the uncoupled control. |
 | \(B>0\) | At least one root in the interval \((0,\tau_a)\). The other two roots are both negative, both positive, or a complex-conjugate pair. All three patterns occur in the scan. |
-| \(B=0\) | Reduced separately. One root lies in \((0,\tau_a)\). A second root lies above \(\tau_a\) when \(V>0\). At \(V=0\) the lapse equation changes and the polynomial degree drops. |
+| \(B=0\) | Reduced separately. One root lies in \((0,\tau_a)\). A second root lies above \(\tau_a\) when \(V>0\). At \(V=0\) the lapse equation changes and the polynomial degree drops. One canonical pair survives for \(l\ge2\). |
 
 A negative real \(z\) is an oscillatory pair. A positive real \(z\) is a real growth/decay pair. A complex conjugate pair of \(z\) produces four exponents that both oscillate and grow or decay. Repeated roots need a separate check of the eigenvectors.
 
@@ -233,6 +255,11 @@ The derivations and the scope of each statement are collected in [results](docs/
 
 ## Computation and reproducibility
 
+See the [integrated verification record](verification/README.md) for the full suite, independent polynomial comparison and source diffs.
+
+The [master classification](docs/master-classification.md) includes the tuned branch, repeated roots and exceptional harmonics. The [supplement](manuscript/supplementary-material.pdf) gives the local expanding example and interaction analysis. The [verification note](docs/verification-note.md) derives the fixed-momentum limit. See [remaining questions](docs/open-questions.md).
+
+
 Two different calculations live in this working tree. They should not be treated as one numerical experiment.
 
 | Layer | What it computes | How to run it |
@@ -243,11 +270,11 @@ Two different calculations live in this working tree. They should not be treated
 
 The root package in `src/gdem` uses parameters \((\alpha,\beta,\ell_s,\tau_t)\). That expression is a prescribed-background ansatz in the code’s own coordinates. It is not the curved decomposition \(G_s,G_t\) of the manuscript, and its outputs are not predictions of the Einstein-static scan.
 
-`python scripts/reproduce_results.py` checks the SHA-256 hashes of the two archived spectra, checks every parameter tuple, mode index, conjugation relation, and sign partner, classifies exponents at tolerance \(2\times 10^{-8}\), and rebuilds the count table. It compares that table with `manuscript/tables/counts.tex`. The optional flag `--regenerate` reruns `v0.5.1/closure/mode_scan.py` and requires the CSV bytes to match the archive. Exact bytes depend on line endings. Those two CSV files are marked `eol=crlf` in [`.gitattributes`](.gitattributes).
+Run `python -B scripts/reproduce_results.py --output reproduced-results` from the repository root with the scientific Python dependencies installed. This expands the mode action symbolically, reruns the matrix eigensolver on all 945 sets, compares exponents to the archive, and regenerates the parameter table, counts, growth plot and positive-\(B\) phase diagram. It also computes the cubic zonal solution, five evolving transfer matrices, the clock event and the expansion figure. Use `--archive-only` to verify archived hashes, signatures and plots without running the eigensolver.
 
-Versions recorded for the paper environment are in [`environment/requirements.txt`](environment/requirements.txt): Python 3.14.5, NumPy 2.4.6, SciPy 1.18.1, SymPy 1.14.0, mpmath 1.3.0, Matplotlib 3.11.0, pandas 3.0.3, pytest 9.2.0. The root [`requirements.txt`](requirements.txt) and [`pyproject.toml`](pyproject.toml) instead give lower bounds and call the particle package version 0.2.0. Installation notes, commands, and the tests actually run for this documentation pass are in [`environment/environment-notes.md`](environment/environment-notes.md).
+The full run additionally needs scripts/exact_zonal.py, extend.py, static_check.py, crosscheck.py, harmonics.py and review_checks.py. See [verified dependencies](environment/verified.txt) and [reproduction instructions](verification/README.md).
 
-The historical runner `python experiments/run_all.py` overwrites `results/`. It was not rerun while preparing this documentation. Latest local verification runs (see [`environment/environment-notes.md`](environment/environment-notes.md)) confirm: `scripts/reproduce_results.py` exits 0 with exact byte matches for `manuscript/tables/counts.tex` and `manuscript/figures/growth.pdf`; `v0.5.1/tests/test_constraint_checks.py` passes (3 passed); `tests` passes (18 passed); and `v0.4/tests` passes (8 passed). The v0.5 test module fails collection because `v0.5/tests/test_independent_derivations.py` ends with a stray `\n` token. That file was left unchanged.
+The historical runner `python experiments/run_all.py` overwrites its historical results directory. For the referee revision test record and scope, see [the gap assessment](docs/referee-gap-assessment.md).
 
 ## Repository structure
 
@@ -255,12 +282,12 @@ The layout follows the files that were already here. Historical snapshots were n
 
 ```text
 README.md                 this page
-CITATION.cff              provisional citation; author and license unresolved
+CITATION.cff              citation and repository metadata
 manuscript/               current LaTeX source, figure, table, and built PDFs
   main.tex
   supplementary.tex
-  main.pdf                article PDF (9 pages)
-  supplementary-material.pdf  mathematical supplement PDF (7 pages)
+  main.pdf                article PDF
+  supplementary-material.pdf  mathematical supplement PDF
 docs/                     reading notes and one-page summary for review
 environment/              version pin used for the paper calculations
 scripts/                  spectrum checker and reproduction entry point
@@ -273,10 +300,9 @@ v0.5.1/closure/           spectra, mode scan, and constraint audit used by the p
 v0.5.1/tests/             three symbolic constraint tests
 v0.5.1/final_audit/       machine-readable and analytical verification reports
 v0.5.1/report/            derivation reports
-v0.4/  v0.5/              earlier audits; v0.5 tests do not collect
+v0.4/  v0.5/              earlier audits included in the regression suite
 ```
 
-The publication branch `main` is branched from `v0.5.1` (`abab16d`); historical branches `v0.3` (`1d6ff02`), `v0.4` (`ad2af49`), `v0.5` (`32bc14d`), and `v0.5.1` (`abab16d`) are preserved unchanged. See [`docs/repository-audit.md`](docs/repository-audit.md) for the audit record and [`docs/repository-presentation.md`](docs/repository-presentation.md) for suggested GitHub metadata.
 
 ## Limitations and open questions
 
@@ -291,7 +317,7 @@ The publication branch `main` is branched from `v0.5.1` (`abab16d`); historical 
 
 A longer account is in [limitations](docs/limitations.md).
 
-Open items that need a human decision before any public release: the confirmed author name, formal AI-assistance disclosure wording, license selection, and final publication approval. None of those actions was taken here.
+The scientific limits and remaining research questions are collected in [open problems](docs/open-questions.md).
 
 ## References
 
@@ -313,31 +339,13 @@ The bibliography also cites Jiménez, Cembranos, and Sánchez Velázquez (2018),
 
 ## Citation
 
-Author metadata is provisional. Please request a confirmed citation before attributing the work. Until then, a cautious form is:
+Sarthak Sahu. *Derivative-Dependent Environmental Mass Couplings: Gravitational Constraints and Stability.* Independent Student Researcher, India. Research manuscript. Cite the specific Git commit used. See [citation metadata](CITATION.cff).
 
-> [AUTHOR NAME TO BE CONFIRMED]. *Derivative-Dependent Environmental Mass Couplings: Gravitational Constraints and Stability.* Independent Research Project (Unaffiliated). Unpublished manuscript.
+## License
 
-The machine-readable file is [`CITATION.cff`](CITATION.cff). It repeats the placeholder and does not claim a DOI, ORCID, versioned release, or license. `pyproject.toml` version `0.2.0` is the version string of the prescribed-background package only.
-
-### License
-
-No license has been selected, and this repository does not grant one. Rights remain with the people who hold them. Plausible choices, which can differ for the manuscript and the code, are:
-
-| Choice | Consequence |
-|---|---|
-| No license, private review only | Recipients may read the copy they were given. Redistribution and reuse are not permitted by the repository. |
-| MIT or Apache-2.0 for code, CC BY 4.0 for the text and figure | Reuse with attribution, including commercial use. Patent language differs between MIT and Apache-2.0. |
-| MIT or Apache-2.0 for code, CC BY-NC 4.0 for the text | Noncommercial reuse of the manuscript. The code license would still need its own decision. |
-| All rights reserved, with a short letter authorizing named reviewers | Closest to a private preprint circulation. |
-
-Any of these needs explicit approval. Third-party bibliography data and the TeX fonts used to build the PDFs remain under their own terms.
-
-### Assistance and authorship
-
-An AI-assistance disclosure wording has not yet been formally approved for publication. The repository guide, summary, and supporting documentation were prepared with AI assistance and introduce no new scientific results. No AI system is an author. The author of record remains the unconfirmed placeholder in [`manuscript/layout.tex`](manuscript/layout.tex) and [`CITATION.cff`](CITATION.cff).
+No license has been selected or added.
 
 ## Research status
 
-This is independent theoretical research prepared for comment by people working in gravitation, scalar-tensor theory, cosmological perturbation theory, and Hamiltonian constraint analysis.
-
-It is not published, not accepted, not peer reviewed, and not experimentally validated. No journal, preprint server, funding source, institution, supervisor, ORCID, or DOI is associated with the project in this repository. No Git remote is configured. Historical branches `v0.3`, `v0.4`, `v0.5`, and `v0.5.1` remain preserved at their original commits. Nothing has been pushed, tagged, or released.
+AI tools assisted substantially with the derivations, searches for counterexamples, code, numerical checks, interpretation and manuscript drafting. Comparisons between methods are internal checks. No independent human peer review has taken place. Sarthak Sahu is the sole author.
+The paper is for technical scrutiny. No experimental validation or journal acceptance is claimed.

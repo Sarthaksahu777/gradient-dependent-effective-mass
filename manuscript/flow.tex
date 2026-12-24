@@ -1,0 +1,131 @@
+\section{Flowing currents and the kinetic rank}
+\label{app:flow}
+An independent-field ADM representation avoids fixing the scalar
+before the kinetic test. Invert \(Z=2(\rho_*e^q-\rho_*-V_0)\) and
+impose the future branch with a multiplier density \(p_\psi\) times
+\[
+ \dot\psi-N^i\partial_i\psi-N\sqrt{Z+|D\psi|^2}.
+\]
+Substitute Z in the canonical matter potential and in the normalization
+of u, using this relation for the scalar normal derivative. The
+multiplier pair is elementary second class and leaves
+\((\psi,p_\psi)\). This first-order representation is equivalent
+by solving for q on the timelike branch. Denote
+\(Y=(\dot q-N^i\partial_iq)/N,\ \Gamma=\sqrt{1+|D\psi|^2/Z}\).
+Then
+\[
+ F=1+A(|Dq|^2-Y^2)+(A+B)
+  [\Gamma Y-D\psi\cdot Dq/\sqrt Z]^2,\qquad
+ F_{YY}=2[(A+B)\Gamma^2-A].
+\]
+At fixed current variables the metric velocity block is the
+invertible six-dimensional Einstein block. There is no mixing of
+its velocities with Y in these variables. In the auxiliary
+description the raw quadratic velocity rank is six plus one if
+\(F_{YY}\ne0\) for timelike current. This test precedes elimination
+of the spatial current.
+
+The primaries of \(j,\ell\) are \(p_j=0,\ p_\ell-j=0\).
+Preserving the three spatial-current primaries gives the stationarity
+conditions of Appendix D. At fixed Y the current Hessian is
+\(Nj m F[\delta_{ij}/\sqrt{1-v^2}+v_iv_j/(1-v^2)^{3/2}]\)
+in an orthonormal spatial frame. It is positive definite. The
+Schur complement after eliminating the current is
+\[
+ \frac{\partial^2 L_{\rm eff}}{\partial\dot q^2}
+ =-\frac jN E_{YY},\qquad
+ E_{YY}=\frac{m^2 F F_{YY}}{E}
+       +\frac{m^2 |D\ell|^2 F_Y^2}{E^3}.
+\]
+Equivalently the determinant of the joint velocity--current
+Jacobian is the current determinant times this entry. When it is
+nonzero the current equations and momentum relation fix the current
+and Y simultaneously. Differentiating them fixes the corresponding
+multipliers. This argument also permits direct algebraic elimination
+when the raw q block vanishes but the joint Jacobian is regular.
+
+For clarity the lapse and shift momenta vanish, with secondaries
+\begin{align*}
+ {\cal C}&={\cal H}_{\rm GR}+\sqrt h(V_0-Z/2)
+ +p_\psi\sqrt{Z+|D\psi|^2}+p_qY+jE,\\
+ {\cal C}_i&=-2D_j\pi^j{}_i+p_\psi\partial_i\psi+
+ p_q\partial_iq+j\partial_i\ell,\qquad p_q=-jE_Y .
+\end{align*}
+On the regular branch preservation closes by the spatial Lie algebra
+and the normal deformation bracket. In particular the matter
+contribution to the latter has coefficient
+\(\sum_\phi {\cal C}_{,p_\phi}{\cal C}_{,\partial_i\phi}\)
+for \(\phi=\psi,q,\ell\). The velocity factors are
+\(\sqrt{Z+|D\psi|^2},Y,E\) (explicit derivative
+at fixed Y). The identity
+\(\sqrt{Z+|D\psi|^2}\,F_{,D_i\psi}+Y F_{,D_iq}=-F_Y D^iq\)
+follows by differentiating the two invariants. Thus the sum equals
+the raised matter momentum constraint. Metric cross terms without
+derivatives of the smearing functions cancel under antisymmetrization.
+Together with the Einstein bracket this gives the usual spatial
+generator with smearing \(h^{ij}(N_1\partial_jN_2-N_2\partial_jN_1)\).
+There are eight first-class constraints including the four primary
+momenta. After elementary and current reduction there are thirteen
+pairs including lapse and shift, hence five local canonical pairs
+on regular noncharacteristic slices, two tensor and three matter
+or scalar pairs in the isotropic limit.
+
+On clock slices \(F=F_s+B Y^2,\ F_s=1+A|Dq|^2\), and the joint
+test reduces to
+\[
+ E_{YY}=\frac{2Bm^2F}{E}
+ \left(1+\frac{2B Y^2}{F}\frac{|D\ell|^2}{E^2}\right).
+\]
+For positive B and \(F>0\) it never vanishes. For negative B the
+bracket vanishes at \(v^2=F/(2|B|Y^2)<1\) if the indicated ratio
+is admissible. For example \(F_s=1,\ |B|Y^2=1/2,\ v^2=1/2\)
+does this. A zero on an isolated set is a singular Legendre map.
+It does not supply a new primary identity on an open set. The
+evolution across such data requires a characteristic and consistency
+analysis. At zero B the aligned slicing is degenerate identically.
+The tilted test can instead be regular. No foliation-independent
+propagation theorem at zero B follows from counting in either chart.
+
+\section{Transverse sectors and matter assumptions}
+On either homogeneous comoving background, decompose the spatial
+metric using a traceless exponential for tensor perturbations.
+At linear order neither a transverse vector nor a transverse traceless
+tensor changes Z or q. The dust spatial-current equation sets its
+transverse velocity relative to the normal to zero, since the
+potential gradient is longitudinal. The vector spatial diffeomorphism
+removes the transverse metric displacement. In this gauge the
+remaining shift term is proportional to the squared symmetrized
+gradient of the transverse shift. Its integrated operator is
+\(-D^2-2K_{\rm curv}/a^2\), where \(K_{\rm curv}=0,1\).
+It fixes the non-Killing shift, while Killing components generate
+residual spatial isometries. No transverse vector pair remains.
+
+With proper time and unit comoving spatial metric \(\gamma\), the
+traceless exponential preserves the volume element. The Einstein
+extrinsic curvature contributes \(\dot t_{ij}\dot t^{ij}/4\) to
+\(K_{ij}K^{ij}-K^2\). The second variation of intrinsic curvature
+on a transverse traceless field gives the gradient and curvature
+terms below after commuting covariant derivatives on the constant
+curvature section. The current norm on comoving data is independent
+of the spatial metric. Thus
+\[
+ S_T=\frac{M^2}{8}\int dt\,d^3x\,a^3\sqrt\gamma
+ [\dot t_{ij}\dot t^{ij}-a^{-2}(|D_\gamma t|^2+2K_{\rm curv}|t|^2)] .
+\]
+Both polarizations have positive kinetic sign and unit principal
+speed. Each tensor Laplacian eigenvalue \(\lambda_T\ge0\) gives
+\(\ddot t+3H\dot t+(\lambda_T+2K_{\rm curv})t/a^2=0\).
+Static tensor modes oscillate. The expanding flat equation includes
+Hubble friction. These statements concern perturbations of comoving
+isotropic backgrounds.
+
+A potential current describes one four-velocity per point. Shell
+crossing invalidates the single-stream closure. A kinetic extension
+would need a distribution transported on the position-dependent mass
+shell \(p^2=-m^2F^2\), its force and invariant measure, and a
+self-consistent variation of the integrated sources. Velocity
+dispersion and transverse stresses would then require fresh constraint
+and perturbation analyses. Local products with a singular self-field
+also need a specified smoothing or subtraction prescription. A finite
+body introduces form factors or multipoles and a size scale absent
+from this action.

@@ -32,22 +32,12 @@ The root package `src/gdem` integrates a prescribed flat-space factor
 F=1+\alpha\ell_s^2|\nabla q|^2+\beta (c\tau_t)^2 \dot q^2
 \]
 
-on synthetic profiles. Those runs are illustrations of that ansatz. They are not outputs of the Einstein-static quadratic theory. `experiments/run_all.py` overwrites `results/` and was not rerun for the documentation pass. `v0.5/tests/test_independent_derivations.py` does not collect, because line 117 is a stray `\n` token. The failure was left as it stands.
+on synthetic profiles. The historical v0.5 syntax error was repaired before the integrated suite ran.
 
-## Repository and attribution
+## Scope of the revision
 
-The publication branch `main` is branched from `v0.5.1` (`abab16d`) while preserving all four historical branches unchanged.
+The exceptional sectors are reduced in Appendix A. The expanding result is conditional on the regularity assumptions in Appendix B. The full list of [open questions](open-questions.md) includes compact-space integrability and the projected nonlinear equations. No license has been selected.
 
-The author string is `[AUTHOR NAME TO BE CONFIRMED]` (see [`manuscript/layout.tex`](../manuscript/layout.tex) and [`CITATION.cff`](../CITATION.cff)). There is no confirmed institution, supervisor, ORCID, DOI, funding statement, or publication status. Formal AI-assistance disclosure wording remains undecided. No license has been chosen, so the repository grants no right to reuse the text, figure, code, or data.
+## Final scope
 
-## Open research questions
-
-Questions stated or left open by the article:
-
-- Does a controlled short-distance completion remove, or keep, the fast root of \(P(z)\)?
-- Can the positive-\(A\) kinetic threshold be placed relative to an independent coarse-graining scale?
-- What constraint count replaces the generic \(l\ge 2\) count at \(l=0\), \(l=1\), and on the surface \(V=0\)?
-- How should self-fields of localized probes be defined so that the exchange identity survives?
-- Which parts of the quadratic spectrum persist at nonlinear order, and on backgrounds other than Einstein-static?
-
-Questions that are administrative rather than scientific, and that block a public release: author name, adoption or replacement of the draft assistance disclosure, license, and which untracked files belong in the git history.
+The stationary smooth-law result assumes unit background mass factor and zero direct q slope. The inner expansion needs separate treatment at coalescence. The growth shift assumes a prepared linear mode. The formally invertible radial recursion has no proved convergence radius. The fast lapse test is specific to one excitation. The quadrupole example admits unbounded continuum growth at large harmonic number. The refined transfer at k=24 is finite-time evidence only. The scalar clock reaches its boundary near 0.354424413475 for the specified homogeneous data. [Remaining questions](open-questions.md) include the unresolved rank surfaces, physical matching and matter assumptions.

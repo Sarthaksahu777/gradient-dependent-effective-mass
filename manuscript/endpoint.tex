@@ -1,0 +1,32 @@
+\subsection{The boundary of the homogeneous clock}
+For the unit initial expansion and \(B=0.1\) in Appendix B,
+let \(b=1/N,\ G=a^3,\ D_q=(5+b^2)/2,\ q=\ln D_q\).
+Let \(T\) denote proper time, \(t\) scalar time. Define
+\(dT/dr=b,\ dt/dr=b^2\) on the positive branch.
+The conserved energy gives
+\(-P^2/(12G)+3G/2+1-5p^2/2=-b+Gb^2/2\).
+Using this relation in the \(q\)-momentum equation yields a
+regular system up to the endpoint for \(G>0\):
+\begin{align*}
+ G'&=-bP/2,& P'&=-b[P^2/(4G)+9G/2-3Gb^2/2],\\
+ b'&=-5D_qp,& p'&=D_q(Gb-1),
+\end{align*}
+where primes are derivatives in \(r\) and
+\((G,P,b,p)_0=(1,-6,1,0)\).
+A Taylor integration at 40 and 60 digits with the energy substitution
+also in the \(P\) equation, and a separate DOP853 integration of
+the equations above, agree to within \(2\,10^{-15}\) in both
+endpoint times. The threshold \(b=0.15\) occurs three times,
+at \(t\simeq0.251186,0.252946,0.354112\).
+The first minimum is positive. The terminal zero occurs at
+\(t_*\simeq0.354424413475,\ T_*\simeq0.524061516130\),
+with \(p_*\simeq0.22007,\ G_*\simeq3.77176\).
+
+Conditional on this numerically observed transverse zero,
+\(d(b^2)/dT\to-10D_{q*}p_*<0\).
+The nonnegative clock invariant therefore cannot continue
+differentiably through zero with that derivative. The proper
+derivatives of \(G,P\) remain finite by the first two equations,
+so ordinary algebraic curvature invariants remain finite in the
+homogeneous limit. This does not continue the scalar frame or
+establish regularity of inhomogeneous modes.

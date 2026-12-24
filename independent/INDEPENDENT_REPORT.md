@@ -1,0 +1,23 @@
+# Independent assessment of GDEM Paper 1
+
+## Executive assessment
+
+**The central static quadratic results survive.** The most consequential qualification concerns the proposed growth example. It is a valid isolated harmonic comparison, but the same parameter point has unbounded high-harmonic growth in the unregulated continuum. A small quadrupole amplitude and separation from its own fast frequency do not control arbitrary spatial perturbations.
+
+This AI-assisted internal investigation used a different derivation with prior knowledge of the candidate. It was not blinded and is not external peer review. The static action reduction, radial recurrence, independent numerical results and sections 1 through 8 of the [mathematical audit](MATHEMATICAL_AUDIT.md) preceded the source comparison. Section 9 is a subsequent independent follow-up to the candidate's clock failure. No candidate source was imported. See [comparison](DISAGREEMENTS.md) and [attempts at falsification](COUNTEREXAMPLES.md).
+
+## Findings
+
+1. **Independently confirmed.** For stationary normalized smooth mass factors on the specified closed static background with positive matter, timelike clock and generic scalar harmonic, the dust potential gives an ordinary plus a second-derivative coordinate when the temporal slope is nonzero. The other branches have two and one pairs depending on the shifted lapse coefficient. This is a local quadratic statement. Sections 1 and 2 give the reduction.
+2. **Independently confirmed.** The tuned system has a complete four-constraint chain after elimination of regular auxiliaries. Its last equation fixes the multiplier. The remaining mode grows with squared rate \(\tau H/(H+J_*)\), with H denoting the candidate's \(H_0\). Section 3 derives this from the tuned action.
+3. **Independently confirmed.** A fixed nonzero spatial coefficient gives one fast pair scaling as \(|B|^{-1/2}\). At spatial tuning four exponents scale as \(|B|^{-1/4}\). The crossover is at \(V_*=O(\sqrt{|B|})\) for fixed normalized parameters. A simple inner fast curvature residue remains finite. Section 4 and paths.json give the derivation and direct evolution spectra.
+4. **Independently confirmed through fourth order and extended.** Exact variation with the radial shift retained reproduces all 100 entries of the candidate's degree-one through degree-four arrays including structural zeros. The recursion passes through degree six. Section 5 proves absence of higher finite-order resonances for this pure growing even zonal series. This proves formal solvability under the stated symmetry and charge conditions. Large coefficients and possible derivative losses preclude inferring convergence.
+5. **New nonlinear qualification.** Section 6 constructs a fast growing mode at the spatial tuning for which the same-harmonic second-order lapse response diverges as the inverse square root of the absolute temporal coupling at fixed normalization. A linear decoupling argument is insufficient. The example gives a classical small-amplitude condition, not a universal quantum cutoff.
+6. **Confirmed with additional assumptions.** The quadrupole growth time increases by 0.4603594 percent in the specified normalization. The first faster oscillatory instability occurs at l=5. The l=6 sector is unstable even if odd harmonics are excluded. Section 7 proves that there is no bounded positive-time linear solution operator in a fixed Sobolev space for the complete unregulated continuum at this point. A finite-band application requires independent physics.
+7. **Partially confirmed beyond the static problem.** Regular current elimination and deformation brackets support the local count. The FLRW principal test cannot establish long-time stability. For the supplied homogeneous initial data the clock reaches its boundary at scalar time 0.354424413475 and proper time 0.524061516130. The first threshold alone hides an intervening recovery. The limiting geometry has finite algebraic curvature invariants. Sections 8 and 9 state the assumptions.
+
+## Recommendation
+
+Retain the restricted theorem, tuned chain and asymptotics. Present the timescale as a controlled comparison of exactly prepared linear modes only, with the neighboring instabilities and continuum issue explicit. Include the radial nonresonance proof separately from any claim about nonlinear existence. Distinguish the clock endpoint from a curvature singularity and the fast response from a measured strong-coupling scale. [Open problems](OPEN_PROBLEMS.md) separate mathematical gaps from unavailable physical inputs.
+
+[Reproduction](README.md) and the [numerical audit](NUMERICAL_AUDIT.md) identify the evidence, accuracy checks and rejected trials.

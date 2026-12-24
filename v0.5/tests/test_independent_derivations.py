@@ -113,5 +113,3 @@ def test_composite_velocity_metric_variation_preserves_normalization():
     eps = 1e-6
     Z_shift = -psi_cov @ np.linalg.inv(g + eps * dg) @ psi_cov
     assert (Z_shift - Z) / eps == pytest.approx(dZ, rel=2e-6, abs=1e-8)
-
-\n

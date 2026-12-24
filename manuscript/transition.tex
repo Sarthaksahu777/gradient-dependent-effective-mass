@@ -1,0 +1,118 @@
+\subsection{A stationary smooth mass law}
+\label{smooth}
+\textbf{Proposition.} Keep the on-shell closed static solution, constant
+potential, positive single potential-flow stream and regular timelike
+clock of \eqref{full}. Take a real harmonic \(l\ge2\) and a positive
+smooth mass factor \(F(q,G_s,G_t)\) satisfying \(F=1,F_q=0\) at
+\((q_0,0,0)\). At quadratic order there are three scalar pairs
+iff \(F_{G_t}\ne0\). Otherwise there are two unless
+\[
+ V_*=-a^3\kappa^2/2+\mu m\kappa^4
+ (s F_{G_s}+F_{qq}/2)/D_0^2=0,
+\]
+in which case there is one. All derivatives are background values.
+
+\textit{Proof.} Stationarity preserves the background equations.
+Both invariants start at second order. With \(X=Q-\kappa\alpha\),
+replace just the last two terms of \eqref{L2} by
+\[
+ -\mu m(\kappa/D_0)^2
+ [(sF_{G_s}+F_{qq}/2)X^2+F_{G_t}\dot X^2].
+\]
+No other Taylor coefficient enters. In first-order form with the
+clock velocity enforced by a multiplier, the velocity Hessian on
+\((\zeta,Q,\alpha)\) is
+\(\mathrm{diag}(-6G,-2g_t^* vv^T)\), where \(v=(1,-\kappa)^T\)
+and \(g_t^*=\mu m(\kappa/D_0)^2F_{G_t}\).
+All remaining rows vanish, including those of the first-order pairs.
+The same clock identity and invertible current and shift block apply.
+After clock fixing only the curvature and lapse velocity entries
+\(-6G,-2\kappa^2g_t^*\) remain before shift elimination.
+Thus for nonzero temporal derivative the chain \eqref{secondary}
+is unchanged. Otherwise the lapse primary gives \(2V_*\alpha+C\),
+with bracket \(-2V_*\). At zero curvature of the lapse potential
+the preceding four constraints apply verbatim since \(S>0\)
+is independent of both replacements. This proves the count.
+
+Even with no spatial derivative a quadratic dependence on \(q-q_0\)
+can tune a mode. A term proportional to \(G_t^2\) alone is invisible
+here. On an evolving homogeneous clock with normal derivative \(Y\),
+the aligned velocity curvature instead involves
+\(2F_{G_t}+4Y^2F_{G_tG_t}\). For instance
+\(F=1+c(G_t-G_t^2/(6Y_0^2))\) at \(Y=Y_0\ne0\) has vanishing
+curvature and nonzero slope for small nonzero \(c\). This is a local
+kinetic counterexample to extrapolation, without a count on that
+surface. Nonstationary mass laws can also change the background
+and the lapse--density mixing.
+
+\subsection{Singular spectrum and normalization}
+\label{boundary}
+Hold the static data and harmonic fixed. Write
+\(t_r=1/r=-4\mu m\kappa^4\epsilon/D_0^2,\ B=\epsilon,\quad
+H=H_0+J,\ h=\sqrt{|t_r|},\ e=\mathrm{sgn}(t_r)\).
+Multiplication of the cubic by \(t_r\) gives
+\(Q(z)+t_r(z-\tau)z^2\), with
+\(Q=(z-\tau)(4Vz-H_0)-Jz\).
+Every squared rate below supplies both signs \(\sigma=\pm\sqrt z\).
+For fixed \(V\ne0\) each of the two simple spatial roots \(x\)
+gives, by implicit differentiation,
+\[
+ \sigma=\pm\sqrt{x}\left[1-\frac{t_r(x-\tau)x}{2Q'(x)}
+ +O(t_r^2)\right].
+\]
+The root sum gives the third pair
+\(\sigma=\pm\sqrt{-4V/t_r}\,[1+t_rH/(32V^2)+O(t_r^2)]\).
+It runs away for \(VB>0\) and oscillates for \(VB<0\).
+
+For small \(V,t_r\) the finite root near \(x=\tau H_0/H\) is
+\[
+ z=x+(x-\tau)(4Vx+t_rx^2)/H+O((|V|+|t_r|)^2)
+\]
+in fixed units. The remaining roots satisfy exactly
+\(t_rz^2+4Vz-H=J\tau/(z-\tau)\).
+At zero \(V\) this balances \(z^2\) against \(1/t_r\), so four
+rates scale as \(|B|^{-1/4}\). For \(h\ll |V|\to0\) their
+squared rates are asymptotic to \(H/(4V)\) and \(-4V/t_r\).
+For \(V=hv\) with bounded \(v\) and separated roots,
+\[
+ y_\pm=(-2v\pm\sqrt{4v^2+eH})/e,\qquad
+ \sigma=\pm\sqrt{y_\pm/h}\left[1+
+ \frac{hJ\tau}{2y_\pm^2(2ey_\pm+4v)}+O(h^2)\right].
+\]
+At \(v=0\), negative \(B\) yields one real and one imaginary fast
+pair, positive \(B\) a growing and decaying quartet.
+At \(e=-1,\ 4v_c^2=H,\ v=v_c+h d,\ y_c=2v_c\),
+expanding the same equation gives
+\(hz=y_c\pm\sqrt{h(J\tau/y_c-4dy_c)/e}+O(h)\)
+for nonzero splitting coefficient. At finer tuning the exact two
+roots follow by using their sum \(\tau-4V/t_r-z_{\rm slow}\)
+and product \(-\tau H_0/(t_r z_{\rm slow})\), including collisions.
+
+Normalize the lapse component to one. Hamilton's equations give
+\[
+ p_\alpha=t_r\sigma/2,\quad \zeta=-D_c/(z-\tau),\quad
+ \theta=m/\sigma,\quad p_\zeta=(\sigma\zeta-b\theta)/(2K),\quad
+ p_\theta=-(bp_\zeta+2c\theta)/\sigma .
+\]
+Indeed \(\ddot\zeta=\tau\zeta-D_c\alpha\).
+With a source added to \(\dot p_\alpha\), the inverse lapse response is
+\[
+ D(z)=t_r z/2+2V-H_0/(2z)-J/[2(z-\tau)] .
+\]
+On a characteristic root, substitution in the canonical two-form gives the pairing of the
+minus and plus vectors \(2\sigma D'(z)\). Divide both by the
+square root of its magnitude and absorb the phase in one vector
+for a unit complex symplectic basis. The lapse residue in \(z\)
+is \(1/D'(z)\), the curvature self-response residue is weighted
+by \(D_c^2/(z-\tau)^2\) (reciprocal coordinate response).
+On the fixed-\(V\) fast pole the former scales as \(2/t_r\)
+while the latter vanishes. On simple inner fast poles
+\(D'=h^2(e+H/y^2)/2+O(h^3)\), and the curvature residue tends to
+\(2D_c^2/(e y^2+H)\). At \(V=0\) it equals \(D_c^2/H\) in this limit.
+The result concerns a residue in squared rate. It does not give
+an unsuppressed low-frequency response by itself. At a repeated root this normalization fails.
+These are linear source tests. The exact zero-coupling theory
+removes one pair, or two at tuning, by constraints. A rapid
+oscillation permits a low-frequency expansion only with controlled
+sources, initial data and vertices. Neither the diverging rate nor
+the change in rank locates a physical cutoff.

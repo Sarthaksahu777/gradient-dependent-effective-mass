@@ -20,7 +20,7 @@ Diffeomorphism invariance is used on shell to obtain the exchange identity betwe
 
 ## 4. Background and quadratic scalar sector
 
-The closed Einstein-static ansatz \(\psi=\kappa t\), constant \(n_0\), and constant curvature radius \(a\) solves the background constraints for every \(A,B\), because \(\nabla q=0\). Scalar harmonics on the unit three-sphere are normalized by \(\int\sqrt{\gamma}\,Y^2\,\mathrm{d}^3x=1\). The quadratic calculation keeps the lapse, shift, and scalar-sector matter variables and stops at \(l\ge 2\). Vector and tensor perturbations are not reduced.
+The closed Einstein-static ansatz \(\psi=\kappa t\), constant \(n_0\), and constant curvature radius \(a\) solves the background constraints for every \(A,B\), because \(\nabla q=0\). Scalar harmonics on the unit three-sphere are normalized by \(\int\sqrt{\gamma}\,Y^2\,\mathrm{d}^3x=1\). The quadratic calculation keeps the lapse, shift, and scalar-sector matter variables for \(l\ge 2\). Appendices A and G treat exceptional and transverse sectors separately.
 
 ## 5. Nonzero temporal coupling
 
@@ -38,7 +38,7 @@ Pulling back the canonical one-form leaves \(p_\alpha\mathrm{d}\alpha+p_\zeta\ma
 
 ## 6. Spatial-only branch
 
-\(B=0\) is imposed in the quadratic Lagrangian, not by sending \(B\to 0\) in the reduced nonzero-\(B\) Hamiltonian. In scalar-clock gauge the lapse then has no velocity. Its primary constraint \(p_\alpha=0\) becomes second class with the lapse equation when the coefficient \(V\neq 0\). Two pairs remain. Their characteristic polynomial is the quadratic \(Q(z)\) in the article. At \(V=0\) the lapse equation no longer determines the lapse, and the article does not assign a degree-of-freedom count on that surface.
+\(B=0\) is imposed in the quadratic Lagrangian, not by sending \(B\to 0\) in the reduced nonzero-\(B\) Hamiltonian. In scalar-clock gauge the lapse then has no velocity. Its primary constraint \(p_\alpha=0\) becomes second class with the lapse equation when the coefficient \(V\neq 0\). Two pairs remain. Their characteristic polynomial is the quadratic \(Q(z)\) in the article. At \(V=0\) the lapse equation no longer determines the lapse, and preservation produces a four-constraint chain that fixes the lapse and leaves one pair for \(l\ge2\). See the [classification table](master-classification.md).
 
 ## 7. Numerical check
 
@@ -50,3 +50,9 @@ The scan is a Cartesian product of the dimensionless ratios and harmonics listed
 [`scripts/verify_scan.py`](../scripts/verify_scan.py) recomputes the classification from those files at absolute tolerance \(2\times 10^{-8}\) on the stored components. It checks the root intervals and the sign of \(V\) from the parameters, rather than from a stored label. Commands and version pins are in [`environment/environment-notes.md`](../environment/environment-notes.md).
 
 The prescribed-background integrator in `src/gdem` is a separate, earlier calculation. It is not a step in the Einstein-static constraint analysis.
+
+## Final checks
+
+[Reproduction](../verification/README.md) includes rational discriminants for all positive temporal couplings, 80-digit factored cubic roots, exact radial projections to degree four, a directional Hessian comparison and a separate refined transfer at wave number 24. Supplement 5.2 and 5.3 give the stationary Taylor expansion, inner scaling, residue and eigenbasis conventions. See [acceptance](../COMPLETION.md) for failures and scope.
+
+The review additionally applies exact root isolation to the harmonic discriminant, solves a separate variational radial system to degree six and evolves a regular polynomial clock system. [Independent run](../verification/science.txt) and [method details](../independent/MATHEMATICAL_AUDIT.md) identify their scope.

@@ -1,0 +1,64 @@
+\section{Exceptional modes and local limits}
+The constant harmonic has no scalar shift. At fixed total number after
+quotienting constant potential translations, it carries two canonical
+pairs for \(B\ne0\) and one for \(B=0\). Keeping the global charge and
+its conjugate adds one pair. A dipole conformal Killing transformation
+sets \(\zeta=0\). The dipole then carries two pairs for \(B\ne0\),
+one for \(B=0,V\ne0\) and none for \(B=V=0\).
+The supplement derives these statements before any division by \(L-3\).
+
+\subsection{A normalized characteristic polynomial}
+Let \(s=k_l^2,\ \tau=\ta,\ R=\rho_d+\kappa^2,\ f=\rho_d/R,\ g=\kappa^2/R\)
+and \(\eta_t=\rho_d B\kappa^2/D_0^2\). From \eqref{invariants},
+\(H_0=2a^3\kappa^2 f s,\ J=2a^3\kappa^2 g(s-3\tau)\).
+Thus \(rJ=-g(s-3\tau)/(2\eta_t)\) stays finite and nonzero
+at fixed positive physical momentum as curvature vanishes.
+For \(B\ne0\) multiply \(P\) by \(2\eta_t\); for \(B=0\)
+use \(-Q/(2a^3\kappa^2)\) directly. Both give
+\begin{equation}
+ {\cal F}(z)=(z-\tau)[2\eta_t z^2+(1-2\eta_s s)z+fs]+g(s-3\tau)z .
+ \label{normalized}
+\end{equation}
+
+\subsection{Fixed physical momentum}
+Take \(M=\Lambda M_0,\ a=\Lambda M_0\sqrt{2/R}\), \(\Lambda\to\infty\), fixed \(\kappa>0,\rho_d,m,\rho_*,A,B,V_0=\kappa^2+\rho_d/2\), and integers \(l\) nearest \(\sqrt{1+a^2k^2}-1\). Then \(s=k^2+O(a^{-1})\), \(\tau=O(\Lambda^{-2})\). The limit is local at fixed proper wavelengths and times. Equation~\eqref{normalized} tends to
+\[
+z[2\eta_t z^2+(1-2\eta_s k^2)z+k^2].
+\]
+Both extensive contributions are essential. On the frozen metric the independent clock action per mode is
+\(\tfrac12(1-2\eta_s k^2)\dot\pi^2-\tfrac12k^2\pi^2-\eta_t\ddot\pi^2\).
+Its Euler equation reproduces the bracket. Free pressureless dust gives the zero pair, with possible linear drift. At finite curvature the small root is \(z=f\tau+O(\tau^2)\) for fixed physical \(s\) bounded away from zero, by expanding \eqref{normalized}. This isolates gravitational growth.
+
+Put \(C=1-2\eta_s k^2\). For \(\eta_t\ne0\), the clock roots are \((-C\pm\sqrt{C^2-8\eta_t k^2})/(4\eta_t)\). Negative temporal coupling gives opposite signs. Positive temporal coupling gives oscillatory roots when the discriminant is positive and \(C>0\), real growth when it is positive and \(C<0\), and a quartet when negative. A double root of the fourth-order scalar equation gives polynomial prefactors. For \(B=0\) the clock root is \(-k^2/C\) away from tuning. At \(C=0,k>0\) only the dust zero pair survives in the fixed-metric limit. Uniform decoupling near collisions or over times of order \(a\) remains open.
+
+
+At fixed \(s\), put \(D(z)=2\eta_tz^2+(1-2\eta_s s)z+s\).
+Then \({\cal F}=(z-\tau)D+g\tau(s-3z)\). Each simple nonzero
+clock root \(z_0\) shifts by
+\(g\tau(3z_0-s)/(z_0D'(z_0))+O(\tau^2)\).
+For discrete sequences evaluate \(z_0\) at the actual \(s\) before
+expanding, since harmonic rounding can dominate this correction.
+
+\subsection{Large harmonic number}
+At fixed nonzero A and B, set \(z=sw\) in the normalized polynomial. The leading polynomial after division by \(s^3\) is \(2w^2(\eta_t w-\eta_s)\). The simple fast root gives \(z=(A/B)s+O(1)\). The two finite limits solve
+\[
+-2\eta_s z^2+(1+2\tau\eta_s)z-f\tau=0 .
+\]
+Their discriminant equals \((2\tau\eta_s+1-2f)^2+4fg>0\). For positive A both are positive, one on each side of \(\tau\). For negative A one is negative and the other lies in \((0,\tau)\). For \(A=0,B\ne0\), the leading fast balance is \(z^2\sim-s/(2\eta_t)\), with one slow root tending to \(f\tau\). Thus the quoted linear scaling excludes vanishing A or B. Both z and s have dimension two. The continuum and derivative expansion require independent physical bounds before extrapolation.
+
+
+For \(A B\ne0\), setting \(w_0=A/B\) gives the more precise
+\(z=w_0s-(w_0+1)/(2\eta_t w_0)+O(s^{-1})\).
+For \(B=0,\ A\ne0\), both roots approach the two finite limits
+above. For \(A=B=0\) the fast root is \(-s+O(1)\), with the
+other tending to \(f\tau\).
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.97\linewidth]{figures/branches.pdf}
+\caption{Discrete static harmonics from \(l=2\) to 3000 with
+\(a\sqrt\kappa=m/\sqrt\kappa=\rho_d/\kappa^2=\rho_*/\kappa^2=1\),
+\(\kappa A=0.1,\ \kappa B=-0.01\). Left, the two growth rates and
+the oscillation frequency \(\omega\). Right, the fast oscillatory
+branch approaches \(\omega^2=10k_l^2\). The plot illustrates the
+formal continuum equations.}
+\end{figure}

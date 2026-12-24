@@ -1,0 +1,26 @@
+{
+  "independent_z_error_and_key": [
+    3.239657431208798e-10,
+    [
+      4.0,
+      0.1,
+      0.0,
+      0.0,
+      1000.0
+    ]
+  ],
+  "matrix_error": 8.11041234172194e-11,
+  "worst_key": [
+    "4.0",
+    "10.0",
+    "0.0",
+    "0.0001",
+    "1000"
+  ],
+  "positive_B": {
+    "One real and two imaginary pairs": 256,
+    "One real pair and a quartet": 85,
+    "Three real pairs": 64
+  },
+  "archive_max_unit_floor_error": 0.0
+}

@@ -1,0 +1,62 @@
+\subsection{Dirac chain at \texorpdfstring{\(B=0,\ V=0\)}{B=0, V=0}}
+\label{sec:singular}
+At \(B=0\), without an auxiliary velocity, the original momenta are
+\[
+p_\pi=(a^3-2g_s s)(\dot\pi-\kappa\alpha)+3a^3\kappa\zeta,\quad
+p_\zeta=-6G\dot\zeta-2Gs\chi,\quad p_\theta=\mu\delta.
+\]
+The primaries are \(p_\alpha,p_\chi,p_v,p_\delta,p_\theta-\mu\delta\), and at the tuning \(a^3=2g_s s\) also \(F=p_\pi-3a^3\kappa\zeta\). The dust pair has bracket \(\mu\). In the auxiliary formulation of \eqref{auxzero}, \(p_Q=0\) instead produces \(F\) on preservation at tuning. The two descriptions are equivalent after removing the auxiliary. The time transformation with amplitude \(T_0\) shifts \((\pi,\alpha,\chi,\theta)\) by \((\kappa T_0,\dot T_0,-T_0,mT_0)\). The time identity is \(\kappa E_\pi-\dot E_\alpha-E_\chi+m E_\theta=0\) for Euler derivatives. Hence fixing \(\pi=0\) while retaining the lapse and shift equations is legitimate even at tuning. Equivalently \(\{\pi,F\}=1\), and preserving \(\pi=0\) fixes its velocity. In the ungauged description the lapse equation at tuning is \(C=W\zeta+mp_\theta=0\), with \(C+\kappa F=C_t\). This explains why a new primary by itself cannot decide the count.
+
+
+Set \(B=0\) in \eqref{L2} before the Legendre transform. The time
+gauge \(\pi=0\) fixes the linearized time diffeomorphism since
+\(\delta_\xi\pi=\kappa\xi^0\); its time derivative sets \(Q=0\).
+The clock equation follows from the time Noether identity when the
+lapse, shift and remaining field equations hold. Eliminate the elementary
+dust pair, then solve for \(v,\chi\) using \(C_0\ne0\). The surviving
+canonical coordinates are \((\alpha,\zeta,\theta)\), with \(p_\alpha=0\),
+\(p_\theta=\mu\delta\) and \(p_\zeta=-6G\dot\zeta-2Gk_l^2\chi\).
+Direct transformation gives \(H_T=H_*+\alpha C+u p_\alpha\), where
+\[
+ H_*=Kp_\zeta^2+bp_\zeta\theta+c\theta^2+U\zeta^2,\qquad
+ C=W\zeta+mp_\theta.
+\]
+Define \(D_c=2KW-mb,\ E=bW-2mc\), and
+\(S=W D_c-m E=(J+H_0)/2>0\). Preservation in succession gives
+\begin{align}
+ \dot p_\alpha&=-C,& \dot C&=T=D_cp_\zeta+E\theta,\\
+ \dot T&=-2UD_c\zeta-S\alpha,&
+ \dot D&= S u+2UD_c(2Kp_\zeta+b\theta),
+\end{align}
+where \(D=S\alpha+2UD_c\zeta\approx0\).
+The independent constraints in order \((p_\alpha,C,T,D)\) have bracket
+matrix
+\[
+ \begin{pmatrix}
+ 0&0&0&-S\\0&0&S&0\\0&-S&0&-2UD_c^2\\S&0&2UD_c^2&0
+ \end{pmatrix}.
+\]
+Its determinant is \(S^4\), so the rank is four and preservation fixes
+\(u\). The lapse multiplies \(C\) in the Hamiltonian and is determined
+by preservation of \(T\). The reduced dimension is \(6-4=2\).
+Indeed \(p_\theta=-W\zeta/m\) makes
+\(P_\zeta=p_\zeta+W\theta/m\) the momentum conjugate to \(\zeta\) after
+discarding an exact differential. Then \(T=D_cP_\zeta-S\theta/m\),
+and the reduced Hamiltonian is
+\[
+ H_{\rm sing}=\frac{K H_0}{H_0+J}P_\zeta^2+U\zeta^2,\qquad
+ \sigma^2=\frac{\ta H_0}{H_0+J}\in(0,\ta).
+\]
+Transform back in the curvature momentum only. On \(C=0\) integrate \(p_\theta\dot\theta\) by parts. The resulting Lagrangian is
+\[
+\frac{\dot\zeta^2}{4K}+\frac{D_c}{2Km}\theta\dot\zeta
+-\frac{H_0}{4m^2}\theta^2-U\zeta^2.
+\]
+Eliminating \(\theta\) gives kinetic coefficient \((H_0+J)/(4KH_0)>0\). Since \(4KU=-\tau\), the surviving pair has
+\[
+ z=\sigma^2=\frac{\tau H_0}{H_0+J}=\frac{\tau f s}{s-3g\tau}\in(0,\tau).
+\]
+Both \(J,H_0\) have mass dimension three, and \(z\) has dimension two. This is exponential growth with a regular surviving kinetic term. The tuning requires \(A>0\) and an actual discrete harmonic satisfying \(2\eta_s s=1\).
+This rank change is a property of the quadratic theory for the tuned
+harmonic. Establishing nonlinear strong coupling would require the
+interactions and their normalization near the singular surface.

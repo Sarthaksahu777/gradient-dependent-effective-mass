@@ -1,6 +1,7 @@
 \input{layout}
 \title{\large Mathematical supplement to\\[5pt]\LARGE\papername}
 \renewcommand{\theequation}{S\arabic{equation}}
+\hypersetup{pdftitle={Mathematical supplement to \papername}}
 \begin{document}
 \maketitle
 \section{Fields, variations and source convention}
@@ -80,6 +81,8 @@ For the canonical stress \eqref{envstress}, the scalar Hessian is symmetric. Thu
 \input{exchange}
 Only the sum is conserved in general, consistent with $\nabla_\mu G^{\mu\nu}=0$ in \eqref{metric}. This argument uses smooth continuum fields. It does not define products of singular worldline distributions.
 
+\input{operators}
+
 \section{Static solution and second variation}
 On a round closed spatial section of radius $a$, take unit lapse, zero shift, $U=u=\partial_t$, $n=n_0$, $\ell=mt$ and $\psi=\kappa t$ with $\kappa>0$. Then $q_\mu=0$, so the mass correction and both derivative sources vanish. With $\rho_d=mn_0>0$, the temporal and spatial equations in \eqref{metric} read
 \begin{equation}
@@ -88,6 +91,9 @@ On a round closed spatial section of radius $a$, take unit lapse, zero shift, $U
 \end{equation}
 Consequently $2M^2/a^2=\kappa^2+\rho_d$ and $V_0=\kappa^2+\rho_d/2$.
 \input{quadratic}
+Below we also use \(s=k_l^2,\ \tau=\ta,\ f=\rho_d/(\rho_d+\kappa^2)\)
+and \(g=1-f\) for the mode momentum, curvature and density fractions.
+In the limiting discussion \((\eta_s,\eta_t)=\rho_d\kappa^2(A,B)/D_0^2\).
 
 \subsection{Expansion checks}
 For the spatial conformal exponent $f=\zeta Y$, the intrinsic curvature is
@@ -141,15 +147,16 @@ For $e^{\sigma t}$ set $z=\sigma^2$ and $D_c=2KW-mb$. Substitute $\sigma\theta=m
 \end{equation}
 Its determinant is $P(z)=(z-\ta)(z^2+4rVz-rH_0)-rJz$. No zero mode was added since $P(0)=r\ta H_0\ne0$ and \eqref{flow} at zero frequency has only the trivial solution. In mass units $[r]=[V]=1$, $[H_0]=[J]=3$, $[z]=[\ta]=2$ and $[P]=6$.
 
-\newpage
 \subsection{Sign classification}
-For $B<0$ the signs at $-\infty,0,\ta,+\infty$ are $-,+,-,+$ since $P(\ta)=-rJ\ta$. Three disjoint intervals each contain a zero. Degree three therefore gives precisely $z_1<0<z_2<\ta<z_3$. This implies one oscillatory pair and real pairs with positive rates below and above $1/a$. For $B>0$ the middle signs reverse and a root $z_*$ remains in $(0,\ta)$. The other two have product $-r\ta H_0/z_*>0$ and sum $\ta-4rV-z_*$. A negative quadratic discriminant gives an oscillating quartet with growth and decay. Otherwise the sum selects two positive or two negative roots, giving real or imaginary pairs respectively. Repeated eigenvalues require a separate diagonalizability check.
+For $B<0$ the signs at $-\infty,0,\ta,+\infty$ are $-,+,-,+$ since $P(\ta)=-rJ\ta$. Three disjoint intervals each contain a zero. Degree three therefore gives precisely $z_1<0<z_2<\ta<z_3$. This implies one oscillatory pair and real pairs with positive rates below and above $1/a$.
+
+\input{spectral}
 
 \section{Zero temporal coupling and exceptional sectors}
 At $B=0$ introduce $Q$ only as an auxiliary velocity in \eqref{L2}. The separate lapse and auxiliary primaries $p_\alpha=p_Q=0$ give
 \begin{align}
  C_Q&=p_\pi-a^3[Q+\kappa(3\zeta-\alpha)]+2g_s k_l^2(Q-\kappa\alpha),\nonumber\\
- C_\alpha&=mp_\theta+a^3\kappa(Q-\kappa\alpha)+W\zeta-2g_s k_l^2\kappa(Q-\kappa\alpha).
+ \label{auxzero} C_\alpha&=mp_\theta+a^3\kappa(Q-\kappa\alpha)+W\zeta-2g_s k_l^2\kappa(Q-\kappa\alpha).
 \end{align}
 Their combination $C_\alpha+\kappa C_Q=C_t$ retains the clock chain. The time-gauge primary is their combination $\Phi$ defined above. With $\pi=Q=0$, $C_Q$ determines $p_\pi$ and the remaining lapse pair has bracket $-2V$. For $V\ne0$, eliminating it leaves $(\zeta,p_\zeta),(\theta,p_\theta)$ with
 \begin{equation}
@@ -163,11 +170,10 @@ In this order the evolution matrix is
  -mW/(2V)&0&0&-m^2/(2V)\\0&-b&-2c&0
  \end{pmatrix}.
 \end{equation}
-Expansion gives $4V\det(\sigma I-\mathcal A_{\rm sp})=Q(z)=(z-\ta)(4Vz-H_0)-Jz$. Since $Q(0)=\ta H_0>0$ and $Q(\ta)=-J\ta<0$, the second zero is negative for $V<0$ and exceeds $\ta$ for $V>0$ by the sign at infinity. The uncoupled case has $V<0$ and already contains the lower growing pair. A second growing pair therefore distinguishes $V>0$ from this control. Writing $V=-a^3\kappa^2(1-2\eta_s k_l^2)/2$ with $\eta_s=\rho_d A\kappa^2/D_0^2$ locates the positive-$A$ singularity at $k_l=(2\eta_s)^{-1/2}$. Here the constraint becomes independent of the lapse, and the determinant formula divided by $4V$ fails.
+Expansion gives $4V\det(\sigma I-\mathcal A_{\rm sp})=Q(z)=(z-\ta)(4Vz-H_0)-Jz$. Since $Q(0)=\ta H_0>0$ and $Q(\ta)=-J\ta<0$, the second zero is negative for $V<0$ and exceeds $\ta$ for $V>0$ by the sign at infinity. The uncoupled case has $V<0$ and already contains the lower growing pair. A second growing pair therefore distinguishes $V>0$ from this control. Writing $V=-a^3\kappa^2(1-2\eta_s k_l^2)/2$ with $\eta_s=\rho_d A\kappa^2/D_0^2$ locates the positive-$A$ singularity at $k_l=(2\eta_s)^{-1/2}$. \par
+\input{singular}
+\input{transition}
 
-For $l=1$, $L=3$ makes $C_0=0$ and the scalar traceless Hessian vanishes. The spatial gauge leaves a conformal Killing freedom and \eqref{bracket} has rank two. For $l=0$ neither $D_iY$ nor the corresponding current and shift modes exist. Substitution into a generic count would include spurious variables. The zero-density and zero-clock limits also invalidate steps in the reduction. No exceptional-sector or nonlinear count is inferred.
-
-\newpage
 \section{Numerical verification}
 The supplied \texttt{05\_mode\_spectrum.csv} and \texttt{09\_baseline\_comparison.csv} store 4860 and 540 rows respectively. In units $\sqrt\kappa$ take $a\sqrt\kappa=m/\sqrt\kappa=1$. The independent coordinates are
 \begin{align*}
@@ -185,4 +191,30 @@ For nonzero $B$ the archived verification matches the six eigenvalues $\lambda_i
 The CSV field labelled relative uses the former denominator. A separate 80-digit comparison at one rational point gives no grid-wide conditioning guarantee.
 
 The supplied \texttt{verify\_scan.py} checks hashes, grid completeness, multiplicities, sign and conjugation symmetry. It treats each dimensionless component of magnitude at most $2\times10^{-8}$ as zero for mode classification. Grouping by the five parameters recovers 405 negative-$B$ sets with two real pairs. Of 405 positive-$B$ sets, 256 have one real and two imaginary pairs, 64 have three real pairs and 85 have a quartet plus a real pair. On the spatial grid 112 sets have $V<0$ and 23 have $V>0$. None has $V=0$. This check uses stored exponents without rerunning eigensolvers. Grid frequencies are neither probabilities nor parameter constraints.
+The reproduction command in the README independently reruns the released
+matrix eigensolver and checks the positive-\(B\) discriminant against
+all 405 stored positive-\(B\) signatures. It also regenerates the
+second-order ADM and matter expansion on the sphere and the
+subsequent symbolic Legendre transform in scalar-clock gauge.
+The integrated extrinsic-curvature identity and linear response of \(q\)
+are analytic inputs. The spatial script sets \(g_t=0\) before solving
+for \(\dot\zeta\). The phase calculation checks a second discriminant
+formula at 935000 grid centers and uses exact rational arithmetic for
+scalar classification and near numerical cancellation. A second solver
+forms the normalized polynomial of the article in \(z\), takes both
+square roots and matches all 945 sets with maximum unit-floor discrepancy
+\(3.24\times10^{-10}\).
+\appendix
+\input{exceptional}
+\input{cosmology}
+\input{fast}
+\input{persistence}
+\input{radial}
+\input{dynamics}
+\input{endpoint}
+\input{flow}
+
+\input{disclosure}
+\bibliographystyle{unsrt}
+\bibliography{references}
 \end{document}

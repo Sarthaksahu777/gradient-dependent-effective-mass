@@ -1,0 +1,19 @@
+# Comparison with the pre-release Paper 1 candidate
+
+The reference is the candidate's actual manuscript and numerical records. H in the independent static reduction corresponds to \(H_0\), K to \(H_0+J\), t to \(1/r\), d/D to \(-D_c\) and V to \(V_*\). P and p include a boundary-term momentum shift. Without this translation individual chain signs are misleading.
+
+| Result | Classification | Comparison and evidence |
+|---|---|---|
+| A. Smooth stationary static count | Independently confirmed | manuscript/transition.tex and quadratic.tex agree with audit 1 and 2. The clock-fixed direction is the rank-one auxiliary combination \(\dot Q-\kappa\dot\alpha\) in the ungauged description since \(\delta q=\kappa(Q-\kappa\alpha)/D_0\). An evolving q or nonstationary mass is outside the result. |
+| B. Exponents, crossover, collision and simple residues | Independently confirmed | transition.tex agrees with audit 4, identities.txt and the independent evolution matrix in linear.py. The expression for the normalization is on shell. |
+| B. Physical decoupling and interaction scale | Unable to determine | The candidate appropriately denies a general cutoff in cosmology.tex. Audit 6 adds a specific divergent nonlinear response. It gives no universal scale. |
+| C. Tuned constrained system | Independently confirmed | singular.tex and audit 3 agree on four remaining second-class constraints and one growing pair. Our adapted y momentum is the lapse secondary. The minus sign in the next derivative is a choice of constraint representative. |
+| D. Formal radial series and charges | Independently confirmed | persistence.tex and verification/run/exact-zonal.json match all entries in comparison.txt. Audit 5 extends this by two computed degrees and a formal all-orders nonresonance proof within this radial sector. |
+| D. Convergence, arbitrary combinations and nonlinear stability | Unable to determine | The candidate leaves these open. No general continuation follows from absence of exact resonances. |
+| E. Numbers for the quadrupole | Independently confirmed | signature.tex agrees with linear.txt. Rounding the two displayed rates before subtraction gives a small last-digit difference. Use unrounded rates. |
+| E. Physical interpretation | Confirmed with additional assumptions | The manuscript already makes mode preparation and matching conditional. The local discussion omits how quickly other harmonics grow at the same point. limits.tex gives the large-l law. Audit 7 supplies its functional consequence and explicit low-l examples. No full-system perturbative window is established. |
+| Covariance, gauge, exceptional harmonics | Independently confirmed | quadratic.tex and exceptional.tex agree for the stated linear mass model. The generalized homogeneous tuning in audit 8 is an extension. |
+| Regular flowing-background propagation | Confirmed with additional assumptions | flow.tex agrees on a regular, noncharacteristic Legendre patch with a timelike single stream. A rank condition at one point cannot classify evolution across the singular locus. |
+| Expanding-background extrapolation | Partially confirmed | dynamics.tex and cosmology.tex agree on the homogeneous energy and principal rank calculation. This audit did not reproduce all six transfer matrices or prove hyperbolicity. The numerical stop near 0.3544244 in verification/crosscheck.txt is explained by audit 9. The earlier threshold in verification/run/clock-event.json is accurate but not unique. |
+
+No central equality was found incorrect within its stated domain. A claim of generic continuum perturbative control at the illustrative point would be **disputed** by the unbounded growth argument. The candidate does not explicitly claim that stronger result. The reported floating fourth-order contour failure was not rerun. Its exact replacement was independently tested. Literature priority, observational fits and general matter theories were outside this investigation.

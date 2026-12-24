@@ -1,188 +1,79 @@
-\documentclass[10pt,a4paper]{article}
-\usepackage[top=8.5mm,bottom=8.5mm,left=10.5mm,right=10.5mm]{geometry}
-\usepackage{amsmath,amssymb,microtype,xcolor,booktabs,enumitem}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,booktabs,xcolor}
 \usepackage[hidelinks]{hyperref}
-
+\definecolor{ink}{RGB}{22,66,86}
 \pagestyle{empty}
-\definecolor{navy}{HTML}{1B365D}
-\definecolor{slate}{HTML}{475569}
-\definecolor{rulegray}{HTML}{CBD5E1}
-\definecolor{boxbg}{HTML}{F3F6FA}
-
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{1.2pt}
-\setlength{\abovedisplayskip}{1.2pt}
-\setlength{\belowdisplayskip}{1.2pt}
-\setlength{\abovedisplayshortskip}{0.8pt}
-\setlength{\belowdisplayshortskip}{0.8pt}
-\setlength{\jot}{0.7pt}
-\setlist[itemize]{leftmargin=9pt,itemsep=0.5pt,topsep=0.5pt,parsep=0pt}
-
-\newcommand{\ta}{\tau_a}
-\newcommand{\dd}{\mathrm{d}}
-\newcommand{\secrule}[1]{%
-  \par\vspace{3.8pt}%
-  {\color{navy}\bfseries\fontsize{7.5}{8.5}\selectfont\MakeUppercase{#1}}\par
-  \vspace{-1.4pt}%
-  {\color{navy}\rule{\linewidth}{0.55pt}}\par
-  \vspace{1.8pt}%
-}
-
+\setlength{\parskip}{4pt}
+\newcommand{\topic}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\hypersetup{pdfauthor={Sarthak Sahu},pdftitle={GDEM Paper 1 research brief}}
 \begin{document}
-\raggedright
-\lineskiplimit=1pt
-\lineskip=1.5pt
+{\small\color{ink}\textbf{GDEM \quad / \quad RESEARCH SUMMARY}\hfill Theoretical physics}\\[-5pt]
+{\color{ink}\rule{\linewidth}{1pt}}
 
-% --- HEADER ---
-\noindent{\color{navy}\rule{\textwidth}{1.6pt}}\par
-\vspace{2.2pt}
+{\LARGE\bfseries Derivative-Dependent Environmental Mass\\[3pt]
+Couplings: Gravitational Constraints and Stability\par}
+\medskip
+{Sarthak Sahu} \hfill Independent Student Researcher, India
+\topic{Does gravity remove the extra scalar mode?}
+Can a mass sensitive to environmental gradients change the number of gravitationally coupled modes? A canonical scalar defines a timelike clock with
+\(Z=-\nabla_\mu\psi\nabla^\mu\psi>0\) and
+\(q=\ln[1+(Z/2+V_0)/\rho_*]\). The mass of irrotational dust depends
+on the squared spatial and flow-parallel gradients of \(q\), with
+coefficients \(A\) and \(B\). On the closed Einstein-static solution
+the gradients vanish, so the couplings first enter at quadratic order.
+For each real scalar harmonic \(l\ge2\), nonzero \(B\) leaves an
+additional canonical pair after the gauge and current constraints.
+\topic{Static classification}
+With \(z=\sigma^2\) for modes \(e^{\sigma t}\), every generic harmonic
+has a growing rate below \(1/a\), including the uncoupled control.
+The table gives the additional spectral information for radius \(a\).
 \begin{center}
-{\fontsize{13.0}{15.0}\selectfont\bfseries\color{navy}
-Derivative-Dependent Environmental Mass Couplings:\\
-Gravitational Constraints and Stability\par}
-\vspace{1.8pt}
-{\fontsize{7.0}{8.4}\selectfont\color{slate}
-\textbf{GDEM}\quad$\cdot$\quad[AUTHOR NAME TO BE CONFIRMED]\quad$\cdot$\quad Independent Research Project (Unaffiliated)\par
-\vspace{0.5pt}
-Unpublished\quad$\cdot$\quad Not peer reviewed\quad$\cdot$\quad Not experimentally validated\quad$\cdot$\quad Prepared for independent academic review\par}
-\end{center}
-\vspace{-3.5pt}
-\noindent{\color{rulegray}\rule{\textwidth}{0.55pt}}\par
-\vspace{1.5pt}
-
-% --- TWO BALANCED COLUMNS (NO OVERFLOW) ---
-{\fontsize{7.15}{8.4}\selectfont
-\noindent
-\begin{minipage}[t]{0.483\textwidth}
-\raggedright
-
-\secrule{Research Question}
-What happens when a probe's effective mass depends on spatial and temporal gradients of an environmental energy-density scalar?
-
-In the completion below, the rest-energy density \(\rho_E\) of a canonical scalar clock depends on \(\nabla\psi\); differentiating it inside the probe mass introduces second derivatives of \(\psi\). Two questions follow:
-\begin{itemize}
-  \item Does the lapse constraint remove the mode linked to temporal coupling \(B\)?
-  \item How is any surviving growing mode separated from the pre-existing instability of a dust-filled Einstein-static universe?
-\end{itemize}
-
-\secrule{Model Construction}
-Natural units \(c=\hbar=1\), signature \((-+++)\). Environmental velocity \(u^\mu\) (future-directed, unit timelike) and probe velocity \(U^\mu\) are distinct; the probe is excluded from \(T^{(\mathrm{env})}_{\mu\nu}\):
-\begin{align*}
-h^{\mu\nu}&=g^{\mu\nu}+u^\mu u^\nu, &
-\rho_E&=T^{(\mathrm{env})}_{\mu\nu}u^\mu u^\nu,\\
-q&=\ln(1+\rho_E/\rho_*), &
-G_s&=h^{\mu\nu}\nabla_\mu q\nabla_\nu q,\\
-G_t&=(u^\mu\nabla_\mu q)^2, &
-F&=1+AG_s+BG_t,\\
-m_{\mathrm{eff}}&=m_0 F, &
-S_p&=-m_0\int F\,\dd s.
-\end{align*}
-Domain: \(\rho_*>0\), \(D=\rho_*+\rho_E>0\), \(F>0\). Couplings \(A,B\) have mass dimension \(-2\); densities have dimension \(4\); \(q,F\) are dimensionless. Equivalently, \(F-1=A(\nabla q)^2+(A+B)(u\!\cdot\!\nabla q)^2\). On a uniform background only \((\dd q/\dd\rho_E)^2\) enters at quadratic order, so the spectrum does not uniquely select \(\ln\).
-
-\vspace{2pt}
-\textbf{Specified gravitational completion.} Einstein--Hilbert gravity, a canonical scalar clock \(\psi\) with constant potential \(V_0\), and one positive-density irrotational dust current \(\mathcal{J}^\mu\) (potential \(\ell\)):
-\begin{align*}
-S_{g\psi}&=\int\dd^4x\sqrt{-g}\!\left(\tfrac{M^2}{2}R+\tfrac{Z}{2}-V_0\right),\\
-S_d&=\int\dd^4x\bigl[-m_0\mathcal{N}F+\mathcal{J}^\mu\partial_\mu\ell\bigr],
-\end{align*}
-with \(Z=-g^{\mu\nu}\nabla_\mu\psi\nabla_\nu\psi>0\), \(u^\mu=-\nabla^\mu\psi/\sqrt{Z}\), \(\rho_E=Z/2+V_0\), and \(D=\rho_*+Z/2+V_0\). This is a \emph{specific} completion, not a universal prescription for arbitrary environmental matter.
-
-\vspace{2pt}
-\textbf{Background.} Closed Einstein-static metric \(\dd s^2=-\dd t^2+a^2\dd\Omega_3^2\), \(\psi=\kappa t\) (\(\kappa>0\)), \(\rho_d=m_0 n_0>0\), obeying \(2M^2/a^2=\kappa^2+\rho_d\) and \(V_0=\kappa^2+\rho_d/2\). Because \(\nabla q=0\), the coupling enters only at quadratic order.
-
-\secrule{Methodology}
-\begin{itemize}
-  \item \textbf{Point-particle dynamics:} Covariant variation of \(S_p\) at fixed environment and flat-space Legendre transform \(H_p=\sqrt{\mathbf{p}^2+m_0^2 F^2}\).
-  \item \textbf{Conformal representation:} Exact rewriting of \(S_p\) on \(\tilde g_{\mu\nu}=F^2 g_{\mu\nu}\) for \(F>0\) (\(\dd\tilde s=F\,\dd s\)).
-  \item \textbf{Gravitational completion:} Single-stream irrotational dust coupled to Einstein gravity and the scalar clock; exchange identity from diffeomorphism invariance.
-  \item \textbf{Hamiltonian constraints:} Dirac analysis of the quadratic scalar sector (\(l\ge 2\)) at \(B\neq 0\) (bracket matrix, clock gauge \(\pi=Q=0\)); separate direct reduction at \(B=0\).
-  \item \textbf{Perturbation spectrum:} Ansatz \(e^{\sigma t}\) reduced to a characteristic polynomial in \(z=\sigma^2\); sign tests at \(z=0\) and \(\ta=a^{-2}\).
-  \item \textbf{Computational checks:} SymPy rank/determinant checks and a 945-set dimensionless harmonic scan cross-checked against the analytic polynomial (consistency check, not experiment).
-\end{itemize}
-
-\secrule{Related Prior Art (Selected)}
-Derivative-dependent matter metrics, scalar-fluid gradient operators, and variable-mass actions are established prior art; no priority is claimed for individual ingredients or the operator basis: Bekenstein (1993); Noller (2012); Ballesteros (2015); Koivisto, Saridakis \& Tamanini (2015); Langlois \& Noui (2016); Deffayet \& Garc\'ia-S\'aenz (2020); Naruko et al.\ (2023); Ikeda, Takahashi \& Kobayashi (2023); Drobczyk (2025); De Vicente (2026). Full citations: \texttt{manuscript/references.bib}.
-
-\end{minipage}%
-\hfill
-\begin{minipage}[t]{0.483\textwidth}
-\raggedright
-
-\secrule{Principal Findings}
-\textbf{1.\ Particle equation \& conformal form.} Varying \(S_p\) yields
-\[
-U^\nu\nabla_\nu U^\mu=-(g^{\mu\nu}+U^\mu U^\nu)\nabla_\nu\ln F,
-\qquad
-\tilde g_{\mu\nu}=F^2 g_{\mu\nu}.
-\]
-For \(F>0\), \(S_p=-m_0\int\dd\tilde s\) is an \emph{exact} identity of point-particle actions and trajectories; it does not equate complete gravitational field theories.
-
-\vspace{2pt}
-\textbf{2.\ Degrees of freedom (nonzero-\(B\) branch).} After removing two elementary second-class pairs, seven canonical pairs remain. For \(\rho_d>0\), \(\kappa>0\), \(B\neq 0\), and generic harmonics \(l\ge 2\), the six nontrivial constraints give a rank-4 bracket matrix: \textbf{two} first-class and \textbf{four} second-class constraints (two pairs), so
-\[
-\dim\Gamma_{\mathrm{red}}=14-2(2)-4=6
-\;\Longrightarrow\;
-N_{\mathrm{scalar}}=3\text{ canonical pairs.}
-\]
-The uncoupled scalar-plus-dust theory on the same background has \textbf{two} scalar pairs. This count is branch-specific, not a universal theorem for all GDEM models.
-
-\vspace{2pt}
-\textbf{3.\ Characteristic polynomial \& stability.} With \(z=\sigma^2\), \(\ta=a^{-2}\), and \(r=-D_0^2/(4\mu m_0 B\kappa^4)\), linear modes obey the monic cubic
-\[
-P(z)=(z-\ta)(z^2+4rVz-rH_0)-rJz,
-\]
-where \(P(0)=r\ta H_0\), \(P(\ta)=-rJ\ta\), and \(H_0,J>0\) on the background.
-
-\vspace{3pt}
-{\fontsize{6.8}{8.2}\selectfont
-\setlength{\tabcolsep}{2.6pt}
-\begin{tabular}{@{}lp{6.15cm}r@{}}
+\begin{tabular}{@{}lcl@{}}
 \toprule
-\textbf{Branch} & \textbf{Spectral structure in \(z=\sigma^2\)} & \textbf{Sets} \\
-\midrule
-\(B<0\) & \(z_1<0<z_2<\ta<z_3\): 1 oscillatory pair, 2 real growth/decay pairs (second rate \(>1/a\)). & 405 \\
-\addlinespace[1.0pt]
-\(B>0\) & One root in \((0,\ta)\); remaining two are \((-,-)\) [256], \((+,+)\) [64], or complex quartet [85]. & 405 \\
-\addlinespace[1.0pt]
-\(B=0\) & Independent reduction, \(Q(z)=(z-\ta)(4Vz-H_0)-Jz\): 1 root in \((0,\ta)\); second \(<0\) for \(V<0\) [112] or \(>\ta\) for \(V>0\) [23]. & 135 \\
+Branch & Pairs & Quadratic result\\ \midrule
+\(B<0\)&3& A second real rate above \(1/a\) and an oscillatory pair\\
+\(B>0\)&3& Negative lapse momentum coefficient, three spectral regions\\
+\(B=0,\ V<0\)&2& One oscillatory pair in addition to the lower growth rate\\
+\(B=0,\ V>0\)&2& A second growing rate above \(1/a\)\\
+\(B=0,\ V=0\)&1& Four second-class constraints fix the lapse and reduce the flow\\
 \bottomrule
-\end{tabular}}
-\par\vspace{3.5pt}
+\end{tabular}
+\end{center}
+At the spatial tuning the surviving squared rate is
+\(a^{-2}H_0/(H_0+J)\), with \(H_0,J>0\). On positive-\(B\) discriminant
+boundaries each repeated exponent has one eigenvector. The homogeneous
+and dipole sectors require separate gauge reductions. The homogeneous
+count also depends on whether the global number pair is retained.
+\topic{What changes at short wavelengths?}
+For a smooth positive mass law with \(F=1,F_q=0\) on the static
+solution, replace \(A,B\) by \(F_{G_s},F_{G_t}\) and include
+the direct \(q\)-curvature in \(V\). At spatial tuning four rates
+diverge as \(|B|^{-1/4}\). A driven second-order lapse response
+grows as \(|B|^{-1/2}\) for one fast growing excitation.
+A separate pure growing zonal solution at \(B=0\) is formally
+solvable at every order, checked exactly through degree six.
+Convergence is unknown.
 
-\textbf{4.\ Hamiltonian sign vs.\ spectral instability.} For \(B>0\), \(r<0\) leaves \(r p_\alpha^2\) unbounded below along \(p_\alpha\); yet 256/405 sets have two oscillatory pairs plus one baseline-interval real pair. For \(B<0\), \(r>0\), yet \(m_0\alpha p_\theta\) leaves the quadratic Hamiltonian indefinite. An unbounded Hamiltonian direction, a spectral growing mode, the pre-existing background instability, and extra coupling-dependent instabilities are \emph{distinct} concepts.
-
-\vspace{2pt}
-\textbf{5.\ Baseline \& \(B=0\) branch.} The uncoupled background (\(A=B=0\)) already grows with rate in \((0,1/a)\). Setting \(B=0\) in the quadratic Lagrangian defines a separate reduction (not the singular \(B\to 0\) limit where \(r\propto 1/B\)): positive \(A\) adds a second real rate only for \(V>0\), past the singular kinetic crossing \(k_l=(2\eta_s)^{-1/2}\).
-
-\vspace{2pt}
-\textbf{6.\ Numerical consistency.} Across 945 sets (\(a\sqrt{\kappa}=m_0/\sqrt{\kappa}=1\), \(x\in\{0.25,1,4\}\), \(y\in\{0.1,1,10\}\), \(\hat A\in\{-0.1,0,0.1\}\), \(\hat B\in\{0,\pm10^{-4},\pm0.01,\pm0.1\}\), \(l\in\{2,3,10,100,1000\}\)): 4,860 nonzero-\(B\) rows and 540 \(B=0\) rows. Every set has a real rate \(<1\); all 405 \(B<0\) sets have a second real rate \(>1\). Matrix eigenvalues vs.\ polynomial roots agree to max unit-floor error \(8.1104\times10^{-11}\) and max strict relative error \(9.0677\times10^{-11}\). One 80-digit point check at \((1,1,0,10^{-4},2)\) agrees to \(1.4211\times10^{-13}\); this is not a global conditioning proof.
-
-\secrule{Limitations \& Scope}
-\begin{itemize}
-  \item \textbf{Completion \& background dependence:} Results apply only to this scalar-clock, irrotational-dust, closed Einstein-static branch at generic \(l\ge 2\) (\(l=0,1\), vector, and tensor modes excluded).
-  \item \textbf{Timelike frame:} \(u^\mu=-\nabla^\mu\psi/\sqrt{Z}\) requires \(Z>0\) and breaks down at \(Z=0\).
-  \item \textbf{Dust approximation:} Single irrotational stream away from caustics; omits multistreaming, self-fields, and arbitrary environmental stress tensors.
-  \item \textbf{Baseline instability:} Growth below \(1/a\) exists at \(A=B=0\) and does not diagnose coupling-induced instability.
-  \item \textbf{No UV cutoff or nonlinear proof:} The formal large-\(k_l\) root \(z\sim(A/B)k_l^2\) and \(B=0\) crossing lack a calibrated cutoff; no nonlinear stability theorem or empirical validation is claimed.
-  \item \textbf{Independent review required:} Further scrutiny of the continuum action, constraint reduction, and perturbative scope is needed.
-\end{itemize}
-
-\end{minipage}
-\par}
-
-\vspace{3pt}
-% --- FOOTER STATUS BOX ---
-{\setlength{\fboxsep}{4pt}%
-\noindent\fcolorbox{rulegray}{boxbg}{%
-\begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
-\fontsize{6.85}{8.2}\selectfont\color{slate}
-\textbf{\color{navy}Research Status \& Navigation.}\quad
-Independent theoretical research prepared for academic review in general relativity, scalar-tensor theories, cosmological perturbation theory, Hamiltonian constraint analysis, and mathematical physics. \textbf{Unpublished, not peer reviewed, and not experimentally validated.} Authorship, affiliation details, licensing, and publication venue remain provisional (\texttt{CITATION.cff}); no DOI, ORCID, funding, or institutional affiliation is claimed.
-\textbf{Deliverables:}
-\texttt{manuscript/main.pdf} (article, 9~pp.) $\cdot$
-\texttt{manuscript/supplementary-material.pdf} (supplement, 7~pp.) $\cdot$
-\texttt{v0.5.1/closure/} (archived spectra) $\cdot$
-\texttt{scripts/reproduce\_results.py} (945-set verifier; byte-exact Table~1 \& Fig.~1 match).
-\end{minipage}}}
-
+For \(\kappa A=0.1,\kappa B=0.01\) with \(a\sqrt\kappa=m/\sqrt\kappa
+=\rho_d/\kappa^2=\rho_*/\kappa^2=1\), the isolated quadrupole
+e-folding time rises from \(1.240a\) to \(1.246a\).
+At the same couplings harmonics 5 through 8 have a growing
+oscillation and all higher harmonics have three real pairs.
+The fastest growth approaches \(\sqrt{10}\,k_l\), excluding
+bounded forward evolution in fixed Sobolev norms for the
+unregulated continuum. This limits the physical interpretation.
+\topic{Numerical checks and scope}
+Among 405 positive-\(B\) sets, 256 have one real and two imaginary
+pairs, 64 have three real pairs and 85 have a quartet and a real pair.
+The full scan covers 945 sets. Matrix and polynomial exponents for
+nonzero \(B\) agree within \(8.12\times10^{-11}\) using a unit floor
+in the relative denominator. Convergence, nonlinear stability and microscopic matching remain open. The continuum calculation gives no
+calibrated physical cutoff or empirical validation.
+\vfill
+{\color{ink}\rule{\linewidth}{.6pt}}\\
+{\small Unpublished \quad AI-assisted, no peer review \hfill
+\href{../manuscript/main.pdf}{Article}\quad
+\href{../manuscript/supplementary-material.pdf}{Mathematical supplement}}
 \end{document}

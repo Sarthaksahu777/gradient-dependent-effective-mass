@@ -1,0 +1,6 @@
+resonance function 4*z*(2*z - 5)/(z**2 - 9*z + 4) derivative -4*(13*z**2 - 16*z + 20)/(z**2 - 9*z + 4)**2
+2 32/511
+3 -5688/641
+4 24448/521
+5 67000/4319
+brackets, pairing and both radial determinants verified

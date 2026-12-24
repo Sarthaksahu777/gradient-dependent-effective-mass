@@ -1,0 +1,138 @@
+\section{Time-dependent scalar transfer on flat FLRW}
+\label{app:transfer}
+Use scalar time \(\psi=\kappa t\) throughout this calculation. Put
+\(u=\ln a,\ q=\ln(D/\rho_*),\
+N(q)=\kappa/[2(\rho_*e^q-\rho_*-V_0)]^{1/2}\).
+These are canonical point coordinates where the clock is regular.
+The lapse is now represented by \(q\), and does not in general equal one.
+Write \((P,p,j)\) for the momenta of \((u,q,\ell)\), per unit
+coordinate volume. With \(G=M^2e^{3u}\), the homogeneous Hamiltonian
+is
+\[
+ H_b=-NP^2/(12G)+e^{3u}(NV_0-\kappa^2/(2N))
+       +jmN-Np^2/(4jmB).
+\]
+Thus \(P=-6G\dot u/N,\ p=-2jmB\dot q/N\),
+\(F_b=1+p^2/(4j^2m^2B)\), \(\dot\ell=mNF_b\), and \(\dot j=0\).
+The other two momentum equations are \(\dot P=-\partial_u H_b\)
+and \(\dot p=-\partial_q H_b\). They reproduce Appendix B.
+The conserved value of \(H_b\) specifies the scalar shift charge.
+
+\subsection{Reduced equations}
+Work at nonzero comoving wave number \(k\) with \(s=k^2e^{-2u}\).
+The shift and spatial current equations in Appendix B must still be
+imposed. A convenient derivation first eliminates the spatial current
+as in Appendix D. At zero background spatial gradient of \(\ell\),
+its quadratic contribution to the Hamiltonian is
+\(Nj s\theta^2/(2mF_b)\). The other gradient vertices are obtained
+at fixed background velocities because the linear change in the
+Legendre optimizer cancels in the stationary value.
+In the conformal spatial gauge write
+\(\delta\pi^i{}_j=\delta P\,\delta^i_j/6+
+ w(\hat k^i\hat k_j-\delta^i_j/3)\).
+The shift imposes
+\[
+ 4w/3=P\zeta+p\,\delta q+j\theta-\delta P/3 .
+\]
+Here \(P\partial_i\zeta\) comes from the connection acting on the
+background mixed momentum density. The traceless kinetic contribution
+\(4Nw^2/(3G)\) accounts for the whole scalar shear momentum.
+The symplectic form pulls back to the canonical one since the
+traceless configuration amplitude is fixed. Define
+\[
+ X=(\zeta,\delta P,\delta q,\delta p,\theta,\delta j)^T,\qquad
+ b=(P,-1/3,p,0,j,0)^T .
+\]
+All time-dependent mixing terms, including those linear in momenta,
+are specified by
+\begin{align}
+ H_2={}&\tfrac12 X^T H_b'' X+\frac{3N}{4G}(b^T X)^2
+  +s[-G(N\zeta^2+2N_q\zeta\delta q)
+       +Nj m A(\delta q)^2+Nj\theta^2/(2mF_b)],\label{flrwh}\\
+ \dot X={}&{\mathbb J}\,\partial_X H_2,\qquad
+ {\mathbb J}={\rm diag}(J_2,J_2,J_2),\quad
+ J_2=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.\nonumber
+\end{align}
+Here \(N_q=dN/dq\), and the double prime is the ordinary Hessian in the homogeneous
+canonical variables in exactly the order of X. Since the logarithmic
+scale and q are used already in the full canonical action, there
+are no additional terms from a time-dependent change of perturbation
+variables. The \((\delta P)^2\) terms cancel. This is a six-component
+nonautonomous system for \(B\ne0\).
+
+For the spatial principal test scale momenta by \(1/\sqrt{s}\).
+The leading off-diagonal blocks of the generator divided by \(\sqrt{s}\)
+are \(K_p\) and \(-K_x\), the momentum Hessian and spatial Hessian
+per s. In order \((P,p,j)\),
+\(K_p=-N vv^T/(2jmB)\), \(v=(0,1,-p/j)^T\).
+Hence the only possibly nonzero squared rate divided by s is
+\[
+ -{\rm tr}(K_p K_x)=N^2\left(\frac AB+
+ \frac{p^2}{2j^2m^2 B F_b}\right).
+\]
+It reduces to the static fast balance at \(p=0,N=1\).
+A positive value gives a real principal rate. A negative value permits
+a fast wave. In this scaling \(K_x\) is generically invertible,
+so the zero eigenspace has dimension two for algebraic multiplicity
+four. This obstructs a complete eigenbasis in this reduction. It
+does not classify well-posedness in other differential norms or
+establish long-time stability. At a vanishing fast coefficient the
+dominant balance requires a separate calculation.
+
+\subsection{Finite-time evolution}
+We evolve the fundamental matrix starting at the identity together
+with the homogeneous equations. Use Appendix B initial units and
+\(u=p=\ell=0,\ q=\ln 3,\ j=1,\ P=-6H_i\).
+The interval is \(0\le t\sqrt\kappa\le0.22\).
+The columns below give the response to initial \(\delta q=1\)
+with all other canonical entries zero. This is a transfer coefficient,
+to be multiplied by an infinitesimal amplitude.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+\(\kappa A\)&\(\kappa B\)&\(k/\sqrt\kappa\)&\(H_i/\sqrt\kappa\)&
+\(\delta q_f\)&\(\zeta_f\)&zeros of \(\delta q\)\\\midrule
+-0.2&0.1&16&1&0.00297&0.291&2\\
+0.2&0.1&16&1&66.51&-12.73&0\\
+0.2&-0.1&16&1&-0.260&0.0703&1\\
+-0.2&0.1&16&1.01&-0.0761&0.258&1\\
+-0.2&0.1&4&1&-0.128&-0.365&1\\\bottomrule
+\end{tabular}
+\end{center}
+Zeros are sampled sign changes. For the first two runs the scale
+factor ends at 1.24245 and the lapse at 1.51620. The first run shows
+oscillatory transfer with substantial curvature mixing. Changing
+the initial expansion by one percent changes the final phase and
+the conserved background energy. The second run amplifies the
+clock component by a factor of about 67. Symplectic singular values
+come in reciprocal pairs, so contracting directions accompany gain.
+A small final component alone cannot establish damping.
+For the negative B run \(F_b\) reaches 0.825 to three decimals.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.94\linewidth]{figures/expansion.pdf}
+\caption{First three transfer experiments at \(k/\sqrt\kappa=16\).
+The legend gives \((\kappa A,\kappa B)\). Ordinates are linear
+between \(-1\) and \(1\) and logarithmic outside. Time is scalar time.}
+\end{figure}
+The DOP853 and RK45 solutions use relative tolerances \(10^{-10}\)
+and \(2\,10^{-11}\), absolute tolerances one hundredth as large and
+maximum step \(0.00025\). The maximum entrywise difference divided by
+one plus the absolute reference entry is below \(2\,10^{-12}\) on
+501 samples. The maximum absolute symplectic residual is below
+\(7\,10^{-9}\). At positive \(B=0.1,H_i=1\) the first event
+\(1/N=0.15\) occurs at scalar time 0.251186 and proper time 0.310112.
+Integrating with either time coordinate gives the same event.
+Here \(Z/\kappa^2=0.0225\). An attempted longer scalar-time run
+to 0.5 failed the adaptive step-size criterion. Neither the event
+nor that failure establishes a spacetime singularity. The clock
+coordinate and the expansion cannot be assumed regular through \(Z=0\).
+
+For \((\kappa A,\kappa B)=(0.2,0.1)\) with unit initial expansion
+and \(k/\sqrt\kappa=24\), RK45 at step cap 0.0005 failed the
+\(10^{-6}\) symplectic bound with defect \(9.28\,10^{-6}\).
+At cap 0.00025 the two defects fall below \(5.0\,10^{-7}\),
+scaled disagreement below \(1.7\,10^{-11}\) and the final
+clock response is 809 to three significant figures. These bounds
+refer to this additional run separately. Large gain requires
+correspondingly small initial data.

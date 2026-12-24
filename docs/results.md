@@ -62,7 +62,7 @@ Counts reconstructed from the archived spectra and stored in [`manuscript/tables
 | \(B=0\) | 1 | 1 | 0 | 112 |
 | \(B=0\) | 2 | 0 | 0 | 23 |
 
-The rows sum to 945. Real pairs mean exponents that are real and come in growth/decay partners. Imaginary pairs are purely oscillatory. A quartet is four nonreal exponents with nonzero real parts. Figure 1 of the article plots the positive real rates for \(x=y=1\) at \((\hat A,\hat B)=(0,-0.01)\) and \((0.1,0)\), together with the uncoupled control.
+Figure 1 tracks both growth and oscillation on the negative-\(B\) slice with \(\hat A=0.1,\hat B=-0.01\). The rows sum to 945. Real pairs mean exponents that are real and come in growth/decay partners. Imaginary pairs are purely oscillatory. A quartet is four nonreal exponents with nonzero real parts. Figure 3 of the article plots the positive real rates for \(x=y=1\) at \((\hat A,\hat B)=(0,-0.01)\) and \((0.1,0)\), together with the uncoupled control.
 
 ### Polynomial consistency checks
 
@@ -78,3 +78,5 @@ Comparing the six eigenvalues \(\lambda_i\) of the linear flow matrix against th
 At the single rational point \((x,y,\hat A,\hat B,l)=(1,1,0,10^{-4},2)\), a separate 80-digit polynomial root check agrees with the double-precision matrix eigenvalues to a maximum absolute difference of \(1.4211\times10^{-13}\). That point check does not prove global numerical conditioning across the full grid.
 
 The formal large-\(k_l\) balance \(z\sim (A/B)k_l^2\) is stated in the discussion. The article assigns it no established physical range.
+
+Figure 2 and Article 6.4 give the harmonic bands for the prepared quadrupole example. The exact discriminant proof covers all integer harmonics from two onward. The numerical comparison uses the 99 levels in [harmonics.csv](../verification/run/harmonics.csv). See the [assessment](../COMPLETION.md) for nonlinear response and clock boundary evidence.
