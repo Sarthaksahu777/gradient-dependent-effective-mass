@@ -7,7 +7,7 @@ with tempfile.TemporaryDirectory() as tmp:
     work=Path(tmp)/'paper'
     def ignore(path,names):
         if Path(path)==root/'verification': return {'run','archive'}
-        return {'.git','.venv','__pycache__','.pytest_cache'}
+        return {'.git','.venv','__pycache__','.pytest_cache','build','reproduced-results'}
     shutil.copytree(root,work,ignore=ignore)
     output=work/'verification/run'
     def run(*args):
@@ -18,8 +18,9 @@ with tempfile.TemporaryDirectory() as tmp:
         result.check_returncode()
     run('scripts/reproduce_results.py','--archive-only','--output','verification/archive')
     run('scripts/reproduce_results.py','--output','verification/run')
-    for module in ['static_check','exact_zonal','extend','crosscheck','harmonics','review_checks']:
+    for module in ['static_check','exact_zonal','extend','crosscheck','review_checks']:
         run('scripts/'+module+'.py')
+    run('verification/consistency.py')
     run('-m','pytest','-p','no:cacheprovider','-q','tests','v0.4/tests','v0.5/tests','v0.5.1/tests')
     for fig in ['growth','branches','positive-b-phase','expansion','harmonics']:
         f=output/'figures'/(fig+'.pdf')

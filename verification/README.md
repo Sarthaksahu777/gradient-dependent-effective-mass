@@ -1,5 +1,24 @@
 # Reproducing GDEM Paper 1
 
+## Current audit
+
+Use an activated virtual environment and run from the repository root. The top-level requirements give minimum versions. The pinned file below records the earlier release environment. For the current audit the installed versions were CPython 3.14.5 on Windows 10 x64, NumPy 2.4.6, SciPy 1.18.1, SymPy 1.14.0, pandas 3.0.3, Matplotlib 3.11.0, mpmath 1.3.0, Pillow 12.2.0 and pytest 9.2.0.
+
+~~~powershell
+python -m pip install -r requirements.txt
+$env:OPENBLAS_NUM_THREADS = "1"
+python -m pytest -q tests v0.4/tests v0.5/tests v0.5.1/tests
+python scripts/audit_grid.py
+python -B scripts/reproduce_results.py --output reproduced-results
+python -B verification/build.py --output build/review
+python -B verification/check_manifest.py
+python -B verification/reproduce.py
+~~~
+
+Use fresh output paths. The build reads the retained table and figures and writes two papers, a one-page summary and contact sheets to a new directory. Without the output option it updates the distributed PDFs. The isolated reproduction also runs consistency checks against freshly generated data. It can take several minutes. The [current audit](../docs/static-audit.md) records the independent matrix, assignment criterion, numerical failures and trial results. The retained build and science logs below describe the base release.
+
+## Base release environment
+
 From the repository root use Python 3.14.5 and an external virtual environment. The tested platform was Windows. Use the corresponding Python executable on other platforms. Allow several minutes and keep assertions enabled.
 
 ```powershell
@@ -25,7 +44,6 @@ For editable output, in a disposable checkout with the same environment run thes
 & $py -B scripts/exact_zonal.py
 & $py -B scripts/extend.py
 & $py -B scripts/crosscheck.py
-& $py -B scripts/harmonics.py
 & $py -B scripts/review_checks.py
 & $py -B -m pytest -p no:cacheprovider -q tests v0.4/tests v0.5/tests v0.5.1/tests
 Copy-Item verification/run/figures/*.pdf manuscript/figures -Force
