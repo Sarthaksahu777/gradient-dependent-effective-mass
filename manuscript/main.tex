@@ -63,7 +63,7 @@ Write $m=m_0>0$. A future unit environmental velocity $u^\mu$ defines
  G_t=(u^\mu\nabla_\mu q)^2,\qquad F=1+AG_s+BG_t .
  \label{F}
 \end{align}
-We require $\rho_*>0$, $D=\rho_*+\rho_E>0$ and $F>0$ near the trajectory. The probe is excluded from $T^{(\mathrm{env})}$. The constants $A,B$ have mass dimension $-2$, energy densities dimension four, and $F,q$ dimension zero. A choice of energy frame is part of the prescription. A mixture need not share a common velocity, and a null stream has no timelike rest frame.
+We require $\rho_*>0$, $D=\rho_*+\rho_E>0$ and $F>0$ near the trajectory. For a unit timelike flow both squares are nonnegative, so $A,B\ge0$ suffice globally. Otherwise enforce $AG_s+BG_t>-1$ pointwise. A classical force requires differentiable $F$ (for example $C^2$ density and $C^1$ flow in a smooth metric). The probe is excluded from $T^{(\mathrm{env})}$. The constants $A,B$ have mass dimension $-2$, energy densities dimension four, and $F,q$ dimension zero. A choice of energy frame is part of the prescription. A mixture need not share a common velocity, and a null stream has no timelike rest frame.
 
 For a general smooth $q=f(\rho_E)$ the response is
 \begin{equation}
@@ -99,7 +99,7 @@ The potential $V_0$ is constant.
 Use $u^\mu=-\nabla^\mu\psi/\sqrt Z$ on the future branch. Contracting the canonical scalar stress with $u^\mu u^\nu$ gives $\rho_E=Z/2+V_0$. Thus $\nabla_\mu q=\nabla_\mu Z/(2D)$ contains second derivatives of $\psi$. The construction ceases to define this frame at $Z=0$.
 
 \subsection{Irrotational probe dust}
-A discrete collection gives a sum of actions \eqref{particle} and distributional sources when the environment varies. We instead assume a smooth single stream after coarse graining over particle separations, away from caustics. For vector density $\Jc^\mu=\sqrt{-g}\,nU^\mu$, proper number density $n$ and potential $\ell$, use
+A discrete collection gives a sum of actions \eqref{particle} and distributional sources when the environment varies. We instead assume a smooth single stream after coarse graining over particle separations, away from caustics. We specialize the conserved-current action of Brown \cite{Brown1993} to a single potential and replace the rest mass by $mF$. For vector density $\Jc^\mu=\sqrt{-g}\,nU^\mu$, proper number density $n$ and potential $\ell$, use
 \begin{equation}
  S_d=\int\dd^4x\,[-m\Nc F+\Jc^\mu\partial_\mu\ell],\qquad
  \Nc=\sqrt{-g_{\mu\nu}\Jc^\mu\Jc^\nu}.
@@ -190,6 +190,10 @@ distinct real squared exponents (\(\Delta>0\)). In the latter region
 pairs and one real pair. On the boundary, \(z\ne0,\ta\) permits all
 components of an eigenvector to be recovered from its lapse amplitude.
 Each repeated exponent therefore has a single Jordan block.
+At fixed $h,j>0$, a bounded interval of $d$ with all three roots
+strictly between zero and one exists exactly when
+$h^{1/3}+j^{1/3}<1$ (supplement, positive-$B$ phase diagram).
+Inside it all three growing rates are below $1/a$.
 
 \subsection{Independent spatial-only reduction}\label{spatial}
 Set $B=0$ directly in \eqref{L2}. In scalar-clock gauge the lapse now has no velocity. After shift and current elimination its primary $p_\alpha=0$ yields
