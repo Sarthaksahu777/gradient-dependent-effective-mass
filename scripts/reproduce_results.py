@@ -33,6 +33,10 @@ def main():
         run(ROOT / "scripts" / "verify_scan.py", CLOSURE, output)
     else:
         run(ROOT / "scripts" / "referee_checks.py", output)
+        from audit_grid import check
+        from harmonics import run as harmonics
+        print(check())
+        harmonics(output)
         from tuned import run as tuned_series
         from expanding import run as expanding_modes
         tuned_series(output / "zonal.json")
