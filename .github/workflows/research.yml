@@ -27,6 +27,7 @@ jobs:
       - run: python -B verification/check_manifest.py
       - run: python -B scripts/reproduce_results.py --archive-only --output build/archive
       - run: python -B scripts/audit_grid.py
+      - run: python -B verification/high_precision.py
       - name: Run current and historical suites
         run: |
           python -B -m pytest -q tests v0.4/tests v0.5/tests v0.5.1/tests --junitxml=build/tests.xml

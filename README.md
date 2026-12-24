@@ -42,10 +42,11 @@ Use Python 3.11 or later in an activated virtual environment at the repository r
 python -m pip install -r requirements.txt
 python -m pytest -q tests v0.4/tests v0.5/tests v0.5.1/tests
 python scripts/audit_grid.py
+python -B verification/high_precision.py
 python -B scripts/reproduce_results.py --output reproduced-results
 ~~~
 
-The short audit compares 945 parameter sets and 5,400 labels. The longer command regenerates the spectra, counts table, five figures and additional calculations. Use a fresh output directory. For isolated nonlinear checks, environment records and PDF builds see [verification](verification/README.md). The scan is illustrative and supplies no probabilities.
+The two audits compare 945 sets and 5,400 labels using binary64 and 70-digit arithmetic. The last command regenerates the spectra, counts table, five figures and additional calculations. Use a fresh output directory. For isolated nonlinear checks, environment records and PDF builds see [verification](verification/README.md). The scan is illustrative and supplies no probabilities.
 
 ## Repository guide
 

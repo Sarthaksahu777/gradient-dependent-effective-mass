@@ -2,6 +2,37 @@
 
 Base revision [b10f7d1](https://github.com/Sarthaksahu777/gradient-dependent-effective-mass/tree/b10f7d106a043a26a835a98a40e36de3048443f7). The original working directory was one commit behind with three untracked files. A separate checkout preserved those files, the local branches and the published release. The published version already included the tuned Dirac chain, exceptional harmonics, Jordan proof and fast-limit analysis.
 
+## Final adversarial review of PR 1
+
+The following review started at b098527 with base b10f7d1. The earlier results below remain a record of that stage. This is an internal check using different formulations. No independent human review is implied.
+
+| Classification | Finding and disposition |
+|---|---|
+| Mathematical error | No counterexample found to the stated static count, inertia, collision criterion or Jordan structure in their regular domains. No extension across zero density or a null clock is implied. |
+| Numerical or implementation error | At $x=y=1,l=3,B=0$, binary64 0.3 lies below exact $3/10$, yet its product with 15 rounds to 4.5. The former flow dropped two modes. Evaluate the lapse coefficient before float conversion and distinguish the exact and binary inputs. Reject complex phase parameters and nonfinite assignments. Use a bijection in place of the older nearest-neighbour uniqueness check. |
+| Missing justification | [Exact tests](../tests/test_adversarial.py) check symbolic preservation and independence, the original Hamiltonian triple root, the cusp derivative and the energy congruences. The earlier unit-background bracket test alone could not certify the domain. |
+| Documentation or presentation | Distinguish the 2010 Welters preprint from the 2011 journal paper, clarify the Drobczyk correction, make multiplicity preservation explicit and retain guard digits in the rate difference. The first revised build rejected a 2.73976 pt overflow. Adjusting spacing resolved it with the same gate. |
+| Non-blocking improvement | CI now exercises all pytest trees and both independent grid audits. The 70-digit solver checks ambiguity by a different method. |
+| Unresolved research | EFT validity, nonlinear control, exceptional matter configurations and physical interpretation remain outside the static verification. |
+
+### Independent proof checks
+
+For positive finite $h,j$, write $a_h=h^{1/3}$ and $a_j=j^{1/3}$. The sum $h/x^2+j/(1-x)^2$ is strictly convex on the open unit interval and diverges at both ends. Its sole minimum at $a_h/(a_h+a_j)$ is $(a_h+a_j)^3$. Thus two interior turns require and suffice for $a_h+a_j<1$. Three distinct interior roots additionally require $d$ strictly between the turn heights. At either fold there is a double and a simple root. Equality of the cube-root sum permits a triple only at the inflection height. Above the threshold the interior root is always simple. Exterior branches have one turn each, with the right maximum negative and the left minimum positive. The identity $p=x(x-1)(d-D(x))$ preserves intersection order away from both poles. Even at a shared endpoint three interior roots and two exterior roots counted with multiplicities would exceed degree three. This also excludes coincidence with the cusp. The argument excludes $h=0$ and $j=0$.
+
+The new canonical test constructs the Hessian using $K,b,c,U,W,V,r$ before any shift of the dust momentum. At the example below the characteristic polynomial in the exponent is $(\sigma^2-1/2)^3$ and both signs give nullities 1, 2, 3, 3. The general constraint test keeps $a^3,\kappa,\mu,m,k_l^2,\tau_a$ symbolic and uses $2G\tau_a=a^3\kappa^2+\mu m$. A six-column constraint-gradient minor is $\kappa e(d-e)$. The full bracket and preservation equations agree with the supplement, including both multiplier equations. The congruence Jacobians have determinants $-2m$ and $m$. At zero temporal coupling the calculation starts with the velocity-free lapse. At simultaneous tuning the pulled-back kinetic coefficient is $K H_0/(H_0+J)>0$. Thus none of the five reduced forms below acquires a zero direction in its stated domain.
+
+### Independence and precision
+
+The released solver reuses the historical coefficient generator, so exact archive agreement there tests repeatability. The transformed matrix and normalized polynomial in the binary64 audit share a background, units, grid, assignment function and threshold. The [70-digit check](../verification/high_precision.py) instead reads the CSV decimals directly, forms the two Euler equations of the dust-potential Lagrangian and expands their determinant. It imports neither grid code nor coefficient or assignment helpers. A component threshold of $10^{-40}$ supplies the independent labels for this separated grid. It requires exactly one neighbour per archived mode within the $2\times10^{-8}$ unit-floor tolerance and exactly one use of each root. This is stricter than a permutation test at collisions and is used only on the archive.
+
+Two runs matched all 5,400 labels in 945 sets. Maximum cost was 3.23965816233e-10 at $(4,0.1,0,0,1000)$. The minimum second-nearest cost was 0.163096161734. The original six-dimensional solver's worst polynomial comparison was 8.11041234e-11 at $(4,10,0,0.0001,1000)$. The harmonic check through $l=100$ had maximum cost 1.861e-13 or less. The exact discriminant argument for the illustrated bands covers larger harmonics. All methods assume the same action and linearization. High precision is a numerical reference and gives no interval certification.
+
+### Fresh reproduction
+
+A separate single-branch clone and new virtual environment followed the [final verification commands](../verification/README.md). The root requirements resolved to the exact entries of environment/verified.txt. Pip reported no broken requirements. The full isolated run at 9c5b598 passed 73 tests in 107.15 s with zero skips, failures or warnings. It reproduced the table, all five figure PDFs byte for byte, exact radial coefficients through degree six, transfer refinements and consistency identities. The numerical code exercised by that runner and the pytest suites did not change after that run. The additional precision script was executed separately. AnyIO 4.13.0 in the global environment accesses pytest's deprecated CallSpec2 alias. The warning is external to the project, which does not depend on AnyIO. No filter suppressed it.
+
+After the text revisions the command was `python -B verification/build.py --output build/checked` in the clean environment. It built and rendered 15 article pages, 26 supplement pages and the single-page brief with all five figures. The earlier page counts and different figure bytes below refer to the preceding audit environment.
+
 ## What changed the assessment
 
 The static scalar count and sign bounds survive the checks below. The finite scan agrees across two matrix formulations and a polynomial calculation. The strongest numerical caveat is that eliminating the lapse very close to tuning can destroy the slow pair in floating arithmetic. The strongest physical caveat is unbounded high-frequency growth in parts of the formal continuum. Neither a resolved finite grid nor the finite-time expanding examples remove that obstruction.

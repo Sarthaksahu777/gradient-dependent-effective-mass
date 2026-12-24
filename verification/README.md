@@ -1,8 +1,27 @@
 # Reproducing GDEM Paper 1
 
-## Current audit
+## Final review and CI
 
-Use an activated virtual environment and run from the repository root. The top-level requirements give minimum versions. The pinned file below records the earlier release environment. For the current audit the installed versions were CPython 3.14.5 on Windows 10 x64, NumPy 2.4.6, SciPy 1.18.1, SymPy 1.14.0, pandas 3.0.3, Matplotlib 3.11.0, mpmath 1.3.0, Pillow 12.2.0 and pytest 9.2.0.
+Use a clean checkout and a fresh environment. The final Windows review used CPython 3.14.5. Installing the root requirements in that environment produced the exact versions in [verified.txt](../environment/verified.txt). Prefer those pins for a repeat of the Windows run. The earlier audit environment below is retained for comparison.
+
+~~~powershell
+python -m venv ../GDEM-final-env
+$py = "../GDEM-final-env/Scripts/python.exe"
+$env:OPENBLAS_NUM_THREADS = "1"
+& $py -m pip install -r requirements.txt
+& $py -m pip check
+& $py -B verification/check_manifest.py
+& $py -B scripts/audit_grid.py
+& $py -B verification/high_precision.py
+& $py -B verification/reproduce.py
+& $py -B verification/build.py --output build/checked
+~~~
+
+Check the exit code after each command. The [GitHub workflow](../.github/workflows/research.yml) runs on pull requests targeting main and pushes to main or the audit branch. It uses Ubuntu and Python 3.14 with the root requirements. It checks the manifest, archive, both grid audits and all four pytest trees. Skips fail CI. The isolated nonlinear reproduction and the TeX build with rendered page sheets are separate local gates. The two longer commands above perform them. Use the next section for retained figure and table outputs.
+
+## Earlier audit
+
+Use an activated virtual environment and run from the repository root. The top-level requirements give minimum versions. The pinned file below records the earlier release environment. For the earlier audit the installed versions were CPython 3.14.5 on Windows 10 x64, NumPy 2.4.6, SciPy 1.18.1, SymPy 1.14.0, pandas 3.0.3, Matplotlib 3.11.0, mpmath 1.3.0, Pillow 12.2.0 and pytest 9.2.0.
 
 ~~~powershell
 python -m pip install -r requirements.txt
