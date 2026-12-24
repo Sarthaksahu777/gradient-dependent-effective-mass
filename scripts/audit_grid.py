@@ -20,8 +20,12 @@ TOL = 2e-8
 def flow(x, y, A, B, ell):
     """Order zeta, zeta_dot, theta, shifted dust momentum, [alpha, alpha_dot]."""
     s = ell*(ell+2)
-    density = y + (3+x)/2
-    V = x*A*s/density**2 - .5
+    # Decide the rank before rounding. For example float(3/10)*15
+    # rounds to 4.5 even though its exact binary input lies below tuning.
+    xr, yr, ar = map(Fraction, (x, y, A))
+    density = yr + (3+xr)/2
+    V = float(xr*ar*Fraction(s)/density**2 - Fraction(1, 2))
+    density, x, B = float(density), float(x), float(B)
     # P = p_theta + b*zeta/(2K). D_c/(2K) = 3-s.
     h = x*s/(1+x)
     if B == 0 and V == 0:
@@ -77,8 +81,11 @@ ORDERS = {n: np.array(list(permutations(range(n)))) for n in (2, 4, 6)}
 
 def match(reference, candidate):
     """Bottleneck assignment, including repeated roots."""
+    reference, candidate = map(np.asarray, (reference, candidate))
+    if any(a.ndim != 1 or not np.isfinite(a).all() for a in (reference, candidate)):
+        raise ValueError("Expected finite mode vectors")
     n = len(reference)
-    if len(candidate) != n:
+    if n not in ORDERS or len(candidate) != n:
         raise ValueError("Different multiplicities")
     errors = abs(reference[:, None]-candidate)/np.maximum(1, abs(reference[:, None]))
     costs = errors[np.arange(n), ORDERS[n]].max(axis=1)
@@ -106,6 +113,9 @@ def check(folder=ARCHIVE):
             raise ValueError((key, "wrong mode indices"))
         saved, labels = zip(*rows.values())
         archive = np.array(saved)
+        for mode, (value, expected) in rows.items():
+            if label(value) != expected:
+                failures.append((key, "archive label", mode, value, expected))
         direct = np.linalg.eigvals(flow(*key))
         roots = polynomial_rates(*key)
         for name, ref, candidate in (("archive_flow", archive, direct),

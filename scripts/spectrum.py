@@ -27,6 +27,8 @@ def classify(d, h, j):
     if all(np.isscalar(value) for value in (d, h, j)):
         return exact_class(d, h, j)
     arrays = np.broadcast_arrays(d, h, j)
+    if any(np.iscomplexobj(a) for a in arrays):
+        raise TypeError("Expected real parameters")
     # A float conversion can erase a rational offset before the fallback.
     if any(a.dtype.kind == "O" or a.dtype.itemsize > 8 or
            (a.dtype.kind in "iu" and a.dtype.itemsize == 8 and
@@ -50,22 +52,22 @@ def classify(d, h, j):
 
 def coefficients(x, y, A, B, ell):
     """Static polynomial in z, in scan units, including its spatial specialization."""
+    x, y, A, B, ell = map(Fraction, (x, y, A, B, ell))
     s = ell*(ell+2)
-    weight = 2*x/(y+1.5+x/2)**2
+    weight = 2*x/(y+Fraction(3, 2)+x/2)**2
     temporal = weight*B
     spatial = 1-weight*A*s
-    return [temporal, spatial-temporal, s-3/(1+x)-spatial, -x*s/(1+x)]
+    return list(map(float, (temporal, spatial-temporal, s-3/(1+x)-spatial, -x*s/(1+x))))
 
 
 def audit(cases):
+    from audit_grid import match
     worst = (0., None)
     for key, exponents in cases.items():
         roots = np.sqrt(np.roots(coefficients(*key)).astype(complex))
         pairs = np.r_[roots, -roots]
         exponents = np.array(exponents)
-        errors = abs(exponents[:, None]-pairs)/np.maximum(1, abs(exponents[:, None]))
-        assert len(set(errors.argmin(axis=1))) == len(exponents) == len(pairs)
-        error = float(errors.min(axis=1).max())
+        error, _ = match(exponents, pairs)
         if error > worst[0]:
             worst = error, key
     assert worst[0] < 2e-8, worst

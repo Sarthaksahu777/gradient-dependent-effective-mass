@@ -1,0 +1,38 @@
+name: Research verification
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [research/static-spectrum-audit, main]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      MPLBACKEND: Agg
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pip check
+      - run: python -B verification/check_manifest.py
+      - run: python -B scripts/reproduce_results.py --archive-only --output build/archive
+      - run: python -B scripts/audit_grid.py
+      - name: Run current and historical suites
+        run: |
+          python -B -m pytest -q tests v0.4/tests v0.5/tests v0.5.1/tests --junitxml=build/tests.xml
+          python - <<'PY'
+          from xml.etree import ElementTree
+          report = ElementTree.parse("build/tests.xml")
+          if report.findall(".//skipped"):
+              raise SystemExit("Skipped tests are not accepted")
+          PY
