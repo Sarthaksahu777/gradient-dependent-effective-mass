@@ -1,0 +1,77 @@
+\section{Fields, variations and source convention}
+Take signature $(-+++)$ and natural units. For a future timelike scalar clock define
+\begin{align}
+ Z&=-\psi_\mu\psi^\mu>0,\quad \psi_\mu=\nabla_\mu\psi,\quad u^\mu=-\psi^\mu/\sqrt Z,\quad
+ h^{\mu\nu}=g^{\mu\nu}+u^\mu u^\nu,\nonumber\\
+ \rho_E&=T^{\rm env}_{\mu\nu}u^\mu u^\nu=Z/2+V_0,\quad
+ D=\rho_*+\rho_E>0,\quad q=\ln(D/\rho_*),\quad q_\mu=\nabla_\mu q,\nonumber\\
+ w&=u^\mu q_\mu,\qquad F=1+Aq_\mu q^\mu+(A+B)w^2>0 .
+ \label{def}
+\end{align}
+Here $\rho_*>0$ and $V_0$ are constant.
+\input{derivations/environment}
+ The fixed-background particle action $-m\int F\dd s$ uses proper time $s$ and $m=m_0>0$.  With $M$ the reduced Planck mass, the independent fields are $g_{\mu\nu},\psi,\Jc^\mu,\ell$. The probe current is a vector density, $\Jc^\mu=\sqrt{-g}\,nU^\mu$ with $U^2=-1$ and proper number density $n$. Use
+\begin{equation}
+ S=\int\dd^4x\,\left[\sqrt{-g}\left(\tfrac12 M^2R+\tfrac12 Z-V_0\right)
+ -m\Nc F+\Jc^\mu\partial_\mu\ell\right],\quad
+ \Nc=\sqrt{-g_{\mu\nu}\Jc^\mu\Jc^\nu}=\sqrt{-g}\,n .
+ \label{full}
+\end{equation}
+Assume compactly supported variations and discard gravitational boundary terms. In mass units $[M]=[m]=[\psi]=1$, $[n]=3$, $[D]=[Z]=4$, $[A]=[B]=-2$ and $[q]=[F]=[\ell]=0$. Current variation gives $\delta\Nc=-U_\mu\delta\Jc^\mu$ at fixed metric, hence $\partial_\mu\ell=-mFU_\mu$. Potential variation gives $\partial_\mu\Jc^\mu=0$.
+
+\subsection{Scalar source}
+For scalar variation at fixed metric, $\delta Z=2\sqrt Z\,u^\mu\nabla_\mu\delta\psi$,
+$\delta q=\sqrt Z\,u^\mu\nabla_\mu\delta\psi/D$ and
+$\delta u^\mu=-h^{\mu\nu}\nabla_\nu\delta\psi/\sqrt Z$. Define
+\begin{equation}
+ I^\mu=2Aq^\mu+2(A+B)wu^\mu,\qquad
+ K_F^\mu=2(A+B)w h^{\mu\nu}q_\nu/\sqrt Z .
+\end{equation}
+Then $\delta F=I^\mu\nabla_\mu\delta q-K_F^\mu\nabla_\mu\delta\psi$. Integrating the former term once gives $m\nabla_\mu(nI^\mu)\delta q$ in the invariant action density. Integrating again gives the full scalar equation
+\begin{equation}
+ \Box\psi-m\nabla_\nu\left[n K_F^\nu+\frac{\sqrt Z}{D}u^\nu\nabla_\mu(nI^\mu)\right]=0 .
+ \label{scalar}
+\end{equation}
+We denote the last term in \eqref{scalar}, including its minus sign, by $E_p$. The derivative on $nI^\mu$ also acts on the dust density. Holding $q$ fixed through this variation would remove part of the source.
+
+\subsection{Metric source}
+Use a covariant metric variation $k_{ab}=\delta g_{ab}$ at fixed current and scalar. Then $\delta\sqrt{-g}=\sqrt{-g}\,g^{ab}k_{ab}/2$, $\delta\Nc=-\Nc U^aU^b k_{ab}/2$ and $\delta Z=Zu^au^b k_{ab}$. Thus $\delta q=R_q^{ab}k_{ab}$ and $\delta u^\mu=C^{\mu|ab}k_{ab}$ with
+\begin{align}
+ R_q^{ab}&=\frac{Z}{2D}u^au^b,\qquad
+ C^{\mu|ab}=-g^{\mu(a}u^{b)}-\tfrac12u^\mu u^au^b,\nonumber\\
+ \delta F&=I^\mu\nabla_\mu(R_q^{ab}k_{ab})+E^{ab}k_{ab},\qquad
+ E^{ab}=-Aq^aq^b+2(A+B)w q_\mu C^{\mu|ab}.
+\end{align}
+Parentheses denote symmetrization with weight one half. Integrating the derivative of the entire product and using $\delta S_{\rm matter}=\frac12\int\sqrt{-g}\,T^{ab}k_{ab}\dd^4x$ yields
+\begin{align}
+ M^2G^{ab}&=\psi^a\psi^b+g^{ab}(Z/2-V_0)+T_d^{ab},\nonumber\\
+ T_d^{ab}&=mnF U^aU^b-2mnE^{ab}+2mR_q^{ab}\nabla_\mu(nI^\mu).
+ \label{metric}
+\end{align}
+For discrete worldlines the corresponding number distribution is $\sum_i\int\dd s_i\,\delta^{(4)}(x-X_i)/\sqrt{-g}$ with velocity factors inside each integral. This is a formal source prescription for smooth fields. A self-consistent singular solution would require regularization. The continuum calculation assumes smoothing over particle separations and potential flow before caustics.
+
+
+\subsection{Exchange identity and total conservation}
+Let $S_d$ comprise both current terms in \eqref{full}. With a covariant metric variation and an independent scalar variation define
+\begin{align}
+ T_d^{\mu\nu}&=\frac{2}{\sqrt{-g}}\frac{\delta S_d}{\delta g_{\mu\nu}},\qquad
+ E_p=\frac{1}{\sqrt{-g}}\frac{\delta S_d}{\delta\psi}
+ =-m\nabla_\nu\left[n K_F^\nu+
+ \frac{\sqrt Z}{D}u^\nu\nabla_\mu(nI^\mu)\right].
+ \label{source}
+\end{align}
+In particular, $T_d$ includes the last two terms of \eqref{metric} in addition to $mnF U^aU^b$. For a compactly supported generator $\xi^\mu$, take active Lie variations $\delta g_{\mu\nu}=2\nabla_{(\mu}\xi_{\nu)}$ and $\delta\psi=\xi^\nu\nabla_\nu\psi$. The current is a weight-one density, so
+\[
+ \delta\Jc^\mu=\xi^\alpha\partial_\alpha\Jc^\mu
+ -\Jc^\alpha\partial_\alpha\xi^\mu+\Jc^\mu\partial_\alpha\xi^\alpha,
+ \qquad\delta\ell=\xi^\alpha\partial_\alpha\ell .
+\]
+On the current and potential equations their Euler derivatives vanish. Invariance of $S_d$ and one integration by parts give
+\begin{align*}
+ 0&=\int\sqrt{-g}\left(T_d^{\mu\nu}\nabla_\mu\xi_\nu+E_p\xi^\nu\nabla_\nu\psi\right)\dd^4x\\
+ &=\int\sqrt{-g}\,\xi_\nu\left(-\nabla_\mu T_d^{\mu\nu}+E_p\nabla^\nu\psi\right)\dd^4x .
+\end{align*}
+For the canonical stress \eqref{envstress}, the scalar Hessian is symmetric. Thus $\psi^\mu\nabla_\mu\psi^\nu$ cancels $\nabla^\nu(\psi_\alpha\psi^\alpha)/2$ in the divergence. The remainder is $(\Box\psi)\nabla^\nu\psi$. Since \eqref{scalar} reads $\Box\psi+E_p=0$, the two balances and their sum are
+\input{derivations/exchange}
+Only the sum is conserved in general, consistent with $\nabla_\mu G^{\mu\nu}=0$ in \eqref{metric}. This argument uses smooth continuum fields. It does not define products of singular worldline distributions.
+

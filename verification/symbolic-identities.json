@@ -1,0 +1,27 @@
+{
+  "scope": "Exact ADM and matter second variation and mode Hamiltonian identities",
+  "mode_action": "2*G*alpha*k_squared*zeta - G*chi**2*k_squared*tau - 2*G*chi*k_squared*zeta_dot + G*k_squared*zeta**2 - 3*G*tau*zeta**2 - 3*G*zeta_dot**2 + Q**2*a_cubed/2 - Q**2*gs*k_squared - Q*a_cubed*alpha*kappa + 3*Q*a_cubed*kappa*zeta + 2*Q*alpha*gs*k_squared*kappa - Q_dot**2*gt + 2*Q_dot*alpha_dot*gt*kappa + a_cubed*alpha**2*kappa**2/2 - 3*a_cubed*alpha*kappa**2*zeta - a_cubed*chi*k_squared*kappa*pi - a_cubed*k_squared*pi**2/2 - alpha**2*gs*k_squared*kappa**2 - alpha*delta*m*mu - alpha_dot**2*gt*kappa**2 + chi**2*k_squared*m*mu/2 + chi*k_squared*m*mu*v + delta*mu*theta_dot + k_squared*m*mu*v**2/2 + k_squared*mu*theta*v",
+  "coefficients": {
+    "r": "-1/(4*gt*kappa**2)",
+    "K": "-k_squared/(36*G*(-k_squared/3 + tau)) - 1/(12*G)",
+    "b": "k_squared*mu/(6*G*(-k_squared/3 + tau))",
+    "c": "k_squared*mu/(2*m) - k_squared*mu**2/(4*G*(-k_squared/3 + tau))",
+    "U": "G*(-k_squared + 3*tau)",
+    "V": "-a_cubed*kappa**2/2 + gs*k_squared*kappa**2",
+    "W": "-2*G*k_squared + 3*a_cubed*kappa**2"
+  },
+  "direct_spatial": "-G*(4*alpha*k_squared*zeta + 2*k_squared*zeta**2 + 6*tau*(alpha*zeta + zeta**2/2) - 6*(-k_squared*(-mu*theta + p_zeta/3)/(6*G*(-k_squared/3 + tau)) - p_zeta/(6*G))**2 - 2*k_squared*(-mu*theta + p_zeta/3)*(-k_squared*(-mu*theta + p_zeta/3)/(6*G*(-k_squared/3 + tau)) - p_zeta/(6*G))/(G*(-k_squared/3 + tau)) - k_squared*tau*(-mu*theta + p_zeta/3)**2/(2*G**2*(-k_squared/3 + tau)**2))/2 - a_cubed*(kappa**2*(alpha**2 - 3*alpha*zeta + 9*zeta**2/2)/2 - (3*alpha*zeta + 9*zeta**2/2)*(G*tau/a_cubed + kappa**2/2)) + alpha**2*gs*k_squared*kappa**2 + alpha*m*p_theta - k_squared*mu*(theta*(-theta/m - (-mu*theta + p_zeta/3)/(2*G*(-k_squared/3 + tau))) + theta**2/(2*m)) + p_zeta*(-k_squared*(-mu*theta + p_zeta/3)/(6*G*(-k_squared/3 + tau)) - p_zeta/(6*G))",
+  "spatial_poly": "(4*K*U + sigma**2)*(4*V*sigma**2 - 4*m**2*(c - b**2/(4*K))) - sigma**2*(2*K*W - b*m)**2/K",
+  "flat_auxiliary_det": "2*F_b*G*k_squared**3*m*mu/3",
+  "normalized_poly": "z*(1 - f)*(k_squared - 3*tau) + (-tau + z)*(2*eta_t*z**2 + f*k_squared + z*(-2*eta_s*k_squared + 1))",
+  "flow_matrix": "Matrix([[0, 2*r, 0, 0, 0, 0], [-2*V, 0, -W, 0, 0, -m], [0, 0, 0, 2*K, b, 0], [-W, 0, -2*U, 0, 0, 0], [m, 0, 0, 0, 0, 0], [0, 0, 0, -b, -2*c, 0]])",
+  "characteristic": "(4*K*U + sigma**2)*(4*V*r*sigma**2 - 4*m**2*r*(c - b**2/(4*K)) + sigma**4) - r*sigma**2*(2*K*W - b*m)**2/K",
+  "singular_constraints": [
+    "p_alpha",
+    "W*zeta + m*p_theta",
+    "2*K*W*p_zeta + W*b*theta - b*m*p_zeta - 2*c*m*theta",
+    "4*K*U*W*zeta + 2*K*W**2*alpha - 2*U*b*m*zeta - 2*W*alpha*b*m + 2*alpha*c*m**2"
+  ],
+  "singular_brackets": "Matrix([[0, 0, 0, -2*K*W**2 + 2*W*b*m - 2*c*m**2], [0, 0, 2*K*W**2 - 2*W*b*m + 2*c*m**2, 0], [0, -2*K*W**2 + 2*W*b*m - 2*c*m**2, 0, -8*K**2*U*W**2 + 8*K*U*W*b*m - 2*U*b**2*m**2], [2*K*W**2 - 2*W*b*m + 2*c*m**2, 0, 8*K**2*U*W**2 - 8*K*U*W*b*m + 2*U*b**2*m**2, 0]])",
+  "discriminant": "-4*u**3*w + u**2*v**2 + 18*u*v*w - 4*v**3 - 27*w**2"
+}

@@ -1,66 +1,34 @@
-# Gradient-Dependent Effective Mass (GDEM)
+# Gradient-dependent effective mass
 
-[Article](manuscript/main.pdf) · [Mathematical supplement](manuscript/supplementary-material.pdf) · [One-page summary](docs/research-summary.pdf) · [Reproduction guide](verification/README.md) · [Audit and boundary tests](docs/static-audit.md)
+**Technical review candidate 1.0.0-rc.1 · Sarthak Sahu · Independent Student Researcher, India**
 
-**Sarthak Sahu, Independent Student Researcher, India.** Unpublished theoretical work available for critical review. No peer review or experimental validation has taken place.
+[Research summary](manuscript/pdf/GDEM-Research-Summary.pdf) · [Paper](manuscript/pdf/GDEM-Manuscript.pdf) · [Supplement](manuscript/pdf/GDEM-Supplementary.pdf) · [Release](https://github.com/Sarthaksahu777/gradient-dependent-effective-mass/releases/tag/v1.0.0-rc.1)
 
-## Research question
+What changes when dust mass responds to gradients of a scalar clock's energy density? GDEM compares a closed Einstein-static solution of Einstein gravity, a canonical timelike clock and conserved single-stream potential dust with its uncoupled counterpart. The spatial and temporal gradient terms vanish on the uniform background.
 
-A particle can move through a prescribed mass profile without introducing another field. What happens when the profile depends on gradients of the energy density of a dynamical scalar? Paper 1 asks whether gravitational constraints remove the additional scalar motion, and how to distinguish its growth from that of an Einstein-static universe containing dust.
+## Findings
 
-## Model
+- For each real scalar harmonic l ≥ 2 the reduced quadratic problem has three canonical pairs with a temporal slope, two without it and one at additional lapse tuning. This counts independent initial data.
+- A growing rate persists at zero coupling. Negative temporal coupling forces an additional upper growing rate. For positive temporal coupling the scaled characteristic cubic gives ordered collision thresholds and a criterion for three distinct interior roots.
+- **The example fails at short wavelengths.** At positive A/B the growth rate scales as √(A/B) times physical wavenumber. A 0.46036% increase in a prepared quadrupole's e-folding time coexists with much faster growth at higher harmonics. There is no derived cutoff, observational prediction or proof of nonlinear continuation.
 
-An environmental observer with unit four-velocity $u$ measures rest energy density $\rho_E$. Let $q=\ln(1+\rho_E/\rho_*)$. The probe action is $-m_0\int F\,ds$, with
+See the [assumptions](theory/assumptions.md), [claim map](theory/theorem-map.md), [limitations](docs/limitations.md), [literature](literature/references.md) and [novelty assessment](literature/novelty-assessment.md). This is unrefereed theoretical work. AI assistance is disclosed in the paper.
 
-$$
-F=1+A(g^{\mu\nu}+u^\mu u^\nu)\nabla_\mu q\nabla_\nu q
-+B(u^\mu\nabla_\mu q)^2 .
-$$
+## Reproduce
 
-The terms measure spatial and flow-parallel variation. Assume signature $(-+++)$, $\rho_*>0$, $\rho_*+\rho_E>0$ and $F>0$. For a prescribed environment the particle follows a geodesic of $F^2g$. The gravitational completion is a separate choice. Here it uses Einstein gravity, a canonical scalar with timelike gradient, and a distinct positive-density irrotational dust current.
-
-## Paper 1 results
-
-On the closed Einstein-static solution of radius $a$, count scalar canonical pairs **per real harmonic** $l\ge2$ at quadratic order.
-
-| Coupling | Pairs | Spectrum |
-|---|---:|---|
-| $B<0$ | 3 | One growing rate below $1/a$, another above it and one oscillatory pair |
-| $B>0$ | 3 | A growing rate below $1/a$ is guaranteed. The other exponents depend on the cubic discriminant. Repeated exponents have a single Jordan block each. |
-| $B=0$, regular lapse elimination | 2 | The uncoupled system already grows. A second growing pair appears for positive lapse coefficient $V$. |
-| $B=0$, tuned $V=0$ | 1 | A separate constraint chain leaves one growing pair. |
-
-The [supplement](manuscript/supplementary.tex) treats the homogeneous and dipole sectors separately and gives conditions for extending the count to stationary smooth mass laws. The [audit](docs/static-audit.md) distinguishes energy signs from growth, orders the positive-$B$ collisions and documents a numerical failure near tuning.
-
-For $A/B>0$ the formal continuum has arbitrarily fast short-wavelength growth. The calculation supplies no physical cutoff. A prepared harmonic, a finite-time transfer matrix or a formal nonlinear series cannot establish nonlinear stability or observational viability. See [limitations](docs/limitations.md) and [open questions](docs/open-questions.md).
-
-## Reproduce the results
-
-Use Python 3.11 or later in an activated virtual environment at the repository root. Keep assertions enabled.
+From the package root with Python 3.14 in a fresh environment, run
 
 ~~~sh
-python -m pip install -r requirements.txt
-python -m pytest -q tests v0.4/tests v0.5/tests v0.5.1/tests
-python scripts/audit_grid.py
-python -B verification/high_precision.py
-python -B scripts/reproduce_results.py --output reproduced-results
+python -B verification/check_package.py
+python -m pip install -r src/upstream/environment/verified.txt
+python -m pip check
+python -B verification/reproduce_static.py --output build/static
 ~~~
 
-The two audits compare 945 sets and 5,400 labels using binary64 and 70-digit arithmetic. The last command regenerates the spectra, counts table, five figures and additional calculations. Use a fresh output directory. For isolated nonlinear checks, environment records and PDF builds see [verification](verification/README.md). The scan is illustrative and supplies no probabilities.
+Expected results include 945 sets, 5,400 labels and 15 passing tests. See the [guide](verification/reproduction-guide.md), [measured results](verification/verification-report.md), [quality review](verification/quality-audit.md) and [source map](docs/source-of-truth.md).
 
-## Repository guide
+## Cite and contact
 
-| Location | Contents |
-|---|---|
-| [manuscript](manuscript/) | Current [article source](manuscript/main.tex), supplement, references and publication figures |
-| [docs](docs/) | [Theory](docs/theoretical-framework.md), [literature comparison](docs/literature.md), [results](docs/results.md) and audit |
-| [scripts](scripts/) and [tests](tests/) | Reproduction commands, symbolic and numerical regression checks |
-| [verification](verification/) and [independent](independent/) | Release evidence, alternative calculations and recorded failed trials |
-| [src/gdem](src/gdem/), [experiments](experiments/), [results](results/), [report](report/) | Earlier prescribed-background particle studies |
-| [v0.4](v0.4/), [v0.5](v0.5/), [v0.5.1](v0.5.1/) | Historical audits. The [closure archive](v0.5.1/closure/) remains an input to current checks. |
+Sarthak Sahu, *Scalar constraints and spectral instability in an Einstein-static derivative mass model*, technical review manuscript, v1.0.0-rc.1 (2027). Cite the [repository](https://github.com/Sarthaksahu777/gradient-dependent-effective-mass) and tag, with [CITATION.cff](CITATION.cff) for metadata. No DOI assigned. Please direct technical feedback to the author via [GitHub Issues](https://github.com/Sarthaksahu777/gradient-dependent-effective-mass/issues). Include the equation or parameter tuple and version.
 
-## Citation and assistance
-
-Cite Sarthak Sahu, *Derivative-Dependent Environmental Mass Couplings: Gravitational Constraints and Stability*, unpublished manuscript, with the Git revision used. See [CITATION.cff](CITATION.cff). No license has been selected.
-
-Sarthak Sahu is the sole author. AI tools assisted substantially with derivations, counterexample searches, code, numerical checks, interpretation, literature review and drafting. Comparisons between methods are internal checks. See the [manuscript disclosure](manuscript/disclosure.tex).
+The author has yet to choose reuse terms. No project licence is offered in this candidate. See [publication decisions](docs/publication-roadmap.md).

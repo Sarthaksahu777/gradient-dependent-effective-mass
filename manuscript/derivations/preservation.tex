@@ -1,0 +1,21 @@
+\section{Hamiltonian algorithm}
+\input{derivations/dirac}
+\subsection{Preservation and independence}
+A compact expression for the canonical Hamiltonian follows by defining $\mathcal R$ as the right side of \eqref{L2} evaluated at $\dot\zeta=\dot Q=\dot\alpha=\dot\theta=0$ and $\delta=p_\theta/\mu$, keeping $Q$ independent. The Legendre transform then gives
+\begin{align}
+ H_C&=p_\pi Q-\frac{p_Q^2}{4g_t}
+ -\frac{(p_\zeta+2Gk_l^2\chi)^2}{12G}-\mathcal R,\nonumber\\
+ H_T&=H_C+u_t\Phi+u_\chi p_\chi+u_v p_v .
+\end{align}
+Here $u_t,u_\chi,u_v$ are multipliers. In $\{C_t,C_\chi\}$ the $\zeta$ and $\pi$ brackets give $2Gk_l^4/3$ and $-a^3\kappa^2k_l^2$. Differentiating the explicit shift terms produces the same sum using the static identities. The second-class complement $(p_\chi,p_v,C_\chi,C_v)$ has determinant $e^2(d-e)^2$. The outstanding equations are
+\begin{align}
+ \dot C_t&=-C_\chi,\qquad
+ \dot C_\chi=-d\alpha+(e-d)\zeta-du_\chi-eu_v,\nonumber\\
+ \dot C_v&=-e(\alpha+u_\chi+u_v).
+\end{align}
+They fix $u_\chi=-(\alpha+\zeta)$ and $u_v=\zeta$. The clock gauge is preserved by $\dot\pi=Q$ and $\dot Q=-p_Q/(2g_t)+\kappa u_t=0$. There are nine pairs including $P_\pi$ and $\delta$ before eliminating four elementary second-class constraints. For this canonical-scalar, positive-density dust Einstein-static branch with $B\ne0,\ \kappa>0,\ l\ge2$ and regular clocks,
+\begin{equation}
+ \dim\Gamma_{\rm red}=18-4-2(2)-4=6,\qquad N_{\rm scalar}=3 .
+\end{equation}
+
+\input{derivations/coefficients}

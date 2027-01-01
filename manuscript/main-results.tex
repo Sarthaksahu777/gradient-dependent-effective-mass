@@ -1,0 +1,110 @@
+\section{Reduced energy and squared-rate spectrum}
+For \(B\ne0\) in clock gauge, the canonical one-form surviving constraint elimination is \(p_\alpha\dd\alpha+p_\zeta\dd\zeta+p_\theta\dd\theta\). Define \(C_0=2G(\tau-s/3)\) and \(W=3a^3\kappa^2-2Gs\). The shift is solved in the Hamiltonian via \(C_0\chi=p_\zeta/3-\mu\theta\). Substitution contributes \(-s(p_\zeta/3-\mu\theta)^2/(2C_0)\) and gives
+\begin{align}
+ H={}&r p_\alpha^2+Kp_\zeta^2+bp_\zeta\theta+c\theta^2
+      +U\zeta^2+V\alpha^2+\alpha(W\zeta+mp_\theta),\label{ham}\\
+ r={}&-\frac{1}{4g_t\kappa^2},\qquad K=\frac{1}{4G(L-3)},\quad
+ b=\frac{s\mu}{3C_0},\quad
+ c=\frac{\mu s}{2m}-\frac{s\mu^2}{2C_0},\quad U=G(3\tau-s).\nonumber
+\end{align}
+The background identities give \(4KU=-\tau\), \(H_0=4m^2(c-b^2/(4K))\) and \(J=(2KW-mb)^2/K\), equal to the quantities in \eqref{dustform}. In particular \(K>0\) and \(U<0\). Completing the \(p_\zeta\) square leaves positive coefficients \(K,H_0/(4m^2)\). The block \(V\alpha^2+\alpha(W\zeta+mp_\theta)\) supplies one sign of each kind because \(m>0\). Together with \(r\) and \(U\) this gives inertia \((4,2)\) for \(B<0\) and \((3,3)\) for \(B>0\), ordered as (positive, negative). Indefiniteness is an energy result and the rates must be computed separately.
+
+For a mode \(e^{\sigma t}\), write \(z=\sigma^2\). Inserting \(\alpha=\dot y\) into \eqref{dustform} gives
+\[
+ D_d(z-\tau)\zeta-d_d\sigma y=0,\qquad
+ d_d\sigma\zeta+(H_0/2-2Vz-t_r z^2/2)y=0.
+\]
+The determinant for \(B\ne0\), divided by its leading coefficient, is
+\begin{equation}
+ P(z)=(z-\tau)(z^2+4rVz-rH_0)-rJz,\qquad t_r=1/r .
+ \label{poly}
+\end{equation}
+It has mass dimension six. Positive \(z\) gives a real growing/decaying pair, negative \(z\) an oscillatory pair, and conjugate nonreal squared rates a quartet of exponents.
+
+\begin{proposition}[Growth relative to the control]\label{prop:sign}
+On the linear-law branch of Proposition~\ref{prop:count}, each \(B\ne0\) has a rate in \((0,1/a)\). For \(B<0\) the three squared rates are simple and ordered \(z_1<0<z_2<\tau<z_3\). At \(B=0\), \(V<0\) gives an oscillatory pair and one rate in \((0,1/a)\), including at \(A=0\). For \(V>0\) the two growing rates straddle \(1/a\), and at \(V=0\) one pair remains with \(z=\tau H_0/(H_0+J)\).
+\end{proposition}
+
+Indeed \(P(0)=r\tau H_0\) and \(P(\tau)=-r\tau J\). For \(r>0\) the signs at \(-\infty,0,\tau,+\infty\) alternate, which exhausts the cubic. For \(r<0\) the changed signs at zero and \(\tau\) still force the lower growth. At \(B=0\) the determinant of the direct velocity-free lapse calculation is
+\[
+ Q_{\rm sp}(z)=(z-\tau)(4Vz-H_0)-Jz .
+\]
+Its values at zero and \(\tau\) have opposite signs, and the sign of \(4V\) distinguishes a negative root from one above \(\tau\). At \(V=0\) it is linear. Equivalently, in the direct spatial Hamiltonian, eliminating \(2V\alpha+W\zeta+mp_\theta=0\) for \(V\ne0\) gives one square of sign \(-V\) in addition to the signs of \(K,H_0/(4m^2),U\). At \(V=0\) preservation fixes the lapse and its multiplier through a rank-four chain.
+
+\section{Positive-temporal collision structure}
+For \(B>0\) set \(x=z/\tau\), \(d=4rV/\tau\), \(h=-rH_0/\tau^2>0\) and \(j=-rJ/\tau^2>0\). Dividing \eqref{poly} by \(\tau^3\) gives
+\begin{equation}
+ p(x)=(x-1)(x^2+dx+h)+jx=x(x-1)\big[d-D(x)\big],\qquad
+ D(x)=-x-\frac h x-\frac j{x-1}.
+ \label{phase}
+\end{equation}
+Neither pole is a root. Holding \(h,j\) fixed and varying \(d\), there is one exterior fold on each of \(x>1\) and \(x<0\). The right-branch maximum \(d_R\) is negative and the left-branch minimum \(d_L\) positive. Two distinct roots occur on the right exactly for \(d<d_R\), and on the left exactly for \(d>d_L\). Equality gives a double exterior root. The interior graph always has at least one root. On \((0,1)\),
+\[
+ D'(x)=-1+h/x^2+j/(x-1)^2
+\]
+has a unique minimum \((h^{1/3}+j^{1/3})^3-1\) at \(x_c=h^{1/3}/(h^{1/3}+j^{1/3})\). Hence an open interval of \(d\) with three distinct roots in \((0,1)\) exists exactly when \(h^{1/3}+j^{1/3}<1\). If \(x_-<x_+\) solve \(D^\prime=0\) inside, this interval is \(D(x_+)<d<D(x_-)\). It lies strictly between \(d_R\) and \(d_L\); otherwise multiplicities would exceed cubic degree. Its endpoints have a double and simple interior root. Equality of the cube-root sum gives only the isolated interior triple root at \(d=1-3x_c\). In the complementary open gaps only one root is real. This identifies the collision boundaries without sampling a discriminant.
+
+For \(B>0\) each admissible \(\sigma\) is nonzero and \(z\ne\tau\). Choosing the lapse amplitude fixes all other eigenvector components, and zero lapse forces the vector to vanish. A repeated squared rate of multiplicity \(k\) therefore gives one size-\(k\) Jordan block at each signed exponent. Varying \(d\) by \(\epsilon\) adds \(\epsilon x(x-1)\) to the polynomial and its value at the collision is nonzero at first order in \(\epsilon\). Thus the local root splitting has scale \(|\epsilon|^{1/k}\), consistent with the single-block perturbation theory of Welters \cite{Welters}. The size and location of the folds here follow from \eqref{phase}.
+
+\section{Singular limits and short-wavelength obstruction}
+At fixed \(l\ge2\) and fixed \(V\ne0\), multiplication by \(t_r\) gives \(Q_{\rm sp}(z)+t_r(z-\tau)z^2\) and a fast pair of magnitude \(O(|B|^{-1/2})\), with \(z\sim-4V/t_r\). At \(V=0\), balancing \(t_r z^2\) against \(H_0+J\) gives four fast exponents of order \(|B|^{-1/4}\); the finite pair approaches the tuned rate. The inner scaling \(V=O(\sqrt{|t_r|})\) and separate collision layer are given in the supplement. Rank and pole separation alone do not justify removing a mode from the interacting dynamics.
+
+For large \(l\) put \(f=\rho_d/(\rho_d+\kappa^2)\), \(g=1-f\) and \(\eta_{s,t}=\rho_d(A,B)\kappa^2/D_0^2\). In either regular branch the normalized determinant is proportional to
+\begin{equation}
+ (z-\tau)\big[2\eta_t z^2+(1-2\eta_s s)z+fs\big]+g(s-3\tau)z .
+ \label{norm}
+\end{equation}
+For fixed nonzero \(A,B\), set \(z=s w\) and divide by \(s^3\). The leading polynomial \(2w^2(\eta_t w-\eta_s)\) has a simple fast root at \(w=A/B\), so \(z=(A/B)s+O(1)\). If \(A/B>0\), \(\mathrm{Re}\,\sigma\sim\sqrt{A/B}\,k_l\) with \(k_l=\sqrt{s}\). For \(A=0,B\ne0\), balancing the largest terms yields \(z^2\sim-s/(2\eta_t)\). At least one growing exponent has real part of order \(k_l^{1/2}\) for either sign of \(B\) in this case.
+
+\begin{proposition}[Forward evolution]\label{prop:uv}
+In the regimes just specified with unbounded \(\mathrm{Re}\,\sigma_l\), the unregulated linear continuum has no bounded forward solution operator at positive time in fixed Sobolev state norms, even allowing any fixed finite loss of spatial derivatives.
+\end{proposition}
+For each \(l\), take an admissible growing eigenvector and normalize it in the chosen initial norm. On a single harmonic the change of Sobolev order gives at most a polynomial in \(k_l\), while evolution multiplies the vector by a factor of magnitude \(\exp(t\,\mathrm{Re}\,\sigma_l)\). This makes the ratio of output to input norms unbounded at every \(t>0\). A bound on real states would induce a bound on their complexification, so the argument also applies to growing oscillatory modes. The proof supplies no stability converse elsewhere.
+
+\section{Finite numerical evidence}
+The matrix scan uses \(a\sqrt{\kappa}=m/\sqrt{\kappa}=1\) and
+\[
+\begin{aligned}
+ (\rho_d/\kappa^2,\rho_*/\kappa^2,\kappa A,\kappa B,l)
+ &\in\{.25,1,4\}\times\{.1,1,10\}\times\{-.1,0,.1\}\\
+ &\quad\times\{0,\pm.0001,\pm.01,\pm.1\}\times\{2,3,10,100,1000\}.
+ \end{aligned}
+\]
+The 945 sets contain 5,400 exponents. The archive and the reconstruction use comparisons scaled by \(\max(1,|\sigma_{\rm ref}|)\) in scan units. In a separate method the dust-potential determinant is solved using 70-digit arithmetic on the archived decimal inputs. It requires a unique matching root for each stored exponent within \(2\times10^{-8}\) and checks all labels. Its maximum archived discrepancy is \(3.24\times10^{-10}\). The grid omits exact tuning and exact collisions. Symbolic and targeted near-boundary checks support those claims separately. Table~\ref{tab:grid} and Fig.~\ref{fig:rates} show finite checks of the sign distinctions.
+\begin{table}[htbp]\centering
+ \input{tables/counts}
+ \caption{Mode patterns per static parameter set. Each real pair contains one growing and one decaying rate. Quartets have four exponents.}\label{tab:grid}
+\end{table}
+\begin{figure}[htbp]\centering
+ \includegraphics[width=.92\linewidth]{figures/growth.pdf}
+ \caption{Normalized rates for the unit background with \(\rho_d/\kappa^2=\rho_*/\kappa^2=1\). The rings use \(A=B=0\). The reference line marks \(1/a\) in rate units. Panel (b) marks the spatial crossing as a guide between discrete harmonics.}\label{fig:rates}
+\end{figure}
+
+\paragraph{Prepared mode and simultaneous instability.}
+On that same unit background with \((\kappa A,\kappa B)=(0.1,0.01)\), set \(x=a^2z\). The coupled polynomial is
+\[
+ x^3+(449-10L)x^2+(460L-1125)x-225L .
+\]
+The uncoupled quadrupole has \(2x^2+11x-8=0\). For \(l=2\), \(L=8\), the coupled cubic is \(x^3+369x^2+2555x-1800=0\). In each theory select the positive exponent alone and normalize the curvature perturbation to the same infinitesimal amplitude at \(t=0\). The other initial values follow from that theory's eigenvector (supplement, pole analysis). The growing rate \(a\sigma\) changes from \(0.8064537353\) to \(0.8027581625\), increasing its e-folding time from \(1.239997a\) to \(1.245705a\), or \(0.46036\%\). Exact bisection bounds the percentage between \(0.46035940\) and \(0.46035942\). At these same couplings \(2\le l\le4\) have two oscillatory pairs plus the real pair, \(5\le l\le8\) have a quartet plus the real pair, and \(l\ge9\) have three real pairs. The band's two thresholds follow from the quartic discriminant in \(L\) and are bracketed by \((24,25)\), \((83,84)\). At \(l=5\), the largest real part is \(6.03421/a\), with amplification of about \(1839\) over one coupled quadrupole e-fold. Figure~\ref{fig:harmonics} shows the rapid growth. The prepared-mode percentage concerns a single linear eigendirection. Generic continuum data at this point meet the obstruction of Proposition~\ref{prop:uv}.
+\begin{figure}[htbp]\centering
+ \includegraphics[width=.93\linewidth]{figures/harmonics.pdf}
+ \caption{The example in the text, with \((\kappa A,\kappa B)=(0.1,0.01)\). Left, lower and largest growing real parts for the first sampled harmonics. Right, the largest real part divided by \(k_l\), with the large-harmonic limit \(\sqrt{10}\). Markers denote discrete harmonics.}\label{fig:harmonics}
+\end{figure}
+
+\section{Scope and conclusion}
+The auxiliary inversions require the stated regular static background, a positive timelike current and a nonzero clock gradient. The homogeneous sector has a global particle-number pair, and the dipole has a separate spatial gauge. Their direct reductions are in the supplement. A vanishing temporal slope at a stationary uniform density does not characterize the kinetic Hessian on evolving or flowing data. This model also leaves multistreaming, self-field regularization and matching to finite probes open.
+
+Compact slices raise a further question. Losic and Unruh \cite{Losic} found a required homogeneous contribution from the integrated second-order constraint in their fluid analysis. Noh et al.~\cite{Noh} challenge its generality, including the role of the lowest harmonics in the Taub constraint. Neither calculation evaluates that charge for our interacting clock and dust. The prepared data solve the linear equations only. Whether they are tangent to an exact family at fixed charges remains open. Similarly, higher operators can change a short-scale dispersion relation in an effective theory \cite{Creminelli}. Such a modification would require its own matching and validity analysis.
+
+The constrained static calculation yields the \(3/2/1\) pair count and distinguishes growth in the uncoupled geometry from additional growth caused by the mass law. The temporal sign bounds and collision intervals concern the specified quadratic theory. For the example with a longer quadrupole e-folding time, the continuum at the same couplings fails the forward bound. The paper proposes no physical cutoff or stable physical parameter window. Earlier work on symmetry-restricted formal nonlinear recursion and finite-time expanding solutions is preserved in the project record and supplies no nonlinear existence or stability statement here.
+
+\section*{Data, code and disclosure}
+The accompanying package contains the canonical input spectra, pinned environment, checks, numerical outputs and figure generators. The versioned parent source is the GDEM static-spectrum audit revision \texttt{7d74cf6}. See the package reproduction guide and verification report for the finite checks and exact output locations. AI tools assisted with derivations, code and counterchecks, literature comparisons, interpretation and manuscript reconstruction. These are internal checks. The work has not received independent human peer review.
+
+\small
+\let\originalbibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\originalbibliography{#1}\setlength{\itemsep}{2pt}}
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}
+

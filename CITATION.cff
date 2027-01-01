@@ -1,16 +1,19 @@
 cff-version: 1.2.0
-message: "Please cite Sarthak Sahu and identify the Git revision used. This is an AI-assisted student research manuscript and reproducibility package. It has not been peer reviewed."
-title: "Derivative-Dependent Environmental Mass Couplings: Gravitational Constraints and Stability"
+message: "Please cite this research manuscript and identify the parent source revision and package manifest. This package is prepared for independent technical review."
+title: "Scalar constraints and spectral instability in an Einstein-static derivative mass model"
 type: software
 authors:
   - family-names: Sahu
     given-names: Sarthak
     affiliation: "Independent Student Researcher, India"
+version: "1.0.0-rc.1"
 repository-code: "https://github.com/Sarthaksahu777/gradient-dependent-effective-mass"
-keywords:
-  - theoretical physics
-  - gradient-dependent effective mass
-  - Hamiltonian constraints
-  - scalar perturbations
-  - Einstein-static universe
-  - irrotational dust
+preferred-citation:
+  type: manuscript
+  title: "Scalar constraints and spectral instability in an Einstein-static derivative mass model"
+  authors:
+    - family-names: Sahu
+      given-names: Sarthak
+  year: 2027
+  notes: "Technical-review manuscript, parent source revision 7d74cf6. No DOI has been assigned."
+

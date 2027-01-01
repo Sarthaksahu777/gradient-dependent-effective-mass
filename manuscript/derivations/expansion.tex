@@ -1,0 +1,23 @@
+\section{Static solution and second variation}
+On a round closed spatial section of radius $a$, take unit lapse, zero shift, $U=u=\partial_t$, $n=n_0$, $\ell=mt$ and $\psi=\kappa t$ with $\kappa>0$. Then $q_\mu=0$, so the mass correction and both derivative sources vanish. With $\rho_d=mn_0>0$, the temporal and spatial equations in \eqref{metric} read
+\begin{equation}
+ 3M^2/a^2=\kappa^2/2+V_0+\rho_d,\qquad
+ -M^2/a^2=\kappa^2/2-V_0 .
+\end{equation}
+Consequently $2M^2/a^2=\kappa^2+\rho_d$ and $V_0=\kappa^2+\rho_d/2$.
+\input{derivations/quadratic}
+Below we also use \(s=k_l^2,\ \tau=a^{-2},\ f=\rho_d/(\rho_d+\kappa^2)\)
+and \(g=1-f\) for the mode momentum, curvature and density fractions.
+In the limiting discussion \((\eta_s,\eta_t)=\rho_d\kappa^2(A,B)/D_0^2\).
+
+\subsection{Expansion checks}
+For the spatial conformal exponent $f=\zeta Y$, the intrinsic curvature is
+$e^{-2f}(6\ta-4D^2f-2D_ifD^if)$. Multiply by $N e^{3f}$ and integrate the Laplacian by parts on the sphere. The quadratic terms give $6\ta(\zeta^2/2+\alpha\zeta)+2k_l^2\zeta^2+4k_l^2\alpha\zeta$. The linear extrinsic curvature is $\dot\zeta Y\,g^{(3)}_{ij}|_0-\chi D_iD_jY$. The integrated squared Hessian in unit-sphere measure equals $k_l^4-2\ta k_l^2$ by the Ricci commutator. Subtracting the squared trace gives the three velocity and shift terms in \eqref{L2}.
+
+For the scalar, expand $e^{3f}(\dot\psi-N^i\partial_i\psi)^2/(2N)$ and subtract $Ne^{3f}[(D\psi)^2/2+V_0]$ through quadratic order. The shift enters as $-\kappa k_l^2\chi\pi$. The number norm expands as
+\[
+ \frac{\Nc}{\mu\sqrt\gamma}=1+(\alpha+\delta)Y+\alpha\delta Y^2
+ -\tfrac12(v+\chi)^2D_iY D^iY+O(3).
+\]
+The term $\Jc^\mu\partial_\mu\ell$ cancels the background mass contribution and supplies the symplectic term $\mu\delta\dot\theta$. In these angular coordinates $\alpha,\delta,\zeta,\theta,\mu$ are dimensionless, $[\chi]=[v]=-1$, $[\pi]=1$, $[Q]=[\kappa]=[k_l^2]=2$. Each term of the integrated mode Lagrangian has mass dimension one.
+
