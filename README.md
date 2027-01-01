@@ -1,34 +1,40 @@
-# Gradient-dependent effective mass
+# Uniform scalar evolution and a singular coupling limit in an Einstein-static derivative mass model
 
-**Technical review candidate 1.0.0-rc.1 · Sarthak Sahu · Independent Student Researcher, India**
+**Sarthak Sahu** · Independent researcher · [sar2tech@gmail.com](mailto:sar2tech@gmail.com)
 
-[Research summary](manuscript/pdf/GDEM-Research-Summary.pdf) · [Paper](manuscript/pdf/GDEM-Manuscript.pdf) · [Supplement](manuscript/pdf/GDEM-Supplementary.pdf) · [Release](https://github.com/Sarthaksahu777/gradient-dependent-effective-mass/releases/tag/v1.0.0-rc.1)
+**v1.0.0 · Manuscript prepared for independent technical review**
 
-What changes when dust mass responds to gradients of a scalar clock's energy density? GDEM compares a closed Einstein-static solution of Einstein gravity, a canonical timelike clock and conserved single-stream potential dust with its uncoupled counterpart. The spatial and temporal gradient terms vanish on the uniform background.
+[Read the paper](manuscript/pdf/GDEM-Manuscript.pdf) · [Technical supplement](manuscript/pdf/GDEM-Supplementary.pdf) · [One-page summary](manuscript/pdf/GDEM-Research-Summary.pdf) · [Reviewer ZIP](https://github.com/Sarthaksahu777/gradient-dependent-effective-mass/releases/download/v1.0.0/GDEM-Review-v1.0.0.zip)
 
-## Findings
+Can a small temporal derivative coupling be removed when short waves oscillate? The lowest harmonic can prevent that limit. The paper derives the threshold and shows how the approximation depends on which initial data are prepared.
 
-- For each real scalar harmonic l ≥ 2 the reduced quadratic problem has three canonical pairs with a temporal slope, two without it and one at additional lapse tuning. This counts independent initial data.
-- A growing rate persists at zero coupling. Negative temporal coupling forces an additional upper growing rate. For positive temporal coupling the scaled characteristic cubic gives ordered collision thresholds and a criterion for three distinct interior roots.
-- **The example fails at short wavelengths.** At positive A/B the growth rate scales as √(A/B) times physical wavenumber. A 0.46036% increase in a prepared quadrupole's e-folding time coexists with much faster growth at higher harmonics. There is no derived cutoff, observational prediction or proof of nonlinear continuation.
+## Main results
 
-See the [assumptions](theory/assumptions.md), [claim map](theory/theorem-map.md), [limitations](docs/limitations.md), [literature](literature/references.md) and [novelty assessment](literature/novelty-assessment.md). This is unrefereed theoretical work. AI assistance is disclosed in the paper.
+In Einstein gravity a timelike canonical scalar provides a clock. Conserved, single-stream potential dust has a mass depending on spatial and temporal gradients of the clock's rescaled log density. The results concern linear scalar harmonics with l ≥ 2 on a closed Einstein-static background.
 
-## Reproduce
+- For nonzero temporal coupling B the fixed-time evolution is bounded on the specified weighted Sobolev space exactly when A/B < 0. At A = 0 the fastest real part grows as the square root of wavenumber.
+- Approach B = 0 from the opposite-sign side at fixed nonzero A. In the norm scaling the acceleration coordinate by √|b|, where b is proportional to −B, the uniform group bound holds exactly for **A < 0 or A > D₀²/(16RC)**. Here C is the squared clock slope, R the dust density and D₀ the shifted density in radius units. The threshold is for the linear gradient law.
+- In that region the error in the four projected variables is O(√|B|) with one spatial derivative gained. On the invariant graph it is O(|B|) with two derivatives gained. A fast oscillator remains in the full data.
 
-From the package root with Python 3.14 in a fresh environment, run
+**Physical limits.** Exponential growth persists and the Hamiltonian is indefinite. No physical cutoff, nonlinear continuation, compact-slice integrability or observational validation is established. The manuscript discloses extensive AI assistance. This work has not undergone independent peer review.
+
+## Read and reproduce
+
+Start with [the reviewer guide](review/guide.md). The [main TeX](manuscript/main.tex) includes [the singular-limit proof](manuscript/limit.tex). The [supplement source](manuscript/supplementary.tex) includes the action variation and [projector calculation](manuscript/estimates.tex). See the [bibliography](manuscript/references.bib) and [novelty assessment](literature/novelty-assessment.md).
+
+From the repository or extracted ZIP root with an activated fresh Python 3.14 environment, run
 
 ~~~sh
-python -B verification/check_package.py
-python -m pip install -r src/upstream/environment/verified.txt
+python -B verification/package.py
+python -m pip install -r requirements.txt
 python -m pip check
-python -B verification/reproduce_static.py --output build/static
+python -B verification/reproduce.py build/checks
 ~~~
 
-Expected results include 945 sets, 5,400 labels and 15 passing tests. See the [guide](verification/reproduction-guide.md), [measured results](verification/verification-report.md), [quality review](verification/quality-audit.md) and [source map](docs/source-of-truth.md).
+See the [reproduction guide](verification/reproduction-guide.md) for the PDF build and [verification record](verification/verification-report.md) for tolerances and outcomes. The code uses deterministic inputs and [80 reference rows](data/checks.csv).
 
-## Cite and contact
+## Citation and history
 
-Sarthak Sahu, *Scalar constraints and spectral instability in an Einstein-static derivative mass model*, technical review manuscript, v1.0.0-rc.1 (2027). Cite the [repository](https://github.com/Sarthaksahu777/gradient-dependent-effective-mass) and tag, with [CITATION.cff](CITATION.cff) for metadata. No DOI assigned. Please direct technical feedback to the author via [GitHub Issues](https://github.com/Sarthaksahu777/gradient-dependent-effective-mass/issues). Include the equation or parameter tuple and version.
+Cite Sarthak Sahu (2027), *Uniform scalar evolution and a singular coupling limit in an Einstein-static derivative mass model*, manuscript for independent technical review, [v1.0.0](https://github.com/Sarthaksahu777/gradient-dependent-effective-mass/releases/tag/v1.0.0). [Citation metadata](CITATION.cff) · [Version history](CHANGELOG.md)
 
-The author has yet to choose reuse terms. No project licence is offered in this candidate. See [publication decisions](docs/publication-roadmap.md).
+No project licence has been selected. Please contact the author about reuse or technical corrections.

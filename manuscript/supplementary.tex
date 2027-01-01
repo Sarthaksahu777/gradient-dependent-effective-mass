@@ -1,31 +1,67 @@
-\input{layout}
+\input{setup}
 \title{Technical supplement\\[2mm]\large\papername}
 \hypersetup{pdftitle={Technical supplement to \papername}}
 \begin{document}
 \maketitle
-This supplement traces the field variations, mode expansion and constraint reduction used in the article. The supplemental calculations assume the same signature, positive mass branch, and one-potential dust action. Sections A--C retain the project notation and selected derivation blocks for direct comparison against the versioned source.
+Sections A and B reproduce the action variation and second variation of the earlier static analysis (commit 4158dbb). They use dimensionful quantities. Sections C onward derive the normalization, weighted estimates and singular limit of this paper. In A, \(w\) is a clock derivative and \(R\) is scalar curvature. In C onward \(w\) is the normalized temporal coefficient and \(R\) is dust density. The harmonic denoted \(Y\) in B is distinct from the normalized dust coordinate in C.
 \appendix
 \input{derivations/variation}
 \input{derivations/expansion}
-\input{derivations/preservation}
-
-\subsection{Direct spatial branch}
-At \(B=0\) the original clock momentum is
-\(p_\pi=(a^3-2g_s s)(\dot\pi-\kappa\alpha)+3a^3\kappa\zeta\).
-The infinitesimal time transformation shifts \(\pi,\alpha,\chi,\theta\) by \(\kappa T,\dot T,-T,mT\). Its Noether identity supplies the clock equation in \(\pi=0\) gauge when the remaining equations hold, including at the tuning. The lapse and shift equations are retained. Solving the current and shift block gives \(v=-\chi-\theta/m\) and \(C_0\chi=p_\zeta/3-\mu\theta\). The Hamiltonian takes the form of \eqref{ham} without \(r p_\alpha^2\), with \(u p_\alpha\) added.
-
-Preserve the primary \(p_\alpha\) to obtain \(2V\alpha+C=0\) with \(C=W\zeta+mp_\theta\). For \(V\ne0\) the bracket is \(-2V\). For \(V=0\), write \(D_c=2KW-mb\), \(E=bW-2mc\), and \(S=WD_c-mE=(H_0+J)/2>0\). Successive preservation gives
+\section{From constrained action to evolution variables}
+Set the radius to one. Then \(G=(C+R)/2\), \(C=\kappa^2,\ R=\mu m\). A scalar time transformation with parameter \(\xi\) changes \((\pi,\alpha,\chi,\theta)\) by \((\kappa\xi,\dot\xi,-\xi,m\xi)\). Its variational identity is
 \[
- \dot C=T=D_c p_\zeta+E\theta,\quad \dot T=-\mathcal D,\quad
- \mathcal D=S\alpha+2UD_c\zeta,\quad
- \dot{\mathcal D}=Su+2UD_c(2Kp_\zeta+b\theta).
+ \kappa E_\pi-\partial_t E_\alpha-E_\chi+m E_\theta=0,
 \]
-The ordered constraints \((p_\alpha,C,T,\mathcal D)\) have upper-triangular nonzero brackets \(-S\) at \((1,4)\), \(S\) at \((2,3)\) and \(-2UD_c^2\) at \((3,4)\). The determinant is \(S^4\); the last equation determines \(u\). On \(C=0\), \(P_\zeta=p_\zeta+W\theta/m\) is canonical up to an exact differential. Enforcing \(T=0\) gives
-\[
- H_{\rm tuned}=\frac{KH_0}{H_0+J}P_\zeta^2+U\zeta^2,\qquad
- z=\frac{\tau H_0}{H_0+J}.
-\]
-The shift pivot and the homogeneous and dipole gauges are distinct cases.
-\input{derivations/exceptional}
-\input{supplement-limits}
+where \(E\) denotes the Euler derivative. Thus setting \(\pi=0\) retains the clock equation provided the lapse, shift and potential equations hold. The spatial shear fixes the remaining scalar gauge for \(l\ge2\) since the squared norm of the trace-free Hessian is \(2L(L-3)/3\). The spatial gauge identity then recovers the shear equation from the retained ones.
 
+With \(y=\theta/m\), the velocity equation is \(v+\chi=-y\). After substitution the shift terms in \eqref{L2} are
+\[
+ -GL\chi^2-L(2G\dot\zeta+R y)\chi .
+\]
+Thus \(\chi=-\dot\zeta-Ry/(2G)\). Completing the square contributes \(L(2G\dot\zeta+Ry)^2/(4G)\). Together with the remaining terms this leaves
+\[
+ \tfrac12D_d(\dot\zeta^2+\zeta^2)+LRy\dot\zeta-H y^2/4
+ +R\delta(\dot y-\alpha)-W\alpha\zeta-V\alpha^2+t_r\dot\alpha^2/4,
+\]
+where \(W=3C-(C+R)L\) and \(D_d,H,V,t_r\) are the article coefficients. Set \(p=R\delta+W\zeta\) and add \(\partial_t(W\zeta y)\). Since \(LR+W=-C(L-3)\), this is the claimed first-order form. Before shifting the momentum the mixed coefficient of \(\alpha\zeta\) is \(2GL-3C=-W\).
+
+The multiplier equation gives \(\alpha=\dot y\), and varying \(\alpha\) fixes \(p=-2V\alpha-t_r\ddot\alpha/2\). Substitution into the action is reversible because the latter reconstruction is unique. In normalized variables the result is
+\begin{equation}
+ \mathcal L=\tfrac12(\dot X^2+X^2)-cY\dot X-\tfrac12Y^2
+ -\tfrac u2\dot Y^2+\tfrac w2\ddot Y^2.
+ \label{normlag}
+\end{equation}
+The conjugate momentum of \(X\) is \(P\); those of \(Y,T=\dot Y\) for nonzero \(w\) are \(-U,w\dot T\). The Hamiltonian reads
+\[
+ \tfrac12(P+cY)^2-X^2/2+Y^2/2-UT+uT^2/2+(w\dot T)^2/(2w).
+\]
+The linear momentum term survives for either temporal sign. At \(w=0\) and \(u\ne0\) the \(Y\) momentum is \(-uT\). At \(u=w=0\) substitute \(Y=-c\dot X\) in \eqref{normlag}, leaving kinetic mass \(1+c^2\). The resulting squared rate \(1/(1+c^2)\) also follows from the polynomial.
+
+The Euler system on \((X,Y)e^{\sigma t}\) has coefficient matrix
+\[
+ \begin{pmatrix}z-1&-c\sigma\\ c\sigma&1-uz-wz^2\end{pmatrix}.
+\]
+Its determinant is minus the article polynomial. For \(w\ne0\) build the generator on \((X,P,Y,U,T,\dot T)\):
+\[
+ {\cal A}=\begin{pmatrix}
+ 0&1&c&0&0&0\\1&0&0&0&0&0\\0&0&0&0&1&0\\
+ 0&c&1+c^2&0&0&0\\0&0&0&0&0&1\\0&0&0&1/w&-u/w&0
+ \end{pmatrix}.
+\]
+Then \(w\det(\sigma I-{\cal A})=f(\sigma^2)\). This form specifies the initial-data map without eigenvector sorting.
+
+\section{Stationary nonlinear mass laws}
+Write \(G_s=q_\mu q^\mu+w_{\rm cl}^2,\ G_t=w_{\rm cl}^2,\ w_{\rm cl}=u^\mu q_\mu\). For a smooth function of \(q,G_s,G_t\), the full source formulas in A remain valid with the replacements
+\[
+ A\to\mathcal F_{G_s},\qquad B\to\mathcal F_{G_t},\qquad
+ \nabla_\mu(nI^\mu)\to\nabla_\mu(nI^\mu)-n\mathcal F_q
+\]
+in the variation coefficients and source terms, and \(F\to\mathcal F\) in the undifferentiated mass. Indeed \(\delta\mathcal F\) gains the explicit term \(\mathcal F_q\delta q\). Integration by parts differentiates the slopes themselves. The current equations are unchanged in form. This assumes no additional direct current dependence. The classical source equations require sufficient differentiability of the composite fields. For merely \(C^2\) mass laws the stationary quadratic calculation uses the Taylor expansion directly.
+
+At the uniform point \(\mathcal F=1,\mathcal F_q=0\) ensure the same background. Since the first variations of both invariants vanish, the extra quadratic term in clock gauge is
+\[
+ -\frac{RC^2}{2D_0^2}\mathcal F_{qq}\alpha^2 .
+\]
+This gives the shift of \(\delta_0\) in the paper. The entire \(u\) sequence lies between its lowest-harmonic endpoint and its limit. For example with \(C=R=1,D_0=3,\ a_0=1/8\) and \(b>0\), a local addition \(\mathcal F_{qq}(q-q_{\rm bg})^2/2\) with \(\mathcal F_{qq}=6\) changes \(\delta_0\) from 2 to \(2/3\). This crosses the uniform-limit boundary without changing the high-frequency speed. The lower growing rate remains. If both the constant and \(1/L\) terms vanish, the spatial limit has one pair on every harmonic. No regular four-coordinate comparison then exists.
+
+\input{estimates}

@@ -1,10 +1,12 @@
-# Changes
+# Version history
 
-## 1.0.0-rc.1 — technical review
+## 1.0.0 • Independent technical review
 
-- Replaces the active mixed research tree with a static paper, supplement, one-page summary, selected reproducible sources and a new finite run. The prior tree remains at [788fbb4](https://github.com/Sarthaksahu777/gradient-dependent-effective-mass/tree/788fbb452cdd8247f90678929c295b89b5d73222).
-- Adds symbolic clock-gauge elimination, exact quadrupole bracketing, explicit fold inequalities and a compact-space integrability caveat.
-- Updates primary comparisons, evidence mapping and CI for the smaller active suite. Historical tests and nonstatic results remain accessible through history.
-- Supersedes the untagged local review copy. No journal release or DOI replacement.
+- Integrates [the evolution study](https://github.com/Sarthaksahu777/gradient-dependent-effective-mass/tree/5d2ad36db1cb5382b7c3e3876024029aae0b78f1) into one manuscript, supplement and summary.
+- States the fixed-parameter topology, derives the low-mode boundary from the action coefficients and distinguishes arbitrary scaled data from an invariant lift. Restricts the density extension to stationary derivatives with a fixed background.
+- Generates the figure and table from a single diagnostic CSV. CI now checks the evolution code, exact identities, diagnostic records, assets and package integrity.
+- No journal publication, endorsement or change of licence.
 
-See [research history](docs/research-history.md).
+## 1.0.0-rc.1 • Historical static study
+
+The [prerelease](https://github.com/Sarthaksahu777/gradient-dependent-effective-mass/releases/tag/v1.0.0-rc.1) and [commit 4158dbb](https://github.com/Sarthaksahu777/gradient-dependent-effective-mass/tree/4158dbb3aac153e7d958e4115d73544d8d9f486b) preserve the earlier static spectrum, constraint analysis and finite parameter scan. Its results motivated this work. Its numerical grid does not establish the uniform operator estimates.

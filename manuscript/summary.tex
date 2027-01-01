@@ -1,20 +1,20 @@
-\input{layout}
-\hypersetup{pdftitle={GDEM research summary}}
+\input{setup}
+\hypersetup{pdftitle={GDEM evolution research summary}}
 \begin{document}
 \thispagestyle{empty}
-\noindent\textsc{GDEM \quad / \quad Technical review candidate \quad / \quad 1.0.0-rc.1}
+\noindent\textsc{GDEM \quad / \quad Research summary \quad / \quad v1.0.0}
 \par\bigskip
 {\LARGE\bfseries\papername\par}
-\medskip\noindent Sarthak Sahu \quad Independent Student Researcher, India
-\paragraph{Question.} Can a derivative-dependent dust mass introduce growing modes distinct from the growth already present in a closed static universe? We keep the background fixed while switching the interaction on and off.
-\paragraph{Construction.} Einstein gravity couples to a canonical timelike scalar clock and irrotational conserved dust. Write \(q=\log(1+\rho_E/\rho_*)\) for the rescaled clock energy density. In the clock rest frame the dust mass is
+\medskip\noindent Sarthak Sahu \quad Independent researcher \quad \texttt{sar2tech@gmail.com}
+\paragraph{Question.} If short waves oscillate, can one safely remove a small temporal derivative coupling? In the reduced linear equations the answer depends on the lowest harmonic, the data norm and which variables are observed.
+\paragraph{Model.} A canonical scalar supplies a clock on a closed static universe. The mass of conserved potential dust depends on the squared spatial and temporal gradients of the clock's rescaled log density, with coefficients \(A,B\). The comparison keeps the background and dust content fixed. Only real scalar harmonics \(l\ge2\) are considered.
+\paragraph{Fixed couplings.} For \(B\ne0\), the evolution operators are bounded at each fixed time in the specified weighted Sobolev space exactly for \(A/B<0\). For like signs, growth is proportional to wavenumber \(k\). At \(A=0\) the fastest real part scales as \(\sqrt{k}\), and a sharp exponential radius estimate replaces the Sobolev bound.
+\paragraph{A second threshold.} In radius units let \(C=\kappa^2\) denote squared clock slope, \(R\) dust density and \(D_0\) the background shifted density. Take \(B\to0\) from the side opposite to \(A\). A uniform bound in the scaled norm holds exactly when
 \[
- m\left[1+A|\nabla_\perp q|^2+B(u\cdot\nabla q)^2\right].
+ A<0\qquad\text{or}\qquad A>D_0^2/(16RC).
 \]
-Both gradients vanish in the background. Their squares first enter the perturbation action at quadratic order. The temporal term can then supply a lapse velocity.
-\paragraph{Reduction.} Constraint counting and elimination using the dust potential agree. Per real scalar harmonic \(l\ge2\), the reduced phase space has three canonical pairs for \(B\ne0\), two at \(B=0\) with a nonzero lapse-square coefficient, and one when that coefficient also vanishes. These are counts of independent linear data. Energy and evolution require separate tests.
-\paragraph{Spectrum.} A real growing exponent below the inverse radius persists even at \(A=B=0\). Negative \(B\) forces another above it. For positive \(B\) a scaled cubic \((x-1)(x^2+dx+h)+jx\), with \(x=a^2\sigma^2\) and \(h,j>0\), admits three distinct roots in \((0,1)\) for some \(d\) exactly if \(h^{1/3}+j^{1/3}<1\). The eigenvector reconstruction identifies defective collisions.
-\paragraph{Main limitation.} At \(A/B>0\) the fastest growth scales as \(\sqrt{A/B}\,k_l\). No physical cutoff is derived. At the example point a prepared quadrupole takes \(0.46036\%\) longer to grow by a factor of \(e\), yet the fastest \(l=5\) component grows by roughly 1,839 over that time. The linear continuum fails a fixed Sobolev forward bound.
-\paragraph{Request for review.} Please examine the gauge reduction, the treatment of repeated roots and the compact-space integrability of the chosen initial data. The supplement and code include a 945-set comparison with 5,400 rate labels. Independent assessment of equivalent matter actions would also help establish priority.
-\par\bigskip\noindent\href{https://github.com/Sarthaksahu777/gradient-dependent-effective-mass}{\textbf{Repository and reproduction materials}}\hfill Unrefereed research manuscript
+For positive \(A\) below this threshold the quadrupole rate diverges as \(|B|^{-1/2}\). At equality it diverges as \(|B|^{-1/4}\). Both failures occur despite oscillatory short waves at each fixed coupling.
+\paragraph{Which data converge?} In the strict gap region the six-dimensional evolution splits into an exact fast oscillator and a four-dimensional invariant graph. For bounded scaled data the projected error is \(O(\sqrt{|B|})\) with one spatial derivative gained. Graph preparation improves this to \(O(|B|)\) with two derivatives gained. The fast lapse oscillation need not converge. The norm weights the normalized dust acceleration by \(\sqrt{|b|}/k\), with \(b=-2(C+R)CB/D_0^2\).
+\paragraph{Review priorities.} The model retains growth and an indefinite Hamiltonian. No physical cutoff, nonlinear completion or positive-energy interpretation follows. Independent scrutiny of the data topology, compact-slice admissibility and related singular-limit results would be valuable.
+\par\medskip\noindent\textit{Unrefereed local research manuscript. AI assistance disclosed in the article.}
 \end{document}

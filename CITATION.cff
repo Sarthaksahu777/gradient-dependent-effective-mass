@@ -1,19 +1,21 @@
 cff-version: 1.2.0
-message: "Please cite this research manuscript and identify the parent source revision and package manifest. This package is prepared for independent technical review."
-title: "Scalar constraints and spectral instability in an Einstein-static derivative mass model"
+message: "Please cite the manuscript and identify the version of the accompanying code."
+title: "Uniform scalar evolution and a singular coupling limit in an Einstein-static derivative mass model"
 type: software
 authors:
   - family-names: Sahu
     given-names: Sarthak
-    affiliation: "Independent Student Researcher, India"
-version: "1.0.0-rc.1"
+    email: sar2tech@gmail.com
+version: "1.0.0"
 repository-code: "https://github.com/Sarthaksahu777/gradient-dependent-effective-mass"
 preferred-citation:
   type: manuscript
-  title: "Scalar constraints and spectral instability in an Einstein-static derivative mass model"
+  title: "Uniform scalar evolution and a singular coupling limit in an Einstein-static derivative mass model"
   authors:
     - family-names: Sahu
       given-names: Sarthak
+      email: sar2tech@gmail.com
   year: 2027
-  notes: "Technical-review manuscript, parent source revision 7d74cf6. No DOI has been assigned."
-
+  version: "1.0.0"
+  url: "https://github.com/Sarthaksahu777/gradient-dependent-effective-mass/releases/tag/v1.0.0"
+  notes: "Independent researcher. Manuscript prepared for independent technical review."

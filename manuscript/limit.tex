@@ -1,0 +1,95 @@
+\section{When a pair disappears}
+Fix \(a_0\ne0\) and approach \(b=0\) through \(a_0 b>0\). The fixed-coupling estimate alone gives no control on its constants. To compare data use
+\[
+ v_b=(\xx,T,\sqrt{|b|}\,\dot T/k).
+\]
+This is a parameter-dependent norm. It allows acceleration to grow while the measured oscillator amplitude remains bounded. The projection retains \(X,P,Y,U\) with no such rescaling. Matching \(U\) matches the shifted number momentum. At \(b=0\) it sets the spatial velocity to \(U/u\), which may differ from the full \(T(0)\). The estimates compare states at equal projected data. They do not require equal time derivatives.
+
+\begin{theorem}\label{limit}
+There is a group bound uniform in all harmonics and all sufficiently small \(|b|>0\) in \(\mathcal H^s(v_b)\) if and only if
+\begin{equation}
+ a_0<0\quad\hbox{or}\quad a_0>\gamma/8.
+ \label{threshold}
+\end{equation}
+For every real \(s\) in this parameter region, write \(E_b(t)\) for the full evolution and let \(E_0(t)\) denote spatial evolution and \(\Pi v_b=\xx\). For each fixed time interval \(|t|\le t_*\),
+\begin{equation}
+ \nn{\Pi E_b(t)v_b-E_0(t)\Pi v_b}_{s+1}
+ \le C_*\sqrt{|b|}\,\nn{v_b}_s .
+ \label{raw}
+\end{equation}
+There is a uniformly bounded invariant lift \(I_b\) with \(\Pi I_b=1\) for which
+\begin{equation}
+ \nn{\Pi E_b(t)I_b\xx-E_0(t)\xx}_{s+2}
+ \le C_* |b|\,\nn{\xx}_s .
+ \label{prepared}
+\end{equation}
+The constants may depend on the fixed background, \(a_0\) and \(t_*\). The powers of \(|b|\) and gains in spatial order are sharp for estimates uniform on a nontrivial time interval.
+\end{theorem}
+
+\paragraph{Threshold.}
+The sequence \(u=a_0-\gamma/L\) increases to \(a_0\) and begins at \(a_0-\gamma/8\). Condition \eqref{threshold} is exactly the uniform sign and gap condition \(u/b>0,\ \inf_l|u|>0\). Now \(\om=\sqrt{u/w}\asymp k/\sqrt{|b|}\) on every harmonic. The rotation estimate in Theorem~\ref{fixed} applies uniformly with \(\dot T/\om\) equivalent to the last coordinate of \(v_b\).
+
+If \(0<a_0<\gamma/8\), the quadrupole has \(u<0,\ b>0\). Its fast positive squared rate is asymptotic to \(-8u/b\) by setting \(z=h/b\) in \eqref{poly}. At equality \(u=0\), balancing \(wz^2\) against \(1+c^2\) gives a positive exponent asymptotic to \([8(1+c^2)/b]^{1/4}\). Both violate any uniform bound, independently of the choice of norm on each mode. In radius units the positive threshold is \(A>D_0^2/(16RC)\). Indeed \(L f(z)=(z-1)[bz^2+(La_0-\gamma)z-L]-Lc^2z\). In these units \(u=4V/H\), so equality is precisely \(V(8)=0\) in the original action. The two blowup exponents come from the loss of polynomial degree as \(b\) vanishes, distinct from a finite Jordan collision \cite{Welters}. Approaching on the other side of zero already fails Theorem~\ref{fixed}. This low-harmonic test is invisible to the leading high-frequency sign.
+
+\paragraph{An exact invariant graph.}
+Write \(\bb=(0,0,1,0)^t\), \(q_0=(0,0,0,1/u)\) and let \(M_0\) implement \eqref{system} on \(\xx\) with \(T=q_0\xx\). For a row \(g\) put \(S_g=M_0+\bb(g-q_0)\). Invariance of \(T=g\xx,\ \dot T=g S_g\xx\) is equivalent to
+\begin{equation}
+ g=q_0-\epsilon g S_g^2,\qquad \epsilon=\om^{-2}=b/(Lu).
+ \label{graph}
+\end{equation}
+All \(M_0,q_0\) are bounded uniformly. On a closed unit ball about \(q_0\), the polynomial \(gS_g^2\) and its derivative are uniformly bounded. For sufficiently small \(\epsilon\) the right side maps this ball into itself and is a contraction, uniformly in \(l\). Its fixed point satisfies
+\[
+ g=q_0-\epsilon q_0 M_0^2+O(\epsilon^2).
+\]
+The derivative of \(g-q_0+\epsilon gS_g^2\) in \(g\) is the identity at zero parameter. The local graph is analytic in \(\epsilon\) by the implicit function theorem. Uniqueness here refers to the stated ball. The lift in the theorem consists of \(\xx,g\xx,g S_g\xx\) with the prescribed last-coordinate scaling. Duhamel's formula for \(e^{tS_g}-e^{tM_0}\) bounds each mode by \(C_*\epsilon\), hence \eqref{prepared}. This is a true invariant subspace of the linear system for small \(|b|\). No attracting property is assumed.
+
+\paragraph{Complementary motion.}
+Rows supported on \(X,U\) stay in that subspace under the iteration \eqref{graph}, because \(S_g\) exchanges the coordinate groups \((X,U)\) and \((P,Y)\). In particular \(g\bb=0\). For arbitrary solutions set \(d_f=T-g\xx\). Direct differentiation gives
+\begin{equation}
+ \dot\xx=S_g\xx+\bb d_f,\qquad
+ \ddot d_f+\Omega^2 d_f=0,\qquad
+ \Omega^2=\om^2+g S_g\bb .
+ \label{osc}
+\end{equation}
+Indeed \(\dot d_f=\dot T-g S_g\xx\) and the coefficient of \(\xx\) cancels by \eqref{graph}. The correction is bounded, so \(\Omega\asymp\om\). The initial amplitudes \(d_f(0),\dot d_f(0)/\Omega\) are bounded by a constant times \(|v_b(0)|\). Integrating the sine and cosine once by parts in the forced slow equation gives an error at most \(C_*/\Omega\). Since \((1+L)^{1/2}/\Omega=O(\sqrt{|b|})\) and \((1+L)\epsilon=O(|b|)\) uniformly, combining with the graph estimate and summing proves \eqref{raw}. Even when the projection converges, the oscillator retains both independent initial data.
+
+\paragraph{Sharpness.}
+Take \(\xx(0)=0,\ T(0)=1,\ \dot T(0)=0\). At \(t=\pi/(2\Omega)\), the \(Y\) response is \(1/\Omega+O(\Omega^{-2})\) by \eqref{osc}. This rules out improvement of either exponent in \eqref{raw}. On the graph the leading generator difference is \(-\epsilon\bb q_0 M_0^2\). Its \(Y,U\) entry is \(-\epsilon(1+c^2)/u^2\), uniformly separated from zero after division by \(\epsilon\). For unit \(U\) input and sufficiently small fixed \(t>0\), the \(Y\) error is consequently bounded below by a positive multiple of \(t\epsilon\), using the uniform remainder \(O(t\epsilon^2+t^2\epsilon)\). Fixing \(l\) and then, separately, taking \(l\to\infty\) proves the two sharpness assertions for \eqref{prepared}.
+
+\section{A stationary extension}
+\begin{proposition}[Fixed stationary coefficients]
+For the law below keep the background, spatial slope and direct density curvature fixed as the temporal slope tends to zero. For \(a_0b>0\), the uniform bound and projected estimates of Theorem~\ref{limit} hold if \(a_0(a_0-\delta_0/8)>0\). Otherwise the uniform group bound fails.
+\end{proposition}
+A broader stationary mass law supplies a direct check on what drives the threshold. Write \(F=\mathcal F(q,G_s,G_t)\) with \(G_s,G_t\) the two squared gradients in the action, and assume a positive \(C^2\) law with background value one and \(\mathcal F_q=0\). As derived in the supplement, the same equations hold on replacing
+\[
+ A\mapsto\mathcal F_{G_s},\quad B\mapsto\mathcal F_{G_t},\qquad
+ u=a_0-\delta_0/L,\quad \delta_0=\gamma-\lambda\mathcal F_{qq}/2 .
+\]
+Here \(\gamma\) in \(c^2\) is unchanged. Thus for nonzero \(a_0,b\) the fixed-coupling sign test is unchanged. On the oscillatory side the uniform limit requires \(a_0(a_0-\delta_0/8)>0\). This follows because \(u\) lies between \(a_0\) and its quadrupole value, so the entire graph proof uses the same gap bound. A strictly reversed endpoint gives \(z\sim-8u/b>0\). At a zero endpoint the positive-\(b\) balance is unchanged. If the endpoint vanishes and \(b<0\), the balancing fourth roots are complex with positive maximal real part proportional to \(|b|^{-1/4}\). A stationary density curvature can move the low-mode boundary but cannot repair the high-frequency sign. If the spatial slope itself vanishes, the leading equation \(h(bh^2-\gamma)=0\) is unchanged for finite fixed \(\delta_0\). These claims concern quadratic equations only.
+
+\section{Numerical challenges to the estimates}
+Take \(C=R=\rho_*=1,\ D_0=3\). The calculations in Table~\ref{checks} use the unnormalized determinant and 75-decimal working precision. Each entry estimates a scaled maximum real part. Low-mode tests use positive \(b\); their spatial coefficients deliberately violate the strict threshold \(a_0>1/4\).
+\begin{table}[ht]\centering
+\input{tables/asymptotes}
+\caption{Two singular limits with different exponents. Values are rounded independently.}\label{checks}
+\end{table}
+
+A separate matrix exponential check uses \(a_0=\pm0.75\) and \(b\) of matching sign. For \(l=2,10,100\) and \(|b|=10^{-6}\), the unit pulse gives \(\om |Y(\pi/(2\om))|\) within \(6\times10^{-8}\) of one. On the computed graph the projected operator error at time 0.45 multiplied by \(\om^2\) ranges from 0.83 to 4.31 across these cases. The tests use \(\om\) in place of \(\Omega\) only for sampling. The exact proof controls all harmonics. Numerical examples alone cannot certify uniformity.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figures/limits.pdf}
+\caption{Two quadrupole tests at unit densities. Left, the largest real part below and at the threshold. Right, in the strict gap at \(a_0=0.75\), the pulse response \(|Y(\pi/(2\om))|\) and the projected graph operator error at \(t=0.45\). The two observables test different estimates. Lines connect samples on logarithmic axes.}
+\end{figure}
+\section{Interpretation and limitations}
+The Sobolev group bounds control finite-time amplification relative to specified weighted data. They allow growth and do not imply a positive physical Hamiltonian. For \(t_r\ne0\), \eqref{lag} has a nondegenerate highest derivative after lapse substitution. Its Hamiltonian contains a momentum linear in the independent lapse coordinate through \(p\alpha\), hence is unbounded in both directions. A norm adapted to a rotation is not the conserved canonical energy. The invariant graph removes neither this fact nor the possibility of strong coupling beyond quadratic order. The fast pair has genuine linear initial data, unlike an elliptic variable fixed by spatial boundary conditions \cite{shadow}.
+
+The analysis assumes a timelike clock, a single smooth potential stream, and fixed background parameters. There is no uniform assertion as the gap closes, no derived microscopic cutoff and no nonlinear well-posedness theorem. Homogeneous and dipole data, vectors and tensors are outside the stated scalar space. On a compact slice linear data may face integrated second-order conditions \cite{Losic,Noh}. We have not shown that the invariant lift satisfies those conditions. The group estimates concern the full linearized reduced space before such restrictions.
+
+\section{Conclusion} Opposite gradient signs suffice for evolution at fixed nonzero couplings. Removing the temporal term uniformly additionally requires the lowest harmonic to lie on the oscillatory side of its lapse threshold. Even then the sharp error depends on which initial data are compared.
+
+\section*{Reproducibility and disclosure}
+The companion package contains the supplement, symbolic identities, numerical tests and all diagnostic rows. The earlier static reduction is credited in Ref.~\cite{parent}. AI tools assisted with literature searches, derivations, proof development, numerical analysis, programming, debugging and drafting. These checks provide internal consistency evidence only. The manuscript is prepared for independent technical review.
+\small
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}

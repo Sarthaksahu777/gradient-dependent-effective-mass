@@ -1,0 +1,75 @@
+\section{Norms and endpoint estimates}
+Set \(k=\sqrt{l(l+2)}\), \(s\in\RR\). For each state vector \(v\) and optional exponential weight define the completion of finite harmonic sums using
+\[
+ \nn{v}_{s,\rho,\beta}^2=\sum_{l\ge2}\sum_{j=1}^{(l+1)^2}(1+k^2)^s
+ e^{2\rho k^\beta}|v_{lj}|^2 .
+\]
+At \(\rho=0\) this is the Sobolev norm of the specified coordinates. In the full fixed-coupling case take \(v=(X,P,Y,U,T,\dot T/k)\). The singular-limit norm multiplies the last coordinate by \(\sqrt{|b|}\). The projected norm uses only the first four coordinates. For \(w=0\) keep those four where \(u\ne0\), scaling \(U\) by \(k\) in the uncoupled control. A tuned spatial block uses \(X,P\).
+For the article's \(v\), the squared norm of a harmonic is
+\[
+ D_d|\zeta|^2+|\sqrt{D_d}\dot\zeta-c\sqrt{H/2}\,y|^2
+ +H|y|^2/2+2|p|^2/H+H|\alpha|^2/2+H|\dot\alpha|^2/(2L).
+\]
+The raw coordinate number contrast follows from \(\delta=(p-W\zeta)/R\). These weights specify the data topology. A bound for all unscaled metric and matter variables at the same differentiability order does not follow. The generator domain consists of data for which the componentwise mode derivative belongs to the same space. Necessity follows by coordinate projections. For sufficiency integrate the group on the componentwise derivative and pass from finite sums using the group bound.
+
+For \(a_0=0\), use \(K=\sqrt k\), \(\widehat U=KU,\ \widehat T=T/K,\ \widehat R=\dot T/K^2\). Direct substitution gives
+\[
+ \dot Y=K\widehat T,\quad
+ \dot{\widehat U}=K[cP+(1+c^2)Y],\quad
+ \dot{\widehat T}=K\widehat R,\quad
+ \dot{\widehat R}=K\widehat U/b+\gamma\widehat T/(bK).
+\]
+As \(c-c_\infty=O(k^{-2})\), the residual matrix after removing the leading constant block is bounded. If \(S^{-1}M_\infty S=\Lambda\), the transformed solution satisfies
+\[
+ \frac{\dd}{\dd t}|S^{-1}v_*|^2
+ \le 2(\nu K+C_*)|S^{-1}v_*|^2
+\]
+for forward time, and the analogous bound backwards. Replacing \(K\) by \(k\) gives the other endpoint. The simple-root expansions of the scaled polynomial have corrections \(O(k^{-1})\) in \(h\) for the square-root case and \(O(k^{-2})\) for the linear case. These lower bounds establish failure at smaller radius loss. Weights \(\exp(\rho k^{1/r})\) with \(r>2\) cannot absorb the square-root growth at any fixed positive time, even if all positive radius is spent.
+
+\section{Uniform graph, oscillator and sharp estimates}
+Write \(m_*=1+\sup_l(\nn{M_0}+\nn{q_0})\) in the gap region. In the unit ball of the proof, \(\nn{S_g},\nn g\le m_*\), and
+\[
+ \nn{gS_g^2-hS_h^2}\le3m_*^2\nn{g-h}.
+\]
+For \(\epsilon\le1/(6m_*^3)\) the graph iteration maps this ball into itself with Lipschitz constant at most \(1/2\). This is sufficient, with no claim about maximal continuation. Put \(g=(g_1,0,0,g_4)\), \(D_f=cg_1+(1+c^2)g_4\). Then
+\[
+ gS_g=(0,g_1+cg_4,D_f,0),\qquad
+ g S_g^2=(g_1+cg_4,0,0,0)+D_f g .
+\]
+The frequency shift is \(D_f\). A second verification follows by differentiating \(d_f=T-g_1 X-g_4 U\) twice and substituting the article system. Its two residual coefficients vanish precisely when
+\[
+ (1+\epsilon D_f)g_1+\epsilon(g_1+cg_4)=0,\qquad
+ (1+\epsilon D_f)g_4=1/u .
+\]
+
+\paragraph{Exact splitting.}
+For small enough \(\epsilon\), \(\Omega^2>2\nn{S_g}^2\). Define \(N=(\Omega^2 I+S_g^2)^{-1}\). Then
+\[
+ \xx_f=-N(S_g\bb d_f+\bb\dot d_f),\qquad
+ \frac{\dd}{\dd t}(\xx-\xx_f)=S_g(\xx-\xx_f).
+\]
+This follows by differentiation and \(N S_g=S_g N\). The map from the original state to \((\xx-\xx_f,d_f,\dot d_f/\Omega)\) is uniformly invertible in the scaled norm. Recover \(\xx_f\), then \(\xx\), then \(T=d_f+g\xx\) and \(\dot T=\dot d_f+g S_g\xx\). In particular \(\nn N\le2/\Omega^2\), so \(|\xx_f|\le C\Omega^{-1}|v_b(0)|\) for all times. This gives the factorization
+\[
+ f(\sigma^2)=w(\sigma^2+\Omega^2)\det(\sigma I-S_g).
+\]
+The splitting requires no simple-root assumption within the four-dimensional slow sector.
+
+\paragraph{Summation.}
+On a bounded time interval the slow matrices are uniformly bounded and
+\[
+ e^{tS_g}-e^{tM_0}=\int_0^t e^{(t-r)S_g}\bb(g-q_0)e^{rM_0}\dd r.
+\]
+Consequently the projected errors are bounded modewise by constants times \(\sqrt{|b|/L}\) and \(|b|/L\) respectively. Multiplying by \((1+L)^{1/2}\) or \(1+L\) costs at most fixed factors since \(L\ge8\). The bounds on differences do not assert that either solution separately gains derivatives.
+
+\paragraph{Failure in a stronger topology.}
+For the pulse in the paper, \(\dot T=-\Omega\sin(\Omega t)+g S_g\xx\). At a quarter period the unscaled coordinate \(\dot T/k\) grows like \(|b|^{-1/2}\) at fixed harmonic. Thus a uniform bound on the unscaled fixed-coupling norm is false even in the strict gap region. Convergence concerns the projected coordinates only.
+
+\section{Independent low-mode balance}
+For \(L=8\) divide the action determinant by \(H/L\) to obtain
+\[
+ b z^3+(8u-b)z^2-8(u+1+c^2)z+8=0.
+\]
+For \(u\ne0\), multiplying by \(b^2\) and putting \(z=h/b\) gives \(h^2(h+8u)=0\) in the limit. The nonzero simple root yields \(z=-8u/b+O(1)\). At \(u=0\), multiply instead by \(\sqrt{|b|}\) and set \(z=h/\sqrt{|b|}\). The nonzero limiting roots satisfy \(\operatorname{sgn}(b)h^2=8(1+c^2)\). Thus the maximum real part is asymptotic to \([8(1+c^2)/|b|]^{1/4}\) for positive \(b\) and this expression divided by \(\sqrt2\) for negative \(b\). At unit densities \(8(1+c^2)=13\). The negative sign at equality is relevant to the stationary extension, since the original positive threshold is approached from \(b>0\) on the oscillatory side.
+\section{Computational protocol}
+The script \texttt{verify.py} checks the coefficient identities and the six- and four-dimensional determinants symbolically. The numerical cubic is built from \(H,J=2d^2/D_d,V,t_r\) before normalization, with coefficients \(t_r,4V-t_r,-4V-H-J,H\) for \(z\). The diagnostics use 75 decimal digits, 250 extra bits in the root solver and at most 300 iterations. Scaled asymptotes are checked to absolute tolerance \(10^{-3}\) at the last sampled point. Matrix exponentials use double precision and the coordinates \((\xx,T,\dot T/\om)\). Forty graph iterations are followed by residual and propagated-lift checks at \(10^{-8}\) and \(2\times10^{-8}\). Floating-point checks are finite challenges to the formulas. The contraction bound above is a separate sufficient condition for the proof.
+\end{document}

@@ -1,71 +1,117 @@
-\input{layout}
+\input{setup}
 \title{\papername}
 \hypersetup{pdftitle={\papername}}
 \begin{document}
 \maketitle
 \begin{abstract}
-We study scalar perturbations of a closed Einstein-static solution of Einstein gravity, a canonical scalar clock and positive single-stream irrotational dust. The dust mass depends on spatial and flow-parallel gradients of the clock's logarithmically reparametrized energy density. For real scalar harmonics \(l\ge2\), the stationary quadratic theory has three canonical pairs when the temporal slope is nonzero. At zero temporal slope there are two pairs, or one at exact lapse tuning. For the linear mass law, negative temporal coupling guarantees a second growing rate above the inverse radius, alongside the lower growth already present in the uncoupled control. For positive temporal coupling we order the collisions and give a criterion for three distinct sub-curvature rates. In the unregulated continuum, \(A/B>0\) produces growth proportional to physical wavenumber at short wavelengths. At one such point the e-folding time of a prepared quadrupole increases by \(0.46036\%\) while higher harmonics grow much faster. The results apply to the specified quadratic theory and do not give a physical cutoff or observational prediction.
+We study finite-time evolution of the reduced linear scalar harmonics \(l\ge2\) of a closed Einstein-static universe with a canonical clock and potential dust. The dust mass depends on spatial and temporal gradients of the clock energy density, with coefficients \(A,B\). For \(B\ne0\) the evolution forms a strongly continuous group in a specified weighted Sobolev space exactly when \(A/B<0\). Taking \(B\to0\) on that side requires an additional test. In a norm scaling one acceleration coordinate by \(\sqrt{|B|}\), uniform bounds hold exactly for \(A<0\) or \(A>D_0^2/(16RC)\) in radius units, where \(D_0\) is the shifted density, \(R\) the dust density and \(C\) the squared clock slope. The quadrupole obstructs the limit at and below the positive threshold. An invariant graph and a complementary oscillator give sharp projected errors of order \(\sqrt{|B|}\) for bounded scaled data and \(|B|\) on the graph, gaining one and two spatial derivatives respectively. The estimates permit exponential growth and indefinite energy.
 \end{abstract}
 
-\section{Question and relation to earlier work}
-Differentiating the kinetic density of a scalar introduces second derivatives of that scalar into the matter action. On slices defined by the scalar it can introduce a lapse velocity. This velocity alone does not determine the number of physical modes. We ask which degrees of freedom survive the metric and current constraints and which growth rates can be distinguished from growth in an otherwise identical static control.
+\section{Which limit is controlled?}
+Consider the following three questions. Can one evolve arbitrarily short wavelengths for a fixed time? Can the constants in such a bound be kept uniform while a kinetic coefficient vanishes? Which initial data then approximate the lower-order system? A single dispersion plot cannot answer any of them. A defective matrix may have large transient growth, a finite wavelength may dominate a singular limit, and a small coefficient multiplying a highest derivative can leave an order-one oscillation.
 
-For \(F>0\), the worldline action \(-m\int F\,\dd s\) is the length action in \(F^2g_{\mu\nu}\). Effective matter metrics and derivative-dependent conformal factors are familiar \cite{Bekenstein1993,Noller2012,ZumalacarreguiGarciaBellido2014,AnsellHeinzlIlderton2018}. Here the gravitational action is specified separately. We specialize Brown's conserved-current action to one potential \cite{Brown1993}. Ballesteros's fluid basis contains both gradient contractions \cite{Ball}. Under a formal common-flow identification \(q=q(b)\), the coefficients of \((u\cdot\nabla b)^2\) and \((\nabla b)^2\) in the mass term become \(-mn(A+B)q_b^2\) and \(-mnAq_b^2\). In our action the dust number and the clock's energy density belong to distinct components. The operator match leaves the coupled constraints and the cutoff question open.
+The starting point is a conserved dust current coupled to the gradient of a separate scalar density \cite{parent}. Its static quadratic reduction and several spectral obstructions are inherited here. Our focus is the converse bound, the exact regularity threshold, and uniform reduction when a pair disappears. The fixed-parameter criterion and the singular-limit result are Theorems~\ref{fixed} and \ref{limit}. The distinction is visible in the reduced variables. The projected dust potential can converge uniformly in time while its derivative, proportional to the lapse in clock gauge, does not.
 
-Einstein-static density instability has precedents in general relativity \cite{BarrowEllisMaartensTsagas2003}. Scalar-fluid studies develop algebraic and current-gradient interactions and examine Einstein-static stability \cite{KoivistoSaridakisTamanini2015,ES}. Their couplings differ from the square of a derivative of the scalar kinetic density used here. Higher-derivative lapse dynamics, degeneracy and changes to constraints from matter coupling are established issues \cite{LangloisNoui2016,BenAchour2016,EFT,DeffayetGarciaSaenz2020,NarukoSaitoTanahashiYamauchi2023,Ikeda}. Drobczyk uses a rest-frame stress projection in a density-responsive potential, in a different scalar theory \cite{Drobczyk2025}. Our density gradient enters the dust mass and the current is varied explicitly. The result below concerns one conserved-current completion and its closed static perturbations.
+Brown's current formulation \cite{Brown1993} and the gradient invariants of fluid effective theory \cite{Ball} provide relevant precedents. Here the clock and the dust are varied separately. Earlier scalar-fluid studies distinguish homogeneous and inhomogeneous Einstein-static perturbations \cite{ES}. A scalar-fluid current interaction \cite{KoivistoSaridakisTamanini2015} or an Einstein-tensor derivative coupling \cite{Huang} gives different perturbation equations. The adiabatic pressure criterion of Ref.~\cite{BarrowEllisMaartensTsagas2003} cannot be assigned to our two components. In particular the uncoupled background itself has scalar growth.
 
-The perfect-fluid pressure threshold \(c_s^2>1/5\) for inhomogeneous adiabatic perturbations in Ref.~\cite{BarrowEllisMaartensTsagas2003} does not apply to this two-component system. Likewise, coupling a scalar kinetic term to the Einstein tensor \cite{Huang} changes the gravity sector directly. Here both gradient invariants vanish through first order about the static solution. This gives a matched control at fixed background, so changes in spectral type can be attributed to the derivative mass term within this model.
+Uniform Fourier estimates are standard in hyperbolic theory \cite{ST}. We work directly with a discrete harmonic decomposition. The graph method has a long history in operator theory \cite{KMM}, and higher-derivative effective theories motivate order reduction \cite{Glavan}. Our graph is exact for the linear mode equations. It is selected by a small-parameter condition, without discarding arbitrary initial data. We retain a complementary oscillator and quantify its effect. In analytic slow--fast Hamiltonian problems, almost invariant manifolds can have exponentially small defects \cite{KW}. Here exact invariance comes from uncoupled linear harmonic blocks. The argument supplies no invariant manifold for a nonlinear field theory.
 
-\section{Action and static background}
-Use \(c=\hbar=1\), signature \((-+++)\), \(Z=-\nabla_\mu\psi\nabla^\mu\psi>0\), and \(u^\mu=-\nabla^\mu\psi/\sqrt Z\) on the future branch. The canonical clock has constant potential \(V_0\) and rest energy \(Z/2+V_0\). Set
+\section{Action and constrained coordinates}
+Use signature \((-+++)\), natural units, and a constant potential \(V_0\). With \(Z=-(\nabla\psi)^2>0\), put \(u^\mu=-\nabla^\mu\psi/\sqrt Z\) on the future branch. Define
+\[
+ D=\rho_*+Z/2+V_0,\qquad q=\log(D/\rho_*),\qquad
+ F=1+A(g^{\mu\nu}+u^\mu u^\nu)q_\mu q_\nu+B(u^\mu q_\mu)^2,
+\]
+where \(q_\mu=\partial_\mu q\), \(D,\rho_*,F>0\). The couplings have mass dimension \(-2\). With positive particle mass \(m\), timelike current density \(\Jc^\mu=\sqrt{-g}\,nU^\mu\), \(U^2=-1\) and independent potential \(\ell\), set
+\[
+ S_{\rm act}=\int\dd^4x\left[\sqrt{-g}\left(M^2R_{\rm sc}/2+Z/2-V_0\right)
+ -m\sqrt{-g_{\mu\nu}\Jc^\mu\Jc^\nu}\,F+\Jc^\mu\partial_\mu\ell\right].
+\]
+Variation gives current conservation and \(\partial_\mu\ell=-mFU_\mu\). The supplement details the scalar and metric sources. On a static three-sphere of radius \(a\), take \(\psi=\kappa t,\ \ell=mt,\ U=u,\ n=n_0\), with \(\kappa,n_0,M>0\). Both corrections vanish through first variation. Write \(C=\kappa^2,\ R=mn_0\). Then
+\[
+ 2M^2/a^2=C+R,\qquad V_0=C+R/2,\qquad D_0=\rho_*+C/2+V_0.
+\]
+From here on all quantities are numerical values in radius units \(a=1\), including time in units of \(a\) and \(A,B\) in units of \(a^2\).
+
+For one real normalized scalar harmonic set \(k^2=L=l(l+2)\), \(l\ge2\). The clock perturbation and spatial scalar shear are set to zero. The nonzero clock slope and the nonvanishing traceless scalar Hessian make this a regular section. Let \(\zeta,\alpha,my\) be the curvature, lapse and dust potential perturbations. The velocity potential fixes the longitudinal current velocity to \(-\chi-y\) in terms of shift amplitude \(\chi\). Shift stationarity gives \(\chi=-\dot\zeta-Ry/(C+R)\). For coordinate number contrast \(\delta\), let \(p=R\delta+[3C-(C+R)L]\zeta\). A time boundary term then gives the reduced Lagrangian (supplement C) \cite{parent}
+\begin{equation}
+ {\cal L}=\tfrac12 D_d(\dot\zeta^2+\zeta^2)-d y\dot\zeta-H y^2/4
+ +p(\dot y-\alpha)-V\alpha^2+t_r\dot\alpha^2/4 ,
+ \label{lag}
+\end{equation}
+\[
+ D_d=(C+R)(L-3),\quad d=C(L-3),\quad H=2CRL/(C+R),\]
+\[ V=-C/2+RC^2AL/D_0^2,\quad t_r=-4RC^2B/D_0^2.
+\]
+The lapse equation reconstructs it uniquely as \(-2V\dot y-t_r y^{(3)}/2\). Define
 \begin{align}
- D&=\rho_*+Z/2+V_0,\qquad q=\ln(D/\rho_*),\\
- G_s&=(g^{\mu\nu}+u^\mu u^\nu)\nabla_\mu q\nabla_\nu q,\quad
- G_t=(u^\mu\nabla_\mu q)^2,\quad F=1+AG_s+BG_t.
+ X&=\sqrt{D_d}\zeta,\quad Y=\sqrt{H/2}\,y,\quad c=d\sqrt{2/(D_d H)},\quad
+ P=\dot X-cY,\quad U=-p\sqrt{2/H},\nonumber\\
+ \gamma&=1+C/R,\quad \lambda=2(C+R)C/D_0^2,\quad a_0=\lambda A,\quad b=-\lambda B,\nonumber\\
+ c^2&=(\gamma-1)(1-3/L),\qquad u=4V/H=a_0-\gamma/L,\quad w=t_r/H=b/L .
+ \label{coeff}
 \end{align}
-Assume \(\rho_*>0,D>0,F>0\) locally. For future timelike dust velocity \(U^\mu\) and positive number density \(n\), define \(\Jc^\mu=\sqrt{-g}\,nU^\mu\), \(\Nc=\sqrt{-g_{\mu\nu}\Jc^\mu\Jc^\nu}\). With independent potential \(\ell\), the action is
+Unindexed \(U,u\) now denote scalars. With \(T=\dot Y\) the Euler equations become
 \begin{equation}
- S=\int\dd^4x\left[\sqrt{-g}\left(\frac{M^2R}2+\frac Z2-V_0\right)
-          -m\Nc F+\Jc^\mu\partial_\mu\ell\right].
+ \dot X=P+cY,\quad \dot P=X,\quad \dot Y=T,\quad
+ \dot U=cP+(1+c^2)Y,\qquad w\ddot T+uT=U .
+ \label{system}
 \end{equation}
-The current and potential equations are \(\partial_\mu\ell=-mFU_\mu\) and \(\partial_\mu\Jc^\mu=0\). The dust contributes to gravity while the density map is defined only from the scalar. Varying the full mass term at fixed densitized current gives an interacting dust stress with divergence \(E_d\nabla^\nu\psi\) on shell, where \(E_d=(1/\sqrt{-g})\delta S_d/\delta\psi\). The scalar divergence is its negative. The supplement gives the two integrations by parts and the metric source explicitly.
-
-The action is dimensionally consistent with \([\psi]=[m]=[M]=1\), \([Z]=[D]=4\), \([n]=3\), \([A]=[B]=-2\), and \([q]=[F]=0\) in mass powers. The derivative \(\nabla q=\nabla Z/(2D)\) exhibits the second derivative of \(\psi\). For \(q=f(\rho_E)\) in the linear invariant law, only \(f'^2\) enters the quadratic coupling at a uniform background. The spectrum at one density cannot select the logarithm.
-
-Take metric \(-\dd t^2+a^2\dd\Omega_3^2\), \(\psi=\kappa t\), \(\ell=mt\), constant \(n_0\), \(U=u\), and \(\kappa,m,M,\rho_d=mn_0>0\). Since \(\nabla q=0\) the correction and its first variation vanish. The Einstein equations fix
+Thus \(U\) is a combination of first and third derivatives. Replacing it by a third derivative with no frequency weight would change the norm. The determinant for \(z=\sigma^2\), with time dependence \(e^{\sigma t}\), is
 \begin{equation}
- 2M^2/a^2=\kappa^2+\rho_d,\qquad V_0=\kappa^2+\rho_d/2 .
- \label{background}
+ f(z)=(z-1)(wz^2+uz-1)-c^2z .
+ \label{poly}
 \end{equation}
-The uncoupled comparison therefore uses the same geometry and clock and retains both matter components.
+For \(b\ne0\) the data comprise six real scalars. For \(b=0,u\ne0\) one sets \(T=U/u\), leaving four. At \(b=u=0\) one has \(U=0,\ Y=-cP/(1+c^2)\), leaving two. This recovers the earlier count. Since \(f(0)=1,\ f(1)=-c^2\), all branches retain real exponential growth. The bounds below allow exponential dependence on elapsed time.
 
-\section{Constraint structure}
-Use real harmonics \(Y\) normalized on the unit sphere. Write \(L=l(l+2)\), \(s=L/a^2\), \(\tau=a^{-2}\), \(G=M^2a^3\), \(\mu=a^3n_0\), \(D_0=D|_{\rm bg}\). In the scalar spatial gauge with no shear, denote lapse, curvature, shift, spatial current, clock and dust potential perturbations by \(\alpha,\zeta,\chi,v,\pi,\theta\). With \(Q=\dot\pi\),
+\section{Uniform evolution at fixed couplings}
+Let \(\xx=(X,P,Y,U)^t\). For \(s\in\RR\), take the completion \(\mathcal H^s(v)\) of finite sums of the indicated data vectors in the norm
 \[
- \delta q=\kappa(Q-\kappa\alpha)Y/D_0,\qquad
- g_{s,t}=\mu m(A,B)\kappa^2/D_0^2 .
+ \nn{v}_s^2=\sum_{l=2}^\infty(1+L)^s\sum_{j=1}^{(l+1)^2}|v_{lj}|^2,
 \]
-The new quadratic block is \(-g_s s(Q-\kappa\alpha)^2-g_t(\dot Q-\kappa\dot\alpha)^2\). For \(B\ne0\) introducing \(Q\) with a multiplier gives \(p_\alpha+\kappa p_Q=0\). Elementary multiplier and dust pair elimination leaves phase-space dimension 14. Preservation of the clock/lapse, shift and current primaries yields three secondaries. The six gradients are independent and the nonzero shift-current bracket minor is \(e(d-e)>0\), with \(e=\mu ms\) and \(d-e=a^3s(\kappa^2+\rho_d)(L/3-1)\). For \(l\ge2\) this gives two first-class and four second-class constraints. The clock conditions \(\pi=Q=0\) have bracket determinant \(\kappa^2\), and \(14-2(2)-4=6\). The supplement derives the brackets and checks closure.
+where \(j\) indexes a real orthonormal basis and the inner norm is Euclidean. Write \(E(t)\) for modewise evolution initially defined on finite sums. Only admissible coordinates are used at a tuned harmonic. A group bound means \(\nn{E(t)}\le C_1 e^{C_2|t|}\) on this space. The constants may depend on fixed couplings. Changes of coordinates with uniformly bounded matrices and inverses preserve this assertion. A separate bound for the inverse is essential when passing to a parameter limit.
 
-\begin{proposition}[Quadratic scalar count]\label{prop:count}
-Keep the on-shell background \eqref{background}, the timelike clock, the positive potential dust and a real \(l\ge2\) harmonic. Let \(F(q,G_s,G_t)\) be positive and \(C^2\) near the uniform background, with \(F_0=1,F_{q0}=0\). Define
+\begin{theorem}\label{fixed}
+For \(b\ne0\), use \(v=(\xx,T,\dot T/k)\). A strongly continuous group exists on every \(\mathcal H^s(v)\) exactly when \(a_0 b>0\), equivalently \(A/B<0\). Otherwise no positive-time estimate with any fixed finite Sobolev loss holds. For \(b=0,a_0\ne0\) there is a group on the spatial data \(\xx\) with the indicated tuned reduction. For \(a_0=b=0\) use \((X,P,Y,kU)\).
+\end{theorem}
+
+\paragraph{Proof of the bounds.}
+For \(a_0 b>0\) all sufficiently large harmonics have \(\om^2=u/w>0\), with \(\om\asymp k\). Put
 \[
- V_*=-a^3\kappa^2/2+\frac{\mu m\kappa^4}{D_0^2}(sF_{G_s}+F_{qq}/2),\qquad
- t_r=-\frac{4\mu m\kappa^4}{D_0^2}F_{G_t}
+ e=T-U/u,\qquad r=\dot T/\om,\qquad
+ \dot e=\om r-\dot U/u,\qquad \dot r=-\om e .
 \]
-with derivatives evaluated there. The reduced theory has three pairs if \(t_r\ne0\), two if \(t_r=0,V_*\ne0\), and one if both vanish.
-\end{proposition}
+The change of variables and its inverse have uniformly bounded norm in the tail. In \((\xx,e,r)\) the only unbounded block is skew-symmetric. The remaining terms of \eqref{system} have bounded coefficients since \(1/u\) is bounded there. Differentiating the squared norm and using Gronwall gives the group estimate. Finitely many exceptional matrices, even defective ones or those with \(u=0\), have finite exponential bounds by the matrix series. Finite harmonic sums are dense, so the bound extends their evolution and implies strong continuity by approximation.
 
-In clock gauge \(\delta q=-\kappa^2\alpha Y/D_0\). Both invariants start at second order. Besides their slopes only \(F_{qq}\) contributes. Put \(y=\theta/m\), \(D_d=2G(L-3)>0\), \(d_d=a^3\kappa^2(L-3)\) and \(W=a^3(3\kappa^2-2M^2s)\). If \(\delta\) is the coordinate number contrast then the proper contrast is \(\delta-3\zeta\). Current and shift stationarity give \(v=-\chi-y\), \(\chi=-\dot\zeta/\tau-\mu m y/(2G\tau)\). With \(p=\mu m\delta+W\zeta\) and one integration by parts the mode Lagrangian becomes
+For the spatial branch \(1/u\) remains bounded in the tail when \(a_0\ne0\). In the control put \(J=kU,\ W=Y+cP/(1+c^2)\). Then
+\[
+ \dot W=-kJ/\gamma+cX/(1+c^2),\qquad \dot J=k(1+c^2)W .
+\]
+The fast terms cancel in the derivative of \(\gamma(1+c^2)W^2+J^2\). Adding \(X^2+P^2\) proves the claim. These norms compare solutions within a branch, not uniformly across arbitrary changes of coupling.
+
+\paragraph{Obstructions and sharp exponential weights.}
+For opposite signs of \(a_0,b\), substitute \(z=k^2 h\) and divide \eqref{poly} by \(k^4\). The limit \(h^2(bh+a_0)\) has a simple positive root. For \(a_0=0\), substitution \(z=kh\) and division by \(k\) give \(h(bh^2-\gamma)\). Both nonzero roots are simple. With \(\alpha_l=\max\Re\sigma\), the resulting leading laws are
 \begin{equation}
- \mathcal L_2=\tfrac{D_d}{2}(\dot\zeta^2+\tau\zeta^2)-d_dy\dot\zeta-\tfrac{H_0}{4}y^2
-        +p(\dot y-\alpha)-V_*\alpha^2+\tfrac{t_r}{4}\dot\alpha^2,
- \quad H_0=\frac{2a^3\rho_d s\kappa^2}{\rho_d+\kappa^2}.
- \label{dustform}
+ \alpha_l=\nu k^\beta+O(1),\qquad
+ (\beta,\nu)=
+ \begin{cases}
+ (1,\sqrt{-a_0/b})& a_0b<0,\\
+ (1/2,(\gamma/b)^{1/4})&a_0=0,\ b>0,\\
+ (1/2,(\gamma/|b|)^{1/4}/\sqrt2)&a_0=0,\ b<0 .
+ \end{cases}
+ \label{speed}
 \end{equation}
-The eliminated fields reconstruct as \(\alpha=\dot y\), \(p=-2V_*\alpha-t_r\ddot\alpha/2\). For \(t_r\ne0\) the highest-velocity Hessian on \((\dot\zeta,\ddot y)\) is \(\mathrm{diag}(D_d,t_r/2)\). At zero \(t_r\) the ordinary Hessian is \(\mathrm{diag}(D_d,-2V_*)\). At double tuning \(y=-2d_d\dot\zeta/H_0\) is algebraic and the surviving kinetic mass is \(D_d(1+J/H_0)>0\), with \(J=2d_d^2/D_d\). This verifies the count without singular lapse division. For the linear law \(V_*=V=-a^3\kappa^2/2+g_s\kappa^2s\).
+A normalized eigenvector defeats every polynomial loss at \(t>0\). For complex modes a real bound would extend to the complexification. This proves necessity.
 
-A pair denotes two independent real initial values after quotienting the linear gauge orbits. For nonzero temporal slope these can be represented by \(\zeta,\dot\zeta\) and \(y,\dot y,\ddot y,y^{(3)}\). At zero slope the last two disappear and at double tuning only curvature data remain. Regular gauge sections give the same dimension because they intersect the same orbits locally. This count implies neither positive energy nor three propagating waves. A singular change of clock or background requires a fresh reduction.
+More precisely, multiply the squared norm weight by \(\exp(2\rho k^\beta)\). In the first case retain \(v\). In the last two use \(K=\sqrt{k}\) and
+\[
+ v_*=(X,P,Y,K U,T/K,\dot T/K^2).
+\]
+The map from radius \(\rho\) to radius \(\rho-\nu |t|\) is bounded at the same \(s\); a smaller loss fails even allowing polynomial loss. Indeed the generators in these coordinates are \(k^\beta M_\infty+O(1)\). In the first case the leading block acts on \(T,\dot T/k\) by \((\dot T/k,(U-a_0 T)/b)\) with the other leading rows zero. It has a four-dimensional kernel and two simple nonzero eigenvalues. In the second case the leading rows for \(Y,K U,T/K,\dot T/K^2\) are
+\[
+ (T/K,\ c_\infty P+\gamma Y,\ \dot T/K^2,\ (K U)/b),
+ \qquad c_\infty=\sqrt{\gamma-1}.
+\]
+The other two rows vanish. The kernel has dimension two and the four simple nonzero eigenvalues satisfy \(\xi^4=\gamma/b\). Both leading matrices are diagonalizable by constant complex changes of basis. Their largest real parts in either time direction are \(\nu\). Differentiating the transformed norm proves the endpoint estimate, and the simple roots give the matching lower bounds in \eqref{speed}. Thus the spatial-slope boundary has a Gevrey-2 threshold in this spectral convention \cite{DR}. The estimate there uses \(v_*\), which differs from \(v\) by polynomial weights. The distinction matters at the endpoint.
 
-\input{main-results}
-
+\input{limit}
